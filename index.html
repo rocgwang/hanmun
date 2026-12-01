@@ -72,6 +72,7 @@ main{padding-block:20px 40px}
 .side{display:flex;flex-direction:column;gap:14px}
 @media(min-width:981px){
  .sheetp,.side{position:sticky;top:16px;max-height:calc(100vh - 32px)}
+ .side{height:calc(100vh - 32px)}
  .sheetp{display:flex;flex-direction:column}
  .sheetp .sheet,.sheetp textarea{flex:1;overflow:auto;min-height:0}
  .cmpp{flex:0 1 auto;max-height:64%;display:flex;flex-direction:column}.cmpp .cmp{overflow:auto;min-height:0}
@@ -152,6 +153,33 @@ details .ctx{font-size:15px}
 .it .s b{font:600 15px var(--han);color:var(--ink)}
 .empty{padding:20px 18px;color:var(--mute);font-size:15px;margin:0}
 
+/* 풀이·해석·해설 */
+.sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.sec h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 6px;font-size:14px;font-weight:800}
+.by{font-size:13px;font-weight:700;color:var(--mute);border:1px solid var(--line);padding:0 6px;border-radius:4px}
+.ko{margin:0;font-size:16px;line-height:1.75}
+.ko+.ko{margin-top:6px}
+.hz{margin:0 0 4px;font:16px/1.9 var(--han);color:var(--mute);word-break:break-all}
+.none{margin:0;font-size:14px;color:var(--mute)}
+.sec .pian{margin:6px 0 0;font-size:15px;line-height:1.7}
+
+/* 전체 해석 */
+.fsrc{margin:0 0 10px;font-size:13px;color:var(--mute)}
+.fp{padding:10px 4px;border-top:1px solid var(--cellLine)}
+.fp:first-of-type{border-top:2px solid var(--rule)}
+.fp:has(.nb.on){background:#f4f8f5}
+.fh{margin:0;font:19px/1.9 var(--han);word-break:break-all}
+.fk{margin:4px 0 0;font-size:16px;line-height:1.75;max-width:68ch}
+.nb{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:6px;padding:0 4px;border:1.5px solid currentColor;background:var(--paper);font:800 12px var(--ui);font-variant-numeric:tabular-nums;cursor:pointer;vertical-align:3px}
+.nb:hover,.nb.on{outline:2px solid var(--ink);outline-offset:1px}
+.fp .gap{color:var(--mute);font:15px var(--ui)}
+
+/* 파일 */
+.notice{margin:0;padding:8px 18px;font-size:14px;background:#e6f1ea;border-bottom:1px solid var(--line)}
+.notice.err{background:var(--exT)}
+.drop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgb(23 60 42/.82);pointer-events:none}
+.drop p{margin:0 16px;padding:28px 36px;border:2px dashed var(--shellInk);background:var(--shell);color:var(--shellInk);font-size:19px;font-weight:700;text-align:center}
+
 footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--mute);font-size:14px}
 footer h2{color:var(--ink);font-size:16px;margin:0 0 10px}
 .corp{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 16px}
@@ -169,7 +197,7 @@ footer a{color:var(--shell);text-underline-offset:3px}
   <div class="wrap top">
     <div class="brand"><div class="mark" aria-hidden="true"><i>典</i><i>故</i><i>原</i><i>典</i></div><div><h1>전고 탐지기</h1><p>한 칸에 한 글자, 원문과 원전을 칸으로 맞댑니다</p></div></div>
     <div class="tabs" id="tabs" role="tablist" aria-label="수업 자료 예시"></div>
-    <div class="acts"><button class="btn" id="toggle">직접 입력</button><button class="btn go" id="run" disabled>탐지하기</button></div>
+    <div class="acts"><button class="btn" id="toggle">직접 입력</button><button class="btn" id="open" title="텍스트 파일(.txt, .md, .csv, .html)을 원문으로 불러옵니다. 화면에 끌어다 놓아도 됩니다.">파일 열기</button><input type="file" id="file" hidden accept=".txt,.md,.csv,.tsv,.html,.htm,text/plain,text/html"><button class="btn go" id="run" disabled>탐지하기</button></div>
   </div>
   <div class="strip"><div class="wrap status">
     <div class="prog" id="prog" aria-hidden="true"><i id="progbar"></i></div>
@@ -185,7 +213,8 @@ footer a{color:var(--shell);text-underline-offset:3px}
 
 <main class="wrap grid">
   <section class="panel sheetp" aria-labelledby="srcTitle">
-    <div class="ph"><h2 id="srcTitle">원문</h2><span class="sub" id="srcBy"></span><div class="r"><button class="sbtn" id="copy">결과 복사</button></div></div>
+    <div class="ph"><h2 id="srcTitle">원문</h2><span class="sub" id="srcBy"></span><div class="r"><button class="sbtn" id="fullBtn" aria-pressed="false" hidden>전체 해석</button><button class="sbtn" id="copy">결과 복사</button></div></div>
+    <p class="notice" id="notice" role="status" hidden></p>
     <div class="sheet" id="view"></div>
     <textarea id="edit" hidden aria-label="한문 원문 입력" placeholder="한문 원문을 붙여 넣으세요. 구두점이나 한글 토가 섞여 있어도 됩니다."></textarea>
     <p class="caveat">자동 대조 결과는 후보입니다. 실제 전고인지는 원전과 맞대어 읽고 판단하세요.</p>
@@ -214,6 +243,8 @@ footer a{color:var(--shell);text-underline-offset:3px}
 <script src="variants.js"></script>
 <script src="samples.js"></script>
 <script src="detector.js"></script>
+<script src="notes.js"></script>
+<div class="drop" id="drop" hidden><p>파일을 놓으면 원문으로 불러와 원전과 대조합니다</p></div>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -223,6 +254,9 @@ A.setVariants(window.VARIANTS);
 let corpus = null, result = null, text = '', items = [], editing = false, current = SAMPLES[0].id;
 let focus = null;   // {book} 또는 {n}
 let shown = 0;      // 칸 맞춤에 지금 그려 둔 구절 번호
+let showFull = false; // 원문 판에 전체 해석을 펼쳤는지
+const NOTES = Object.assign({ BOOKS: {}, PASSAGES: {}, LEX: {}, FULL: {} }, window.NOTES);
+const hanOnly = (s) => (String(s).match(/\p{Script=Han}/gu) || []).join('');
 
 const CORP = [["論語","經",21613],["孟子","經",44923],["禮記","經",123634],["周禮","經",60651],["尚書","經",35778],["詩經","經",52744],["周易","經",30871],["春秋左傳","經",253891],["史記","史",643898],["莊子","子",79987],["老子","子",5990],["弘明集 卷1","子",13263],["楚辭","集",18012],["文選","集",303299],["蘇軾 赤壁賦","集",898]];
 $('corp').innerHTML = CORP.map(([b, g, n]) => `<span>${esc(b)} <small>${g} · ${n.toLocaleString()}자</small></span>`).join('');
@@ -249,6 +283,7 @@ function pick(id) {
   for (const t of $('tabs').children) t.setAttribute('aria-selected', t.dataset.id === id);
   const s = SAMPLES.find((x) => x.id === id);
   if (editing) setEditing(false, true);
+  notice('');
   setText(s.text, s.label, s.by);
   run();
 }
@@ -306,7 +341,13 @@ function counts() {
   $('cE').textContent = c.e; $('cV').textContent = c.v; $('cL').textContent = c.l; $('cW').textContent = c.w;
 }
 
-function render() { items = collect(); counts(); renderSheet(); renderBooks(); renderList(); renderCmp(); applyFocus(); }
+function render() {
+  const hasFull = !!(current && NOTES.FULL[current]);
+  if (!hasFull) showFull = false;
+  $('fullBtn').hidden = !hasFull;
+  $('fullBtn').setAttribute('aria-pressed', showFull);
+  $('fullBtn').textContent = showFull ? '원고지로' : '전체 해석';
+  items = collect(); counts(); renderSheet(); renderBooks(); renderList(); renderCmp(); applyFocus(); }
 
 function phraseOf(it) { const m = result.input.map; return text.slice(m[it.i0], m[it.i1 - 1] + 1); }
 const chAt = (s, i) => String.fromCodePoint(s.codePointAt(i));
@@ -315,7 +356,8 @@ const chAt = (s, i) => String.fromCodePoint(s.codePointAt(i));
 const PUNCT = /[\p{P}\p{S}]/u, QUOTE = /["“‘「『(（\[]/;
 function renderSheet() {
   const view = $('view');
-  if (!text.trim()) { view.innerHTML = '<p class="empty">원문이 비어 있습니다. 직접 입력을 눌러 한문 원문을 붙여 넣으세요.</p>'; return; }
+  if (!text.trim()) { view.innerHTML = '<p class="empty">원문이 비어 있습니다. 직접 입력을 눌러 붙여 넣거나, 파일 열기로 텍스트 파일을 불러오세요.</p>'; return; }
+  if (showFull) { renderFull(); return; }
   const n = text.length, kinds = new Array(n).fill(''), owner = new Array(n).fill(0), starts = new Map();
   if (result) {
     const map = result.input.map;
@@ -351,6 +393,31 @@ function renderSheet() {
   }
   view.innerHTML = `<div class="cells" lang="zh-Hant">${html}</div>`;
 }
+
+// ---------- 원문 전체 해석 (강의자료 번역) ----------
+function pairRanges() {
+  const P = current && NOTES.FULL[current]; if (!P) return null;
+  const S = A.normalize(text).s; let from = 0;
+  return P.map(([h, k]) => {
+    const n = A.normalize(h).s; let a = -1;
+    if (n) { a = S.indexOf(n, from); if (a >= 0) from = a + n.length; }
+    return { h, k, a, b: a >= 0 ? a + n.length : -1 };
+  });
+}
+function koFor(it) {
+  const R = pairRanges(); if (!R) return [];
+  return R.filter((p) => p.a >= 0 && it.i0 < p.b && it.i1 > p.a).map((p) => p.k);
+}
+function renderFull() {
+  const R = pairRanges() || [];
+  $('view').innerHTML = `<p class="fsrc">강의자료 번역 (2026년 2학기 한문학강독). 번호를 누르면 그 구절을 칸 맞춤에 엽니다.</p>` + R.map((p) => {
+    const its = p.a < 0 ? [] : items.filter((it) => it.i0 < p.b && it.i1 > p.a);
+    const nb = its.map((it) => `<button class="nb k-${it.k}" data-n="${it.n}" aria-label="${it.n}번 ${KIND[it.k]}">${it.n}</button>`).join('');
+    const h = p.h === '…' ? '<span class="gap">(중략)</span>' : esc(p.h);
+    return `<div class="fp"><p class="fh" lang="zh-Hant">${h}${nb}</p><p class="fk">${esc(p.k)}</p></div>`;
+  }).join('');
+}
+$('fullBtn').addEventListener('click', () => { showFull = !showFull; render(); $('view').scrollTop = 0; });
 
 // ---------- 출전 칩과 구절 목록 ----------
 function renderBooks() {
@@ -452,6 +519,26 @@ function ctxHtml(ch, pad) {
   return { html: h + esc(t.slice(p, c.b)) + (c.b < t.length ? '…' : ''), sec: c.sec };
 }
 
+// 원전 구절 풀이, 원문 해석, 원문 속 쓰임, 출전 해설
+function passageOf(ch) {
+  const c = A.sourceContext(corpus, ch, 0);
+  return NOTES.PASSAGES[`${c.sec.book}|${hanOnly(c.sec.text.slice(c.o0, c.o1))}`];
+}
+const secHtml = (title, by, body) => `<section class="sec"><h3>${title}${by ? `<span class="by">${by}</span>` : ''}</h3>${body}</section>`;
+function notesHtml(it, P, book) {
+  let h = '';
+  if (it.k === 'l') { if (P && P.trans) h += secHtml('원전 풀이', P.by || '참고용 풀이', `<p class="ko">${esc(P.trans)}</p>`); }
+  else if (P) h += secHtml('원전 풀이', '참고용 풀이', `<p class="ko">${esc(P.trans)}</p>`);
+  else h += secHtml('원전 풀이', '', `<p class="none">이 구절에는 풀이 자료가 없습니다. 풀이는 예시 작품에서 찾은 직접·변형 인용과 전고어에만 붙여 두었습니다.</p>`);
+  const ko = koFor(it);
+  if (ko.length) h += secHtml('원문 해석', '강의자료 번역', ko.map((k) => `<p class="ko">${esc(k)}</p>`).join(''));
+  const use = P && P.use && current && P.use[current];
+  if (use) h += secHtml('원문에서의 쓰임', '참고용 해설', `<p class="ko">${esc(use)}</p>`);
+  const bk = NOTES.BOOKS[book];
+  if (bk || (P && P.pian)) h += secHtml('출전 해설', '참고용 해설', (bk ? `<p class="ko">${esc(bk)}</p>` : '') + (P && P.pian ? `<p class="pian">${esc(P.pian)}</p>` : ''));
+  return h;
+}
+
 function renderCmp(animate) {
   const box = $('cmp');
   if (!corpus) return;
@@ -465,7 +552,8 @@ function renderCmp(animate) {
     const L = it.l.entry, ph = phraseOf(it), hit = new Set([...ph]);
     body = `${head}<span class="src"><b>${esc(L.src)}</b> · ${esc(L.label)}</span></div>
       <div class="pairs ck-l" lang="zh-Hant">${stripHtml('원문', ph, new Set([...L.quote]), N)}${stripHtml('원전', L.quote, hit, N)}</div>
-      <p class="cnote">${esc(L.note)}</p>${L.inCorpus ? '' : '<p class="warn">원전 데이터 밖의 출전입니다. 원문을 직접 확인하세요.</p>'}`;
+      <p class="cnote">${esc(L.note)}</p>${L.inCorpus ? '' : '<p class="warn">원전 데이터 밖의 출전입니다. 원문을 직접 확인하세요.</p>'}
+      ${notesHtml(it, NOTES.LEX[L.id], L.book)}`;
   } else {
     const g = it.g, b = g.best, c = ctxHtml(b, 30), cols = alignQuote(it);
     const same = cols.filter((x) => x.t === 'm').length;
@@ -476,7 +564,8 @@ function renderCmp(animate) {
     const more = g.cands.length > 1 ? `<details><summary>같은 구절이 나오는 다른 곳 ${g.cands.length - 1}곳</summary><div class="ck-${it.k}">${rest}</div></details>` : '';
     body = `${head}<span class="src"><b>${esc(c.sec.book)}</b> · ${esc(c.sec.title)}</span></div>
       <div class="pairs ck-${it.k}" lang="zh-Hant">${pairsHtml(cols, N)}</div>${notes}
-      <div class="ck-${it.k}"><p class="ctx" lang="zh-Hant"><small>원전 앞뒤</small><br>${c.html}</p></div>${more}`;
+      <div class="ck-${it.k}"><p class="ctx" lang="zh-Hant"><small>원전 앞뒤</small><br>${c.html}</p></div>
+      ${notesHtml(it, passageOf(b), c.sec.book)}${more}`;
   }
   box.innerHTML = body;
   box.querySelector('.pairs').classList.toggle('anim', !!animate && !reduced());
@@ -496,7 +585,7 @@ function applyFocus() {
     return n === focus.n;
   };
   $('view').classList.toggle('focusing', !!focus);
-  for (const el of $('view').querySelectorAll('.c[data-n]')) el.classList.toggle('on', test(el));
+  for (const el of $('view').querySelectorAll('.c[data-n],.nb')) el.classList.toggle('on', test(el));
   for (const el of $('list').querySelectorAll('.it')) el.classList.toggle('dim', !!focus && !test(el));
   for (const el of $('books').querySelectorAll('.bk')) el.setAttribute('aria-pressed', !!focus && focus.book === el.dataset.book);
 }
@@ -511,7 +600,7 @@ function setFocus(f, opts = {}) {
   if (focus && opts.sheet) { const c = $('view').querySelector(`.c[data-num][data-n="${shown}"]`) || $('view').querySelector(`.c.on`); if (c) c.scrollIntoView({ block: 'nearest', behavior: sm }); }
   if (focus && opts.cmp && matchMedia('(max-width:980px)').matches) $('cmp').scrollIntoView({ block: 'start', behavior: sm });
 }
-$('view').addEventListener('click', (e) => { const t = e.target.closest('.c[data-n]'); if (t) setFocus({ n: +t.dataset.n }, { list: true, cmp: true }); });
+$('view').addEventListener('click', (e) => { const t = e.target.closest('.c[data-n],.nb'); if (t) setFocus({ n: +t.dataset.n }, { list: true, cmp: true }); });
 $('view').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { const t = e.target.closest('.c[data-n]'); if (t) { e.preventDefault(); setFocus({ n: +t.dataset.n }, { list: true, cmp: true }); } } });
 $('list').addEventListener('click', (e) => { const r = e.target.closest('.it'); if (r) setFocus({ n: +r.dataset.n }, { sheet: true, cmp: true }); });
 $('list').addEventListener('keydown', (e) => {
@@ -533,6 +622,53 @@ $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(lines.join('\n')); btn.textContent = '복사했습니다'; }
   catch { btn.textContent = '복사가 막혔습니다'; }
   setTimeout(() => btn.textContent = '결과 복사', 1800);
+});
+
+// ---------- 파일 올려 대조하기 ----------
+const MAXHAN = 20000;
+function notice(msg, err) { const n = $('notice'); n.textContent = msg; n.hidden = !msg; n.classList.toggle('err', !!err); }
+async function loadFile(f) {
+  const ext = (f.name.split('.').pop() || '').toLowerCase();
+  if (!/^(txt|text|md|csv|tsv|html?)$/.test(ext) && !(f.type || '').startsWith('text/')) {
+    notice(`${f.name}: 텍스트 파일(.txt, .md, .csv, .html)만 읽을 수 있습니다. 한글(.hwp)·워드(.docx)·PDF 문서는 본문을 복사해 .txt로 저장하거나 직접 입력에 붙여 넣어 주세요.`, true); return;
+  }
+  if (f.size > 5 * 1024 * 1024) { notice(`${f.name}: 파일이 5MB보다 큽니다. 필요한 부분만 잘라서 올려 주세요.`, true); return; }
+  let buf;
+  try { buf = await f.arrayBuffer(); } catch { notice(`${f.name} 파일을 읽지 못했습니다. 다시 시도해 주세요.`, true); return; }
+  const u8 = new Uint8Array(buf);
+  let t;
+  if (u8[0] === 0xFF && u8[1] === 0xFE) t = new TextDecoder('utf-16le').decode(buf);
+  else if (u8[0] === 0xFE && u8[1] === 0xFF) t = new TextDecoder('utf-16be').decode(buf);
+  else { try { t = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { t = new TextDecoder('euc-kr').decode(buf); } }
+  t = t.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+  if (/^html?$/.test(ext)) {
+    const doc = new DOMParser().parseFromString(t, 'text/html');
+    for (const x of doc.querySelectorAll('script,style,noscript')) x.remove();
+    for (const x of doc.querySelectorAll('br,p,div,li,h1,h2,h3,h4,tr')) x.append('\n');
+    t = (doc.body ? doc.body.textContent : '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  const n = A.normalize(t);
+  if (!n.s.length) { notice(`${f.name} 파일에서 한자를 찾지 못했습니다. 한문이 들어 있는 파일인지, 글자가 깨지지 않았는지 확인해 주세요.`, true); return; }
+  let cut = '';
+  if (n.s.length > MAXHAN) { t = t.slice(0, n.map[MAXHAN - 1] + 1); cut = ` 한자가 ${n.s.length.toLocaleString()}자라 앞부분 ${MAXHAN.toLocaleString()}자만 대조합니다.`; }
+  if (editing) setEditing(false, true);
+  current = null; showFull = false;
+  for (const x of $('tabs').children) x.setAttribute('aria-selected', 'false');
+  setText(t, f.name.replace(/\.[^.]+$/, ''), '올린 파일');
+  notice(`${f.name} 파일을 원문으로 불러왔습니다.${cut}${corpus ? '' : ' 원전 데이터를 다 불러오면 바로 대조합니다.'}`);
+  run();
+}
+$('open').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', () => { const f = $('file').files[0]; $('file').value = ''; if (f) loadFile(f); });
+let dragDepth = 0;
+const hasFiles = (e) => !!e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+addEventListener('dragenter', (e) => { if (hasFiles(e)) { dragDepth++; $('drop').hidden = false; } });
+addEventListener('dragleave', (e) => { if (hasFiles(e) && --dragDepth <= 0) { dragDepth = 0; $('drop').hidden = true; } });
+addEventListener('dragover', (e) => { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
+addEventListener('drop', (e) => {
+  if (!hasFiles(e)) return;
+  e.preventDefault(); dragDepth = 0; $('drop').hidden = true;
+  const f = e.dataTransfer.files[0]; if (f) loadFile(f);
 });
 
 // 첫 화면

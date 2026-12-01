@@ -6,18 +6,21 @@
 
 빌드 과정이 없는 정적 페이지입니다. 저장소를 내려받아(Code → Download ZIP) 압축을 풀고 `index.html`을 브라우저로 열면 됩니다. 원전 데이터(약 5MB)를 읽는 데 몇 초 걸립니다.
 
+한문 텍스트 파일(.txt, .md, .csv, .html)은 **파일 열기** 버튼으로 고르거나 화면에 끌어다 놓으면 원문으로 불러와 바로 원전과 대조합니다. UTF-8, UTF-16, EUC-KR을 읽고, 한자 2만 자까지 대조합니다. 한글(.hwp)·워드·PDF 문서는 본문을 복사해 .txt로 저장해 주세요.
+
 
 ## 파일 구성
 
 | 파일 | 내용 |
 | --- | --- |
-| `index.html` | 화면(입력, 주석 표시, 출전 카드) |
+| `index.html` | 화면(원고지 원문, 칸 맞춤, 구절 목록, 파일 열기) |
 | `detector.js` | 탐지 알고리즘과 전고어 사전(브라우저·node 겸용) |
 | `variants.js` | 이체자 → 대표자 표 (爲→為, 眞→真, 虗→虛 등) |
 | `samples.js` | 수업 자료 예시 원문 5편 |
+| `notes.js` | 원전 책·편 해설, 원전 구절 풀이, 원문 속 쓰임(참고용으로 새로 씀)과 예시 원문 전체 번역(강의자료에서 옮김) |
 | `corpus.js` | 원전 코퍼스 `window.CORPUS = [{b: 책, g: 經史子集, sec: [{s: 편명, t: 본문}]}]` |
 | `fonts/` | UI 글꼴 Gothic A1(400·700, SIL OFL) 자체 호스팅. 한문 글꼴 Noto Serif TC는 Google Fonts에서 받고, 오프라인이면 시스템 명조로 대체 |
-| `PRODUCT.md`, `DESIGN.md` | 제품 정의와 디자인 시스템(족보 계보도 방향) |
+| `PRODUCT.md`, `DESIGN.md` | 제품 정의와 디자인 시스템(원고지 대조 방향) |
 | `tools/build_corpus.py` | Kanripo 저장소에서 `corpus.js`를 다시 만드는 스크립트 |
 | `tools/test.js` | 예시 원문으로 탐지 결과를 터미널에 찍어 보는 테스트 |
 
