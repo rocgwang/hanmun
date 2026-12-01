@@ -4,14 +4,8 @@
 
 ## 실행
 
-빌드 과정이 없는 정적 페이지입니다. `index.html`이 `corpus.json`을 `fetch`로 불러오기 때문에 파일을 더블클릭해서 열면 안 되고, 로컬 서버로 열어야 합니다.
+빌드 과정이 없는 정적 페이지입니다. 저장소를 내려받아(Code → Download ZIP) 압축을 풀고 `index.html`을 브라우저로 열면 됩니다. 원전 데이터(약 5MB)를 읽는 데 몇 초 걸립니다.
 
-```bash
-python3 -m http.server 8000
-# 브라우저에서 http://localhost:8000
-```
-
-GitHub Pages로 켜면 그대로 배포할 수 있습니다.
 
 ## 파일 구성
 
@@ -21,8 +15,8 @@ GitHub Pages로 켜면 그대로 배포할 수 있습니다.
 | `detector.js` | 탐지 알고리즘과 전고어 사전(브라우저·node 겸용) |
 | `variants.js` | 이체자 → 대표자 표 (爲→為, 眞→真, 虗→虛 등) |
 | `samples.js` | 수업 자료 예시 원문 5편 |
-| `corpus.json` | 원전 코퍼스 `[{b: 책, g: 經史子集, sec: [{s: 편명, t: 본문}]}]` |
-| `tools/build_corpus.py` | Kanripo 저장소에서 `corpus.json`을 다시 만드는 스크립트 |
+| `corpus.js` | 원전 코퍼스 `window.CORPUS = [{b: 책, g: 經史子集, sec: [{s: 편명, t: 본문}]}]` |
+| `tools/build_corpus.py` | Kanripo 저장소에서 `corpus.js`를 다시 만드는 스크립트 |
 | `tools/test.js` | 예시 원문으로 탐지 결과를 터미널에 찍어 보는 테스트 |
 
 ## 원전 코퍼스
@@ -39,7 +33,7 @@ for id in KR1h0004 KR1h0001 KR1d0052 KR1d0001 KR1b0001 KR1c0001 KR1a0001 KR1e000
           KR2a0001 KR5c0126 KR5c0045 KR4a0001 KR4h0001 KR4d0079 KR6r0137; do
   git clone --depth 1 https://github.com/kanripo/$id.git kr_$id
 done
-cd .. && python3 tools/build_corpus.py --src kanripo --out corpus.json
+cd .. && python3 tools/build_corpus.py --src kanripo --out corpus.js
 ```
 
 ## 찾는 방법

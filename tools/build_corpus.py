@@ -4,7 +4,7 @@ import json, os, re, sys, glob
 import argparse
 ap = argparse.ArgumentParser(description='Kanripo 저장소에서 corpus.json을 만든다')
 ap.add_argument('--src', default='kanripo', help='kanripo/KRxxxx 저장소를 kr_KRxxxx 이름으로 clone해 둔 폴더')
-ap.add_argument('--out', default='corpus.json')
+ap.add_argument('--out', default='corpus.js')
 ARGS = ap.parse_args()
 DL = ARGS.src
 
@@ -127,8 +127,10 @@ def main():
     print('弘明集1', len(t), file=sys.stderr)
     docs.append({'b': '弘明集', 'g': '子', 'sec': [{'s': '卷1 (牟子理惑論 등)', 't': t}]})
 
+    data = json.dumps(docs, ensure_ascii=False, separators=(',', ':'))
     with open(ARGS.out, 'w', encoding='utf-8') as fp:
-        json.dump(docs, fp, ensure_ascii=False, separators=(',', ':'))
+        # .js면 <script>로 읽히게 감싼다(file://로 열어도 동작)
+        fp.write('window.CORPUS=' + data + ';\n' if ARGS.out.endswith('.js') else data)
     total = sum(len(s['t']) for d in docs for s in d['sec'])
     print('TOTAL chars', total, file=sys.stderr)
 

@@ -298,29 +298,27 @@ $('copy').addEventListener('click', async () => {
 // 첫 화면: 주옹설을 띄워 두고, 원전을 다 받으면 바로 탐지
 const first = SAMPLES[0]; setText(first.text, `${first.label} · ${first.by}`);
 
-async function loadCorpus() {
-  try {
-    const res = await fetch('corpus.json');
-    if (!res.ok) throw new Error(res.status);
-    const total = +res.headers.get('Content-Length') || 5104951;
-    const reader = res.body.getReader(); const chunks = []; let got = 0;
-    for (;;) {
-      const { done, value } = await reader.read(); if (done) break;
-      chunks.push(value); got += value.length;
-      $('loadbar').style.width = Math.min(100, got / total * 100).toFixed(1) + '%';
-      $('loadtxt').textContent = `원전 데이터를 불러오는 중… ${(got / 1048576).toFixed(1)} MB`;
-    }
-    const buf = new Uint8Array(got); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
+function loadCorpus() {
+  // <script>로 불러와서 파일을 더블클릭해 열어도(file://) 동작하게 한다
+  let w = 5; const tick = setInterval(() => { w = Math.min(92, w + 3); $('loadbar').style.width = w + '%'; }, 200);
+  const sc = document.createElement('script');
+  sc.src = 'corpus.js';
+  sc.onload = () => {
+    clearInterval(tick); $('loadbar').style.width = '100%';
     $('loadtxt').textContent = '원전 색인을 만드는 중…';
-    await new Promise((r) => setTimeout(r, 30));
-    corpus = A.prepareCorpus(JSON.parse(new TextDecoder().decode(buf)));
-    $('load').hidden = true;
-    $('loadtxt').textContent = `원전 ${corpus.secs.length.toLocaleString()}편, ${corpus.s.length.toLocaleString()}자를 불러왔습니다.`;
-    $('run').disabled = false;
-    run();
-  } catch (err) {
-    $('loadtxt').textContent = '원전 데이터를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.';
-  }
+    setTimeout(() => {
+      try {
+        corpus = A.prepareCorpus(window.CORPUS); window.CORPUS = null;
+        $('load').hidden = true;
+        $('loadtxt').textContent = `원전 ${corpus.secs.length.toLocaleString()}편, ${corpus.s.length.toLocaleString()}자를 불러왔습니다.`;
+        $('run').disabled = false;
+        run();
+      } catch (err) { $('loadtxt').textContent = '원전 색인을 만들지 못했습니다: ' + err.message; }
+    }, 30);
+  };
+  sc.onerror = () => { clearInterval(tick); $('loadtxt').textContent = 'corpus.js를 찾지 못했습니다. index.html과 같은 폴더에 있는지 확인하세요.'; };
+  $('loadtxt').textContent = '원전 데이터(약 5MB)를 불러오는 중…';
+  document.body.appendChild(sc);
 }
 loadCorpus();
 }

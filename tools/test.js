@@ -2,7 +2,7 @@ const fs=require('fs'), path=require('path'); const R=(f)=>path.join(__dirname,'
 const A=require(R('detector.js'));
 global.window={}; eval(fs.readFileSync(R('variants.js'),'utf8'));
 A.setVariants(window.VARIANTS);
-let t=Date.now(); const C=A.prepareCorpus(JSON.parse(fs.readFileSync(R('corpus.json'),'utf8'))); console.log('prep ms',Date.now()-t, C.s.length);
+let t=Date.now(); const C=(eval(fs.readFileSync(R('corpus.js'),'utf8')), A.prepareCorpus(window.CORPUS)); console.log('prep ms',Date.now()-t, C.s.length);
 eval(fs.readFileSync(R('samples.js'),'utf8'));
 for(const S of window.SAMPLES){ t=Date.now(); const r=A.detect(C,S.text); console.log('\n=====',S.label,'ms',Date.now()-t,'quotes',r.quotes.length,'lex',r.lex.length);
  for(const g of r.quotes){ const b=g.best, sc=C.secs[b.sec]; const cx=A.sourceContext(C,b,8);
