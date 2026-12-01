@@ -1,10 +1,14 @@
-"""Build a compact corpus JSON from Kanripo repos for the allusion detector."""
-import json, os, re, sys, glob
+"""Build a compact corpus JSON from Kanripo repos for the allusion detector.
 
-import argparse
-ap = argparse.ArgumentParser(description='Kanripo 저장소에서 corpus.json을 만든다')
+corpus.js와 함께 원천 기록(--manifest)을 남긴다: 저장소마다 쓴 Kanripo 커밋과
+생성물의 SHA-256. 같은 커밋으로 다시 만들면 corpus.js가 바이트 단위로 같아야 한다.
+"""
+import argparse, datetime, glob, hashlib, json, os, re, subprocess, sys
+
+ap = argparse.ArgumentParser(description='Kanripo 저장소에서 corpus.js를 만든다')
 ap.add_argument('--src', default='kanripo', help='kanripo/KRxxxx 저장소를 kr_KRxxxx 이름으로 clone해 둔 폴더')
 ap.add_argument('--out', default='corpus.js')
+ap.add_argument('--manifest', default='tools/corpus_sources.json', help='원천 커밋과 체크섬 기록(빈 문자열이면 쓰지 않음)')
 ARGS = ap.parse_args()
 DL = ARGS.src
 
@@ -58,8 +62,6 @@ def parse_book(bid, name):
 
     for f in files:
         juan = re.search(r'_(\d+)\.txt$', f).group(1)
-        if cur_title is None or not any(True for _ in []):
-            pass
         file_has_heading = False
         for raw in open(f, encoding='utf-8'):
             raw = raw.rstrip('\n')
@@ -107,6 +109,19 @@ def raw_join(path):
     return ''.join(out)
 
 
+def repo_commit(bid):
+    """clone해 둔 저장소의 HEAD 커밋과 날짜. git 저장소가 아니면 None."""
+    try:
+        out = subprocess.run(['git', '-C', f'{DL}/kr_{bid}', 'log', '-1', '--format=%H %cs'],
+                             capture_output=True, text=True, check=True).stdout.split()
+        return {'commit': out[0], 'date': out[1]}
+    except (OSError, subprocess.CalledProcessError, IndexError):
+        return None
+
+
+EXTRA = [('KR4d0079', '蘇軾 文集(赤壁賦)', '集'), ('KR6r0137', '弘明集', '子')]
+
+
 def main():
     docs = []
     for bid, name, grp in BOOKS:
@@ -133,6 +148,24 @@ def main():
         fp.write('window.CORPUS=' + data + ';\n' if ARGS.out.endswith('.js') else data)
     total = sum(len(s['t']) for d in docs for s in d['sec'])
     print('TOTAL chars', total, file=sys.stderr)
+
+    with open(ARGS.out, 'rb') as fp:
+        sha = hashlib.sha256(fp.read()).hexdigest()
+    print('SHA-256', sha, file=sys.stderr)
+    if ARGS.manifest:
+        sources = []
+        for bid, name, grp in BOOKS + EXTRA:
+            r = {'id': bid, 'book': name, 'url': f'https://github.com/kanripo/{bid}'}
+            r.update(repo_commit(bid) or {'commit': None, 'date': None})
+            sources.append(r)
+        man = {'output': os.path.basename(ARGS.out), 'sha256': sha, 'chars': total,
+               'built': datetime.date.today().isoformat(), 'sources': sources}
+        with open(ARGS.manifest, 'w', encoding='utf-8') as fp:
+            json.dump(man, fp, ensure_ascii=False, indent=1)
+            fp.write('\n')
+        missing = [r['id'] for r in sources if not r['commit']]
+        if missing:
+            print('커밋을 알 수 없는 저장소(git clone이 아님):', ' '.join(missing), file=sys.stderr)
 
 
 if __name__ == '__main__':

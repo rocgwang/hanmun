@@ -1,0 +1,113 @@
+{
+ "output": "corpus.js",
+ "sha256": "7167944b3555d5e3599042528138231bd4bf7c18f7024fe0a86931a466d9ad02",
+ "chars": 1689452,
+ "built": "2026-12-01",
+ "sources": [
+  {
+   "id": "KR1h0004",
+   "book": "論語",
+   "url": "https://github.com/kanripo/KR1h0004",
+   "commit": "89b65734d4386e2478179c77741a968bfc627abb",
+   "date": "2019-04-29"
+  },
+  {
+   "id": "KR1h0001",
+   "book": "孟子",
+   "url": "https://github.com/kanripo/KR1h0001",
+   "commit": "8decdf43d5a82b779f7950a7782b9a5e09659564",
+   "date": "2017-03-23"
+  },
+  {
+   "id": "KR1d0052",
+   "book": "禮記",
+   "url": "https://github.com/kanripo/KR1d0052",
+   "commit": "17289bc016009d28fbe51f98afd87d510da2b0ec",
+   "date": "2017-03-23"
+  },
+  {
+   "id": "KR1d0001",
+   "book": "周禮",
+   "url": "https://github.com/kanripo/KR1d0001",
+   "commit": "c23d8ef82aab810e199fd79ca6587b197ef6d40d",
+   "date": "2017-03-23"
+  },
+  {
+   "id": "KR1b0001",
+   "book": "尚書",
+   "url": "https://github.com/kanripo/KR1b0001",
+   "commit": "9fe0bc3d48dd383c54532e7b5b45f8adef56aca5",
+   "date": "2017-03-23"
+  },
+  {
+   "id": "KR1c0001",
+   "book": "詩經(毛詩)",
+   "url": "https://github.com/kanripo/KR1c0001",
+   "commit": "9d36bf3a055b7aba01597f0c0581838ef56dc497",
+   "date": "2017-03-23"
+  },
+  {
+   "id": "KR1a0001",
+   "book": "周易",
+   "url": "https://github.com/kanripo/KR1a0001",
+   "commit": "8284adbf9e3435d713180e24f05bf75f8b7d1d96",
+   "date": "2017-03-17"
+  },
+  {
+   "id": "KR1e0001",
+   "book": "春秋左傳",
+   "url": "https://github.com/kanripo/KR1e0001",
+   "commit": "dc3dc18e0039e05679d98bc650c2f980f8dcabac",
+   "date": "2017-03-23"
+  },
+  {
+   "id": "KR2a0001",
+   "book": "史記",
+   "url": "https://github.com/kanripo/KR2a0001",
+   "commit": "1c19dc6fa970b1c530fced9e8e3697d19163c26c",
+   "date": "2026-03-12"
+  },
+  {
+   "id": "KR5c0126",
+   "book": "莊子",
+   "url": "https://github.com/kanripo/KR5c0126",
+   "commit": "abb9cd323dfd9520894b56b3b8ba2ec0ea50554f",
+   "date": "2017-03-23"
+  },
+  {
+   "id": "KR5c0045",
+   "book": "老子(道德真經)",
+   "url": "https://github.com/kanripo/KR5c0045",
+   "commit": "7500e1006bffe7182a2addd0da1c9a554f762a9b",
+   "date": "2016-02-06"
+  },
+  {
+   "id": "KR4a0001",
+   "book": "楚辭",
+   "url": "https://github.com/kanripo/KR4a0001",
+   "commit": "b20545f0881fc3a969c463050073ef32d6d5e430",
+   "date": "2017-03-23"
+  },
+  {
+   "id": "KR4h0001",
+   "book": "文選",
+   "url": "https://github.com/kanripo/KR4h0001",
+   "commit": "b209c1ab5e47fc20bf53f3ce168b2c55cfc6ea58",
+   "date": "2017-03-23"
+  },
+  {
+   "id": "KR4d0079",
+   "book": "蘇軾 文集(赤壁賦)",
+   "url": "https://github.com/kanripo/KR4d0079",
+   "commit": "8792b969ff84b1131168b72db11559e9ac29b289",
+   "date": "2016-02-05"
+  },
+  {
+   "id": "KR6r0137",
+   "book": "弘明集",
+   "url": "https://github.com/kanripo/KR6r0137",
+   "commit": "e5ab2940c7a21c559c64e471b498946777fdbfd4",
+   "date": "2016-06-08"
+  }
+ ]
+}
