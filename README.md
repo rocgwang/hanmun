@@ -41,7 +41,8 @@ https://rocgwang.github.io/hanmun/
 | `notes.js` | 원전 책·편 해설, 원전 구절 풀이, 원문 속 쓰임(참고용으로 새로 씀)과 예시 원문 전체 번역(강의자료에서 옮김, 번역이 없는 허생전 제외) |
 | `corpus.js` | 원전 코퍼스 `window.CORPUS = [{b: 책, g: 經史子集, sec: [{s: 편명, t: 본문}]}]` |
 | `fonts/` | UI 글꼴 Gothic A1(400·700, SIL OFL) 자체 호스팅. 한문 글꼴 Noto Serif TC는 Google Fonts에서 받고, 오프라인이면 시스템 명조로 대체 |
-| `PRODUCT.md`, `DESIGN.md` | 제품 정의와 디자인 시스템(원고지 대조 방향) |
+| `PRODUCT.md`, `DESIGN.md` | 제품 정의와 디자인 시스템(taste-skill stone-blueprint 팔레트, 칸 맞춤 대조) |
+| `.claude/skills/design-taste-frontend/` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) 2.5.1 원본(MIT). Claude Code가 이 저장소에서 디자인 스킬로 읽는다. 출처는 그 안의 `SOURCE.md` |
 | `tools/build_corpus.py` | Kanripo 저장소에서 `corpus.js`를 다시 만들고 원천 기록을 남기는 스크립트 |
 | `tools/corpus_sources.json` | `corpus.js`를 만든 Kanripo 커밋 15개와 SHA-256 |
 | `tools/variants.py` | 이체자 표 `variants.js`를 만드는 스크립트 |

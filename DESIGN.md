@@ -2,45 +2,33 @@
 name: 전고 탐지기
 description: 한문 원문을 한 문장씩 번역과 번갈아 펼치고, 찾은 인용을 원전과 칸으로 맞대어 보여 주는 도구
 colors:
-  wongoji-cover: "#1d4a34"
-  wongoji-cover-deep: "#173c2a"
-  cover-ink: "#eef6f0"
-  cover-mute: "#b3d1bf"
-  cover-line: "#3f6d55"
-  sage-ground: "#e9f0eb"
-  sheet-white: "#ffffff"
-  ink: "#14201a"
-  mute: "#52615a"
-  line: "#c9dacd"
-  rule-green: "#3f9a5f"
-  cell-line: "#cfe5d6"
-  vermilion: "#c4321e"
-  vermilion-tint: "#fbdcd4"
-  vermilion-press: "#ad2a18"
-  blue: "#2356a3"
-  blue-tint: "#dae5f7"
-  violet: "#7a3c97"
-  violet-tint: "#efe0f5"
-  pencil-grey: "#6f7a73"
-  pencil-tint: "#eef1ef"
-  ochre: "#8a5a00"
-  ochre-tint: "#f7e8c8"
-  focus-tint: "#e6f1ea"
-  hover-tint: "#f4f8f5"
-  selection: "#cde8d6"
-  scrollbar: "#b4cdbc"
-  vermilion-press-alt: "#ad2a18"
-  vermilion-edge: "#ff9b88"
-  blue-edge: "#8fb3ec"
-  violet-edge: "#cf9ce6"
-  pencil-edge: "#a9b4ad"
-  context-ink: "#8b978f"
-  on-ink-mute: "#cfd8d2"
+  stone: "#dfdedb"
+  stone-surface: "#d3d2ce"
+  ink: "#26251e"
+  muted: "#5a5850"
+  line: "#c3c2bf"
+  cell-line: "#cdccc8"
+  blueprint: "#2456d6"
+  blueprint-press: "#244fbc"
+  vermilion: "#a8291a"
+  vermilion-tint: "#e7d2cd"
+  teal: "#0e6b63"
+  teal-tint: "#cedcd9"
+  rose: "#a3245a"
+  rose-tint: "#e6d1d7"
+  ochre: "#7a5000"
+  ochre-tint: "#e0d8c9"
+  pencil-grey: "#555c55"
+  pencil-tint: "#dadad6"
+  focus-tint: "#e9ebf0"
+  hover-tint: "#eaeae8"
+  selection: "#c5d0ea"
+  context-ink: "#83827d"
 typography:
   title:
     fontFamily: "Gothic A1, Apple SD Gothic Neo, Malgun Gothic, system-ui, sans-serif"
     fontSize: "24px"
-    fontWeight: 800
+    fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.01em"
   headline:
@@ -101,53 +89,57 @@ typography:
 rounded:
   none: "0px"
   sm: "4px"
+  md: "6px"
+  lg: "8px"
+  pill: "999px"
 spacing:
   xs: "4px"
   sm: "8px"
   md: "12px"
-  lg: "18px"
-  xl: "20px"
+  lg: "16px"
+  xl: "24px"
+  xxl: "32px"
   compare-cell: "44px"
 components:
   button-primary:
-    backgroundColor: "{colors.vermilion}"
-    textColor: "{colors.sheet-white}"
+    backgroundColor: "{colors.blueprint}"
+    textColor: "#ffffff"
     rounded: "{rounded.sm}"
-    padding: "8px 18px"
+    padding: "8px 24px"
     height: "44px"
   button-primary-hover:
-    backgroundColor: "{colors.vermilion-press}"
-    textColor: "{colors.sheet-white}"
-  button-cover-ghost:
-    backgroundColor: "{colors.wongoji-cover}"
-    textColor: "{colors.cover-ink}"
+    backgroundColor: "{colors.blueprint-press}"
+    textColor: "#ffffff"
+  button-secondary:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
-    padding: "8px 18px"
+    padding: "8px 24px"
     height: "44px"
   button-small:
-    backgroundColor: "{colors.sheet-white}"
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
-    padding: "4px 12px"
-    height: "36px"
+    padding: "4px 16px"
+    height: "44px"
   tab-selected:
-    backgroundColor: "{colors.cover-ink}"
-    textColor: "{colors.wongoji-cover}"
-    rounded: "{rounded.sm}"
-    padding: "6px 13px"
-    height: "40px"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.stone}"
+    rounded: "{rounded.pill}"
+    padding: "8px 12px"
+    height: "44px"
   filter-chip:
-    backgroundColor: "{colors.wongoji-cover-deep}"
-    textColor: "{colors.cover-ink}"
+    backgroundColor: "{colors.stone}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
     padding: "4px 12px"
-    height: "36px"
+    height: "44px"
   panel:
-    backgroundColor: "{colors.sheet-white}"
+    backgroundColor: "{colors.stone}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.lg}"
   reading-sentence:
-    backgroundColor: "{colors.sheet-white}"
+    backgroundColor: "{colors.stone}"
     textColor: "{colors.ink}"
     typography: "{typography.han-sentence}"
     padding: "12px 12px 14px"
@@ -155,25 +147,28 @@ components:
     backgroundColor: "{colors.vermilion-tint}"
     textColor: "{colors.ink}"
   compare-cell:
-    backgroundColor: "{colors.sheet-white}"
+    backgroundColor: "{colors.stone}"
     textColor: "{colors.ink}"
     typography: "{typography.han-compare}"
     width: "44px"
     height: "46px"
   book-chip:
-    backgroundColor: "{colors.sheet-white}"
+    backgroundColor: "{colors.stone}"
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
     padding: "3px 10px"
     height: "34px"
   book-chip-pressed:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.sheet-white}"
+    textColor: "{colors.stone}"
 ---
 
 # Design System: 전고 탐지기
 
 ## Overview
+
+> **2026-12-01 개편: taste-skill 적용.** `.claude/skills/design-taste-frontend`(Leonxlnx/taste-skill 2.5.1)의 시스템 규칙을 작업 화면에 맞는 만큼 들였다. 팔레트는 스킬의 `start.mjs deal`이 고른 **stone-blueprint**(돌 바탕, 먹 글자, 청사진 파랑 강조 하나), 반경 sharp(4/6/8), 간격 4·8·12·16·24·32·48, 44px 누를 자리, 버튼의 hover(1px 오름)·press(1px 내려감, .985) 반응과 150/120/90ms 시간, 보라 금지. 랜딩페이지용 규칙(한 화면 한 섹션, 히어로·사진·연출, 고정 머리띠, 글자 뒤 색칠 금지)은 두 판 대조 화면과 맞지 않아 들이지 않았다. 스킬의 글꼴 조합은 한글·한자가 없어 Gothic A1 + Noto Serif TC를 그대로 쓴다. 원고지 초록 표지 띠는 없어졌고, 원고지는 칸 맞춤과 문장 사이 괘선으로만 남는다.
+
 
 **Creative North Star: "The Shared Cell"**
 
@@ -182,42 +177,40 @@ components:
 배치는 작업 도구의 문법을 따른다. 위에 초록 표지 띠(제목, 예시 탭, 동작), 그 아래 건수와 종류 필터, 왼쪽에 한문·번역 대역 원문, 오른쪽에 칸 맞춤과 찾은 구절 목록. 원고지는 글꼴·색·밀도와 칸 맞춤이라는 대표 장치 하나로만 들어온다. 강의실 프로젝터가 기준이라 한문은 크게, 칸은 또렷하게, 바탕은 밝게 둔다.
 
 **Key Characteristics:**
-- 짙은 원고지 표지 초록 띠 + 옅은 회녹 바탕 + 흰 판
+- 돌색 무채 바탕(화면의 90% 이상) + 1px 먹 괘선, 강조색은 청사진 파랑 하나(탐지하기·포커스)
 - 원문 판: 한문 한 문장(세리프 22px) 아래 번역 한 문장(16px), 문장 사이 옅은 초록 선
 - 찾은 구절은 글자 바탕을 종류 색으로 칠하고 아래 3px 줄을 긋는다
 - 칸 맞춤: 원문 줄 위, 원전 줄 아래, 같은 글자 칸만 칠함
-- 모서리는 4px 이하, 그림자 없음
+- 모서리 sharp: 판 8px, 칸·입력 4px, 탭·출전 칩은 알약형. 그림자 없음
 - 자동 대조 결과는 늘 "후보"로 표시
 
 ## Colors
 
-표지 초록이 틀을 잡고, 원고지의 초록 괘선이 작업 면을 나누며, 네 가지 표시색이 탐지 종류 하나씩만 맡는다.
+화면은 돌색 무채색이 거의 전부이고, 색은 두 가지 일만 한다: 청사진 파랑은 동작(탐지하기 하나, 포커스 고리, 입력칸 포커스), 다섯 표시색은 탐지 종류 하나씩.
 
 ### Primary
-- **Wongoji Cover Green** (#1d4a34): 원고지 묶음 표지색. 맨 위 띠 전체, 선택된 탭의 글자색.
-- **Wongoji Cover Deep** (#173c2a): 건수와 필터가 있는 둘째 띠.
-- **Rule Green** (#3f9a5f): 원문 판 첫 문장 위의 굵은 선, 칸 맞춤 원문 줄의 윗줄, 포커스 윤곽선.
-- **Cell Line** (#cfe5d6): 원문 판의 문장 사이 선, 칸 맞춤의 칸막이, 입력창의 줄.
+- **Blueprint** (#2456d6, 누를 때 #244fbc, 글자 흰색 6.2:1): 채운 버튼은 탐지하기 하나. 포커스 고리 2px, 입력칸 포커스 테두리와 3px 옅은 고리.
 
-### Secondary
-- **Vermilion** (#c4321e / 바탕 #fbdcd4): 직접 인용. 그리고 주된 동작(탐지하기) 버튼 하나. 누를 때 #ad2a18.
-
-### Tertiary
-- **Blue** (#2356a3 / 바탕 #dae5f7): 변형 인용.
-- **Violet** (#7a3c97 / 바탕 #efe0f5): 전고어(사전 항목). 인용 표시와 겹치면 그 아래에 자주 줄을 한 겹 더 긋는다.
-- **Pencil Grey** (#6f7a73 / 바탕 #eef1ef): 약한 후보. 연한 바탕에 점선 밑줄.
-- **Ochre** (#8a5a00 / 바탕 #f7e8c8, 견본 테두리 #d7a849): 어순 바뀜(원전 대조와 두 원문 맞대기 모두). 분포 띠 막대 높이 62%.
+### 표시색 (탐지 종류)
+돌 바탕 위 글자 대비 4.5:1 이상으로 맞췄다. 바탕 칠은 #f3f2ef에 16%를 섞은 옅은 색.
+- **Vermilion** (#a8291a / 바탕 #e7d2cd): 직접 인용.
+- **Teal** (#0e6b63 / 바탕 #cedcd9): 변형 인용. (파랑은 동작 색이라 옮겼다)
+- **Rose** (#a3245a / 바탕 #e6d1d7): 전고어. 스킬의 보라 금지 규칙에 따라 자주에서 장밋빛으로 옮겼다. 인용 표시와 겹치면 그 아래에 줄을 한 겹 더 긋는다.
+- **Ochre** (#7a5000 / 바탕 #e0d8c9): 어순 바뀜(원전 대조와 두 원문 맞대기 모두). 분포 띠 막대 높이 62%.
+- **Pencil Grey** (#555c55 / 바탕 #dadad6): 약한 후보. 점선 밑줄.
 
 ### Neutral
-- **Sage Ground** (#e9f0eb): 작업 면 바탕.
-- **Sheet White** (#ffffff): 원문 판, 칸 맞춤 판, 목록 판.
-- **Ink** (#14201a): 본문 글자, 선택 윤곽선.
-- **Mute** (#52615a): 보조 글자, 번역 문장, 줄 이름(원문/원전).
-- **Line** (#c9dacd): 판 테두리와 구분선.
-- **Cover Ink / Cover Mute / Cover Line** (#eef6f0 / #b3d1bf / #3f6d55): 초록 띠 위의 글자·보조 글자·테두리.
+- **Stone Surface** (#d3d2ce): 작업 면 바탕, 판정 줄 바탕.
+- **Stone** (#dfdedb): 머리띠, 판, 칸 맞춤 칸.
+- **Ink** (#26251e, 돌 위 11.4:1): 본문 글자, 선택된 탭·출전 칩 바탕, 버튼 테두리, 원문 판 첫 괘선.
+- **Muted** (#5a5850, 5.3:1): 번역 문장, 줄 이름, 건수 설명. 라벨과 보조 글에만.
+- **Line / Cell Line** (#c3c2bf / #cdccc8): 판 테두리, 구분선, 칸막이.
+- **Focus Tint / Hover Tint** (#e9ebf0 / #eaeae8): 칸 맞춤에 보이는 문장, 목록 줄 hover.
 
 ### Named Rules
-**The One Meaning Rule.** 주홍·파랑·자주·연필 회색은 탐지 종류 하나씩만 뜻한다. 장식에 빌려 쓰지 않는다. 주홍의 예외는 탐지하기 버튼 하나뿐이다.
+**The One Meaning Rule.** 다섯 표시색은 탐지 종류 하나씩만 뜻한다. 장식에 빌려 쓰지 않는다. 파랑은 동작만 뜻한다.
+
+**The Data Colour Exception.** taste-skill은 글자 뒤 색칠을 금하지만, 이 도구에서 종류 색칠은 장식이 아니라 대조 결과 그 자체라서 남긴다. 그 밖의 글자에는 색을 쓰지 않는다.
 
 **The Light Projector Rule.** 밝은 테마 하나만 있다. 밝은 강의실에서 영사하므로 OS 다크 모드를 따라가지 않는다.
 
@@ -262,22 +255,23 @@ components:
 
 ## Shapes
 
-판과 칸 맞춤 칸은 각진 모서리(0px)다. 버튼, 탭, 필터, 출전 칩만 4px. 원전 데이터 밖의 출전 칩은 점선 테두리. 번호 표시는 1.5px 테두리의 각진 정사각형. 알약형은 쓰지 않는다.
+taste-skill `data-radius="sharp"`: 판 8px(`--r-lg`), 판정 줄 6px(`--r-md`), 입력·필터·버튼 4px(`--r-sm`, `--r-btn`). 예시 탭과 출전 칩은 알약형(999px). 칸 맞춤 칸은 각진 모서리. 원전 데이터 밖의 출전 칩은 점선 테두리. 번호 표시는 1.5px 테두리의 각진 정사각형.
 
 ## Components
 
 ### Buttons
-- **Shape:** 4px, 높이 44px.
-- **Primary (탐지하기):** vermilion 바탕, 흰 글자 700. 마우스를 올리면 #ad2a18.
-- **Cover Ghost (직접 입력):** 투명 바탕, cover-line 테두리, 마우스를 올리면 테두리가 cover-ink.
-- **Small (결과 복사):** 판 머리 36px, line 테두리, 마우스를 올리면 ink 테두리.
+- **Shape:** 4px, 높이 44px, 글자 16px 500, 좌우 24px. 줄바꿈하지 않는다.
+- **Primary (탐지하기):** 청사진 파랑 바탕, 흰 글자 700. 마우스를 올리면 #244fbc로 짙어지고 1px 오른다.
+- **Secondary (직접 입력, 파일 열기, 두 원문 맞대기, 결과 복사, 보고서 표):** 투명 바탕, 1px 먹 테두리. 마우스를 올리면 6% 먹을 깔고 1px 오른다.
+- **누름:** 모든 버튼·칩·판정 단추가 1px 내려가고 .985로 줄어든다(90ms). hover는 150ms 들어가고 120ms 나온다, cubic-bezier(.2,.8,.2,1). 움직임은 transform만.
+- **휴대폰:** 머리 버튼은 두 칸 격자, 탐지하기가 맨 위에 꽉 찬 너비.
 
 ### Navigation (예시 탭)
-- 초록 띠 위 탭 줄. 선택된 탭은 cover-ink 바탕에 초록 글자 700, 4px. 좌우 화살표 키로 이동.
+- 머리띠 안 탭 줄(44px). 쉬는 탭은 muted 글자 500, hover에 옅은 바탕. 선택된 탭은 먹 알약 위에 돌색 글자 700(taste-skill의 탭 표시). 좌우 화살표 키로 이동.
 
 ### Chips
-- **종류 필터:** 둘째 띠 위, cover-line 테두리 4px. 14px 견본 칸(종류 바탕색 + 밝은 종류 테두리, 약한 후보는 점선)과 건수(800, 고정폭). 꺼지면 테두리가 점선, 글자와 견본이 흐려진다.
-- **출전 칩:** 찾은 구절 판 머리. 책 이름(세리프 600)과 부·건수(經 2). 누르면 ink 바탕으로 눌린 상태, 그 책의 구절만 남고 나머지는 흐려진다.
+- **종류 필터:** 머리띠 둘째 줄, line 테두리 4px, 44px. 14px 견본 칸(종류 바탕색 + 종류 색 테두리, 약한 후보는 점선)과 건수(800, 고정폭). hover에 먹 테두리. 꺼지면 테두리가 점선, 글자와 견본이 흐려진다.
+- **출전 칩:** 찾은 구절 판 머리, 알약형 44px. 책 이름(세리프 600)과 부·건수(經 2, 13px). 누르면 ink 바탕으로 눌린 상태, 그 책의 구절만 남고 나머지는 흐려진다.
 
 ### Cards / Containers
 - 흰 판, 1px line 테두리, 각진 모서리. 머리는 12px 18px 안쪽 여백에 아래 구분선. 한쪽 막대 표시는 쓰지 않는다.
@@ -300,7 +294,7 @@ components:
 
 
 ### File Open (파일 열기)
-초록 띠의 보조 버튼과 화면 전체 끌어다 놓기. 끌어 오는 동안 표지 초록 반투명 막 위에 점선 테두리 상자 하나. 결과와 오류는 원문 판 머리 아래 한 줄 알림(성공은 옅은 초록, 오류는 주홍 바탕)으로 알리고, 오류 문장은 무엇이 문제인지와 어떻게 하면 되는지를 함께 말한다.
+머리띠의 보조 버튼과 화면 전체 끌어다 놓기. 끌어 오는 동안 먹 반투명 막 위에 점선 테두리 상자 하나. 결과와 오류는 원문 판 머리 아래 한 줄 알림(성공은 옅은 파랑 회색, 오류는 주홍 바탕)으로 알리고, 오류 문장은 무엇이 문제인지와 어떻게 하면 되는지를 함께 말한다.
 
 ### Verdict Row (판정 기록)
 칸 맞춤 카드 맨 위, hover-tint 바탕에 line 테두리 한 줄. 굵은 "판정" 뒤에 인정·기각·보류 세 버튼(누르면 ink로 채움, 다시 누르면 풀림)과 근거 입력칸. 기계가 찾은 후보를 사람이 판정한다는 두 단계 방법을 화면에 드러내는 장치다. 목록에는 작은 꼬리표로 판정을 단다: 인정은 ink 테두리, 기각은 mute 취소선, 보류는 mute 점선 테두리.
@@ -325,4 +319,6 @@ components:
 - **Don't** 판이나 목록 줄에 한쪽 막대 테두리를 쓴다.
 - **Don't** OS 다크 모드를 따라 자동으로 어두운 테마로 바꾼다.
 - **Don't** 표시색이나 빗금을 장식에 쓴다.
-- **Don't** 판에 그림자나 4px보다 둥근 모서리를 쓴다.
+- **Don't** 판에 그림자를 쓰거나 8px보다 둥근 모서리를 쓴다(탭·칩의 알약형은 예외).
+- **Don't** 보라·라벤더를 쓴다(taste-skill 규칙).
+- **Don't** 스크롤에 맞춰 판이나 줄이 나타나게 한다. 움직이는 것은 hover·press 반응과 칸 맞춤의 채움 하나뿐이다.
