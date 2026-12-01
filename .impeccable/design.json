@@ -1,103 +1,78 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-01T09:01:05.760083Z",
+ "generatedAt": "2026-12-01T12:00:00Z",
  "title": "Design System: 전고 탐지기",
  "extensions": {
   "colorMeta": {
-   "gamcheong-shell": {
+   "wongoji-cover": {
     "role": "primary",
-    "displayName": "Gamcheong Cover Blue",
-    "canonical": "#1c2846",
-    "tonalRamp": [
-     "#0b1022",
-     "#141c36",
-     "#1c2846",
-     "#2b3963",
-     "#45547f",
-     "#6e7ba1",
-     "#a3adc8",
-     "#dde2ee"
-    ]
+    "displayName": "Wongoji Cover Green",
+    "canonical": "#1d4a34",
+    "tonalRamp": ["#0d2419", "#173c2a", "#1d4a34", "#3f6d55", "#6f9a82", "#b3d1bf", "#d7e8dd", "#eef6f0"]
    },
-   "stamp-red": {
+   "rule-green": {
+    "role": "primary",
+    "displayName": "Rule Green",
+    "canonical": "#3f9a5f",
+    "tonalRamp": ["#1e4d2f", "#2f7547", "#3f9a5f", "#b4cdbc", "#cde8d6", "#cfe5d6", "#e6f1ea", "#f4f8f5"]
+   },
+   "vermilion": {
     "role": "secondary",
-    "displayName": "Seal Stamp Red",
-    "canonical": "#c8371b",
-    "tonalRamp": [
-     "#3d1209",
-     "#6e1f10",
-     "#a02d16",
-     "#c8371b",
-     "#e0573b",
-     "#ef8a72",
-     "#f7bdae",
-     "#fbe3dc"
-    ]
+    "displayName": "Vermilion",
+    "canonical": "#c4321e",
+    "tonalRamp": ["#4a140b", "#7a1f12", "#ad2a18", "#c4321e", "#e0573b", "#ff9b88", "#f7c3b7", "#fbdcd4"]
    },
-   "celadon-teal": {
+   "blue": {
     "role": "tertiary",
-    "displayName": "Celadon Teal",
-    "canonical": "#0c766f",
-    "tonalRamp": [
-     "#06302d",
-     "#0a4c48",
-     "#0c766f",
-     "#1f958d",
-     "#4fb6ad",
-     "#86d0c9",
-     "#bde6e2",
-     "#e6f5f3"
-    ]
+    "displayName": "Blue",
+    "canonical": "#2356a3",
+    "tonalRamp": ["#0d2142", "#163a70", "#2356a3", "#3f72bd", "#6c95d3", "#8fb3ec", "#bfd2f1", "#dae5f7"]
    },
-   "plum": {
+   "violet": {
     "role": "tertiary",
-    "displayName": "Plum",
-    "canonical": "#7a3590",
-    "tonalRamp": [
-     "#2a1032",
-     "#4a1d58",
-     "#7a3590",
-     "#9550aa",
-     "#b07cc2",
-     "#caa6d8",
-     "#e2cfeb",
-     "#f5ecf9"
-    ]
+    "displayName": "Violet",
+    "canonical": "#7a3c97",
+    "tonalRamp": ["#2b1236", "#4c2160", "#7a3c97", "#9558b0", "#b07cc8", "#cf9ce6", "#e2c9ee", "#efe0f5"]
    },
-   "cool-ground": {
+   "pencil-grey": {
     "role": "neutral",
-    "displayName": "Cool Ground",
-    "canonical": "#eff1f5"
+    "displayName": "Pencil Grey",
+    "canonical": "#6f7a73",
+    "tonalRamp": ["#2a302c", "#4a534e", "#6f7a73", "#8b978f", "#a9b4ad", "#cfd8d2", "#e3e9e5", "#eef1ef"]
    },
-   "ink": {
-    "role": "neutral",
-    "displayName": "Ink",
-    "canonical": "#141a27"
-   }
+   "sage-ground": { "role": "neutral", "displayName": "Sage Ground", "canonical": "#e9f0eb" },
+   "sheet-white": { "role": "neutral", "displayName": "Sheet White", "canonical": "#ffffff" },
+   "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#14201a" },
+   "mute": { "role": "neutral", "displayName": "Mute", "canonical": "#52615a" },
+   "line": { "role": "neutral", "displayName": "Line", "canonical": "#c9dacd" }
   },
-  "shadows": [
-   {
-    "name": "sticky-lift",
-    "value": "0 -17px 0 0 var(--bg), 0 8px 16px -10px rgb(20 26 39 / .35)",
-    "purpose": "붙어 있는 계보 판: 위쪽 틈을 바탕색으로 가리고 아래로 지나가는 쪽지와 분리."
-   }
-  ],
+  "typographyMeta": {
+   "title": { "displayName": "Title", "purpose": "맨 위 띠의 도구 이름." },
+   "headline": { "displayName": "Headline", "purpose": "판 머리 제목." },
+   "body": { "displayName": "Body", "purpose": "설명과 바닥글." },
+   "label": { "displayName": "Label", "purpose": "종류 표시, 필터, 보조 글자." },
+   "cell-number": { "displayName": "Cell Number", "purpose": "구절 첫 칸 귀퉁이 번호." },
+   "han-cell": { "displayName": "Han Cell", "purpose": "원문 원고지 한 칸 한 글자." },
+   "han-compare": { "displayName": "Han Compare", "purpose": "칸 맞춤의 원문·원전 줄." },
+   "han-source": { "displayName": "Han Source", "purpose": "원전 앞뒤 문맥." },
+   "han-list": { "displayName": "Han List", "purpose": "찾은 구절 목록." }
+  },
+  "shadows": [],
   "motion": [
    {
-    "name": "lineage-draw",
-    "value": "stroke-dashoffset 0.9s cubic-bezier(.16,1,.3,1)",
-    "purpose": "결과를 처음 그릴 때 계보 먹선이 한 번 그어짐. reduced-motion에서 생략."
+    "name": "cell-fill",
+    "value": "fill 0.5s cubic-bezier(.16,1,.3,1), 28ms stagger per matched cell",
+    "purpose": "칸 맞춤에서 구절이 바뀔 때 같은 글자 칸이 왼쪽부터 채워짐. reduced-motion에서 생략."
+   },
+   {
+    "name": "state-fade",
+    "value": "opacity 0.15s, background-color 0.15s",
+    "purpose": "초점 중 흐려지는 칸과 목록 줄, 버튼 바탕."
    }
   ],
   "breakpoints": [
-   {
-    "name": "mobile",
-    "value": "600px"
-   },
-   {
-    "name": "single-column",
-    "value": "980px"
-   }
+   { "name": "mobile", "value": "600px" },
+   { "name": "single-column", "value": "980px" }
   ]
  },
  "components": [
@@ -105,81 +80,97 @@
    "name": "Primary Button",
    "kind": "button",
    "refersTo": "button-primary",
-   "description": "주된 동작(탐지하기).",
+   "description": "주된 동작(탐지하기). 주홍은 이 버튼 하나에만 예외로 쓴다.",
    "html": "<button class=\"ds-btn-go\">탐지하기</button>",
-   "css": ".ds-btn-go{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid #bf3519;background:#bf3519;color:#fff;font:700 15px 'Gothic A1',sans-serif;cursor:pointer}.ds-btn-go:hover{filter:brightness(1.08)}.ds-btn-go:focus-visible{outline:2px solid #c8371b;outline-offset:2px}"
+   "css": ".ds-btn-go{min-height:44px;padding:8px 18px;border-radius:4px;border:1px solid #c4321e;background:#c4321e;color:#fff;font:700 15px 'Gothic A1',sans-serif;cursor:pointer;transition:background-color .15s}.ds-btn-go:hover{background:#ad2a18;border-color:#ad2a18}.ds-btn-go:focus-visible{outline:2.5px solid #3f9a5f;outline-offset:2px}"
+  },
+  {
+   "name": "Cover Ghost Button",
+   "kind": "button",
+   "refersTo": "button-cover-ghost",
+   "description": "초록 띠 위의 보조 동작(직접 입력).",
+   "html": "<div class=\"ds-cover\"><button class=\"ds-btn-ghost\">직접 입력</button></div>",
+   "css": ".ds-cover{background:#1d4a34;padding:14px}.ds-btn-ghost{min-height:44px;padding:8px 18px;border-radius:4px;border:1px solid #3f6d55;background:transparent;color:#eef6f0;font:700 15px 'Gothic A1',sans-serif;cursor:pointer}.ds-btn-ghost:hover{border-color:#eef6f0}.ds-btn-ghost:focus-visible{outline:2.5px solid #3f9a5f;outline-offset:2px}"
   },
   {
    "name": "Sample Tabs",
    "kind": "nav",
    "refersTo": "tab-selected",
-   "description": "감청 띠 위의 예시 작품 탭.",
-   "html": "<div class=\"ds-tabs\"><button class=\"ds-tab on\">주옹설</button><button class=\"ds-tab\">정인지 서</button></div>",
-   "css": ".ds-tabs{display:inline-flex;gap:2px;padding:3px;border:1px solid #33416a;border-radius:8px;background:#1c2846}.ds-tab{border:0;background:none;color:#aab4cd;min-height:40px;padding:6px 12px;border-radius:6px;font:15px 'Gothic A1',sans-serif;cursor:pointer}.ds-tab:hover{color:#eef1f8}.ds-tab.on{background:#eef1f8;color:#1c2846;font-weight:700}"
+   "description": "초록 띠 위의 예시 작품 탭.",
+   "html": "<div class=\"ds-tabbar\"><button class=\"ds-tab on\">주옹설</button><button class=\"ds-tab\">정인지 서</button><button class=\"ds-tab\">최만리 상소</button></div>",
+   "css": ".ds-tabbar{display:inline-flex;gap:2px;background:#1d4a34;padding:10px}.ds-tab{border:0;background:none;color:#b3d1bf;min-height:40px;padding:6px 13px;border-radius:4px;font:15px 'Gothic A1',sans-serif;cursor:pointer}.ds-tab:hover{color:#eef6f0;background:rgb(255 255 255/.07)}.ds-tab.on{background:#eef6f0;color:#1d4a34;font-weight:700}.ds-tab:focus-visible{outline:2.5px solid #3f9a5f;outline-offset:2px}"
   },
   {
-   "name": "Filter Chip",
+   "name": "Kind Filter",
    "kind": "chip",
    "refersTo": "filter-chip",
-   "description": "탐지 종류 켜고 끄기 + 개수.",
-   "html": "<span class=\"ds-f\"><i style=\"background:#c8371b\"></i>직접 인용 <b>4</b></span>",
-   "css": ".ds-f{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid #33416a;background:#1c2846;color:#eef1f8;font:14px 'Gothic A1',sans-serif}.ds-f i{width:10px;height:10px;border-radius:2px}.ds-f b{font-variant-numeric:tabular-nums}"
+   "description": "둘째 띠의 종류 필터와 건수. 꺼지면 점선.",
+   "html": "<div class=\"ds-strip\"><label class=\"ds-f\"><span class=\"ds-sw\"></span>직접 인용 <b>4</b></label><label class=\"ds-f off\"><span class=\"ds-sw w\"></span>약한 후보 <b>2</b></label></div>",
+   "css": ".ds-strip{display:flex;gap:6px;background:#173c2a;padding:9px}.ds-f{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px;border:1px solid #3f6d55;border-radius:4px;color:#eef6f0;font:14px 'Gothic A1',sans-serif;cursor:pointer}.ds-f b{font-weight:800;font-variant-numeric:tabular-nums}.ds-sw{width:14px;height:14px;border:1.5px solid #ff9b88;background:#fbdcd4}.ds-sw.w{border:1.5px dotted #a9b4ad;background:#eef1ef}.ds-f.off{color:#b3d1bf;border-style:dashed}.ds-f.off .ds-sw{opacity:.35}"
   },
   {
-   "name": "Source Card",
+   "name": "Wongoji Sheet",
+   "kind": "custom",
+   "refersTo": "sheet-cell",
+   "description": "원문 원고지. 찾은 구절은 칸을 칠하고 첫 칸에 번호.",
+   "html": "<div class=\"ds-cells\"><span class=\"ds-c\">夫</span><span class=\"ds-c ex\" data-num=\"2\">操</span><span class=\"ds-c ex\">舍</span><span class=\"ds-c ex\">無</span><span class=\"ds-c ex\">常</span><span class=\"ds-c pu\">.</span><span class=\"ds-c lx\" data-num=\"3\">浮</span><span class=\"ds-c lx\">游</span></div>",
+   "css": ".ds-cells{display:grid;grid-template-columns:repeat(8,40px);width:fit-content;border-top:2px solid #3f9a5f;border-left:1px solid #3f9a5f;background:#fff}.ds-c{position:relative;height:46px;display:grid;place-items:center;font:22px/1 'Noto Serif TC',serif;color:#14201a;border-right:1px solid #cfe5d6;border-bottom:1px solid #3f9a5f}.ds-c.pu{place-items:end start;padding:0 0 6px 5px;font-size:17px;color:#52615a}.ds-c.ex{background:#fbdcd4;box-shadow:inset 0 -3px 0 #c4321e}.ds-c.lx{background:#efe0f5;box-shadow:inset 0 -3px 0 #7a3c97}.ds-c[data-num]::before{content:attr(data-num);position:absolute;top:1px;left:2px;font:800 10px/1 'Gothic A1',sans-serif}.ds-c.ex[data-num]::before{color:#c4321e}.ds-c.lx[data-num]::before{color:#7a3c97}.ds-c.ex:hover{outline:2.5px solid #14201a;outline-offset:-2px}"
+  },
+  {
+   "name": "Cell Compare",
+   "kind": "custom",
+   "refersTo": "compare-cell",
+   "description": "대표 장치. 원문 줄과 원전 줄을 칸 단위로 맞대고 같은 글자 칸만 칠한다.",
+   "html": "<div class=\"ds-cmp\"><div class=\"ds-row a\"><span>원문</span><i></i><i class=\"m\">用</i><i class=\"m\">夏</i><i class=\"m\">變</i><i class=\"m\">夷</i><i class=\"gap\"></i><i class=\"m\">未</i></div><div class=\"ds-row\"><span>원전</span><i class=\"ctx\">聞</i><i class=\"m\">用</i><i class=\"m\">夏</i><i class=\"m\">變</i><i class=\"m\">夷</i><i>者</i><i class=\"m\">未</i></div></div>",
+   "css": ".ds-cmp{background:#fff;padding:14px 18px;--f:#2356a3;--t:#dae5f7}.ds-row{display:grid;grid-template-columns:3.4em repeat(7,44px);width:fit-content}.ds-row+.ds-row{margin-top:-1px}.ds-row span{font:13px 'Gothic A1',sans-serif;color:#52615a;align-self:center}.ds-row i{font:23px/1 'Noto Serif TC',serif;font-style:normal;height:46px;display:grid;place-items:center;border:1px solid #cfe5d6;margin:0 -1px -1px 0;color:#14201a}.ds-row.a i{border-top:2px solid #3f9a5f}.ds-row i.m{font-weight:700;background:var(--t);box-shadow:inset 0 -3px 0 var(--f)}.ds-row i.gap{background:repeating-linear-gradient(-45deg,transparent 0 5px,#cfe5d6 5px 6px)}.ds-row i.ctx{color:#8b978f}"
+  },
+  {
+   "name": "Book Chip",
+   "kind": "chip",
+   "refersTo": "book-chip",
+   "description": "출전별로 보기. 원전 데이터 밖은 점선.",
+   "html": "<div class=\"ds-books\"><button class=\"ds-bk\">孟子<small>經 2</small></button><button class=\"ds-bk on\">史記<small>史 1</small></button><button class=\"ds-bk out\">白居易<small>集 1</small></button></div>",
+   "css": ".ds-books{display:flex;gap:6px;background:#fff;padding:10px}.ds-bk{display:inline-flex;align-items:baseline;gap:6px;min-height:34px;padding:3px 10px;border:1px solid #c9dacd;border-radius:4px;background:#fff;color:#14201a;font:600 16px 'Noto Serif TC',serif;cursor:pointer}.ds-bk small{font:700 12px 'Gothic A1',sans-serif;color:#52615a}.ds-bk:hover{border-color:#14201a}.ds-bk.on{background:#14201a;border-color:#14201a;color:#fff}.ds-bk.on small{color:#cfd8d2}.ds-bk.out{border-style:dashed}"
+  },
+  {
+   "name": "Phrase List Row",
    "kind": "card",
    "refersTo": "panel",
-   "description": "구절과 원전 원문 대조 쪽지.",
-   "html": "<article class=\"ds-card\"><div class=\"ds-ch\"><span class=\"ds-no\">1</span><b>직접 인용</b><span class=\"ds-ph\">凌萬頃之</span></div><p class=\"ds-ctx\">縱一葦之所如，<mark>凌萬頃之</mark>茫然</p></article>",
-   "css": ".ds-card{background:#fff;border:1px solid #d6dae4;border-radius:10px;padding:14px 16px;color:#141a27;font:14px 'Gothic A1',sans-serif}.ds-ch{display:flex;gap:10px;align-items:center;color:#c8371b}.ds-no{display:grid;place-items:center;width:28px;height:28px;border:1.5px solid currentColor;font-weight:700}.ds-ph{font:600 20px 'Noto Serif TC',serif;color:#141a27}.ds-ctx{font:17px/1.95 'Noto Serif TC',serif;margin:10px 0 0}.ds-ctx mark{background:none;color:#c8371b;font-weight:700;box-shadow:inset 0 -2px 0 currentColor}"
-  },
-  {
-   "name": "Lineage Node",
-   "kind": "custom",
-   "refersTo": "lineage-node",
-   "description": "계보도의 출전 책 칸(점선은 원전 데이터 밖).",
-   "html": "<span class=\"ds-node\">楚辭</span><span class=\"ds-node out\">晉書</span>",
-   "css": ".ds-node{display:inline-grid;place-items:center;min-width:76px;height:40px;margin:4px;border:1.25px solid #141a27;border-radius:2px;background:#fff;font:20px 'Noto Serif TC',serif;color:#141a27;cursor:pointer}.ds-node:hover{border-width:2.25px}.ds-node.out{border-style:dashed}"
+   "description": "찾은 구절 목록 한 줄. 지금 칸 맞춤에 보이는 줄은 윤곽선.",
+   "html": "<ol class=\"ds-list\"><li class=\"ds-it\"><span class=\"ds-no\">1</span><span class=\"ds-p\">凌萬頃之</span><span class=\"ds-s\"><b>赤壁賦</b> · 직접 인용</span></li><li class=\"ds-it cur\"><span class=\"ds-no v\">4</span><span class=\"ds-p\">用夏變夷未聞變於夷者也</span><span class=\"ds-s\"><b>孟子</b> · 변형 인용</span></li></ol>",
+   "css": ".ds-list{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #c9dacd;width:420px}.ds-it{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:9px 18px;border-top:1px solid #c9dacd;cursor:pointer}.ds-it:first-child{border-top:0}.ds-it:hover{background:#f4f8f5}.ds-it.cur{background:#e6f1ea;box-shadow:inset 0 0 0 2px #14201a}.ds-no{display:inline-grid;place-items:center;min-width:28px;height:28px;border:1.5px solid #c4321e;color:#c4321e;font:800 13px 'Gothic A1',sans-serif}.ds-no.v{border-color:#2356a3;color:#2356a3}.ds-p{font:600 19px/1.4 'Noto Serif TC',serif;color:#14201a}.ds-s{font:13px 'Gothic A1',sans-serif;color:#52615a;white-space:nowrap}.ds-s b{font:600 15px 'Noto Serif TC',serif;color:#14201a}"
   }
  ],
  "narrative": {
-  "northStar": "The Printed Register",
-  "overview": "족보(族譜)의 인쇄 계보도에서 빌린 세계다. 출전이 되는 책은 조상, 원문에 들어온 구절은 후손으로 보고, 그 사이를 먹선의 직각 계단으로 잇는다. 작업 도구로서의 배치는 익숙한 도구의 문법을 따르고, 세계는 글꼴·색·밀도와 계보도라는 대표 장치 하나로만 들어온다.",
+  "northStar": "The Shared Cell",
+  "overview": "한국 학교 원고지에서 빌린 세계다. 한 칸에 한 글자가 앉으므로, 인용은 두 장의 원고지에서 같은 글자가 같은 칸 줄로 이어지는 것이 된다. 원문은 원고지 위에 펼쳐지고, 찾은 구절은 칸이 통째로 칠해진다. 고른 구절은 원문 줄과 원전 줄로 위아래에 칸을 맞춰 다시 쓴다. 일치율 퍼센트가 늘어선 표절 검사 표나, 밑줄만 그은 문단을 거부한다.\n\n배치는 작업 도구의 문법을 따른다. 위에 초록 표지 띠(제목, 예시 탭, 동작), 그 아래 건수와 종류 필터, 왼쪽에 원문 원고지, 오른쪽에 칸 맞춤과 찾은 구절 목록. 원고지는 글꼴·색·밀도와 칸 맞춤이라는 대표 장치 하나로만 들어온다. 강의실 프로젝터가 기준이라 한문은 크게, 칸은 또렷하게, 바탕은 밝게 둔다.",
   "keyCharacteristics": [
-   "감청 표지 띠 + 차가운 흰 작업 면, 밝은 테마가 기본",
-   "經·史·子·集 世 띠 위에 책이 놓이고 먹선 계단이 구절 번호로 내려오는 계보도",
-   "네 가지 표시색: 주홍(직접 인용), 청록(변형 인용), 자주(전고어), 회색 점선(약한 후보)",
-   "한문은 큰 세리프, 조작은 고딕",
+   "짙은 원고지 표지 초록 띠 + 옅은 회녹 바탕 + 흰 원고지 판",
+   "한 칸 한 글자: 굵은 초록 윗줄과 줄 밑 선, 옅은 초록 칸막이",
+   "찾은 구절은 칸 전체를 종류 색으로 칠하고 아래 3px 줄을 긋는다",
+   "칸 맞춤: 원문 줄 위, 원전 줄 아래, 같은 글자 칸만 칠함",
+   "모서리는 4px 이하, 그림자 없음",
    "자동 대조 결과는 늘 \"후보\"로 표시"
   ],
   "rules": [
-   {
-    "name": "The One Meaning Rule",
-    "body": "주홍·청록·자주·회색은 탐지 종류 하나씩만 뜻한다. 장식이나 강조에 빌려 쓰지 않는다. 주홍의 예외는 주된 동작 버튼 하나뿐이다.",
-    "section": "colors"
-   },
-   {
-    "name": "The Light Projector Rule",
-    "body": "기본은 밝은 테마다. 어두운 테마는 data-theme=\"dark\"로 명시할 때만 켠다.",
-    "section": "colors"
-   },
-   {
-    "name": "The Back Row Rule",
-    "body": "계보도의 책 이름은 1440px 화면에서 20px, 번호는 15px 아래로 내려가지 않는다.",
-    "section": "typography"
-   }
+   { "name": "The One Meaning Rule", "body": "주홍·파랑·자주·연필 회색은 탐지 종류 하나씩만 뜻한다. 장식에 빌려 쓰지 않는다. 주홍의 예외는 탐지하기 버튼 하나뿐이다.", "section": "colors" },
+   { "name": "The Light Projector Rule", "body": "밝은 테마 하나만 있다. 밝은 강의실에서 영사하므로 OS 다크 모드를 따라가지 않는다.", "section": "colors" },
+   { "name": "The One Cell One Glyph Rule", "body": "원문과 원전의 한자는 언제나 한 칸에 한 글자다. 칸 크기는 600px 아래에서만 줄인다(원고지 34px, 칸 맞춤 36px).", "section": "typography" },
+   { "name": "The Flat Paper Rule", "body": "원고지는 종이다. 판을 띄우는 그림자, 유리, 그라데이션을 쓰지 않는다. 빗금은 \"한쪽에만 있는 칸\"이라는 뜻으로만 쓴다.", "section": "elevation" }
   ],
   "dos": [
-   "Do 탐지 종류마다 정해진 한 가지 색과 밑줄 모양을 원문·계보·쪽지에 똑같이 쓴다.",
-   "Do 원전 원문에서 일치한 글자를 굵게 하고 같은 색 밑줄을 긋는다.",
+   "Do 한자는 한 칸에 한 글자로 쓴다. 원문, 칸 맞춤, 원전 사전 띠 모두.",
+   "Do 탐지 종류마다 정해진 색 하나를 원고지 칸, 번호, 목록, 칸 맞춤, 원전 문맥에 똑같이 쓴다.",
    "Do 자동 대조 결과가 \"후보\"라는 문장을 원문 판 아래에 늘 둔다.",
-   "Do 원전 데이터 밖의 출전은 점선 테두리와 경고 문장으로 구분한다."
+   "Do 원전 데이터 밖의 출전은 점선 테두리와 경고 문장으로 구분한다.",
+   "Do 건수와 칸 수는 고정폭 숫자로 쓴다."
   ],
   "donts": [
-   "Don't 쪽지나 판에 한쪽 막대 테두리를 쓴다.",
+   "Don't 일치율 퍼센트를 결과의 대표 숫자로 내세운다. 같은 글자 칸 수와 칸 맞춤이 근거다.",
+   "Don't 판이나 목록 줄에 한쪽 막대 테두리를 쓴다.",
    "Don't OS 다크 모드를 따라 자동으로 어두운 테마로 바꾼다.",
-   "Don't 1440px 화면에서 계보도의 책 이름을 20px 아래로 줄인다.",
-   "Don't 표시색을 장식에 쓴다."
+   "Don't 표시색이나 빗금을 장식에 쓴다.",
+   "Don't 판에 그림자나 4px보다 둥근 모서리를 쓴다."
   ]
  }
 }

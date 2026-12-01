@@ -8,20 +8,20 @@ related_targets: []
 # Surface: 전고 탐지기 (index.html)
 
 Scope: single-page tool. Mode: Operate (presented live in a 한문학강독 class on a projector; also used by typing new text).
-Audience/job: presenter loads a course text, runs detection, points at which source books feed which phrases; classmates read the original against the source.
+Audience/job: presenter loads a course text, runs detection, points at which phrases came from which source; classmates read the original against the source.
 Constraints: static files, file:// must work, corpus.js ~5MB loads with progress; results are candidates, never verdicts; source text side by side is the core.
-Memorable moment: the lineage panel lighting up the line from a source book down to the phrase.
+Memorable moment: picking a phrase and seeing the input row and the source row line up cell by cell on 원고지, matched cells filled.
 
 ## Direction contract
 
-THESIS: Allusion as descent. Sources are ancestors, quoted phrases are descendants, and the page draws the 족보 lineage between them. Refuses the plagiarism-report split view where matches are a flat list of percentages.
+THESIS: Allusion as shared cells. Every character sits in its own 원고지 cell, so a quotation is literally the same run of cells in two sheets. Refuses the plagiarism-report table of percentages and the flat highlighted paragraph.
 
-OWN-WORLD: 족보 printed lineage chart. 감청 cover blue shell header (#1d2a48 family), cool white work ground, black hairline lineage lines with right-angle steps, 世-row bands labelled 經·史·子·集. Han in Noto Serif TC, UI in Gothic A1. Marks: 주홍 stamp red = 직접 인용, 청록 = 변형 인용, 자주 = 전고어, grey dotted = 약한 후보.
+OWN-WORLD: Korean school 원고지. Deep green cover shell (#1d4a34 family), pale green-grey ground, white sheets ruled in green with a heavier top rule; Han in Noto Serif TC one per cell, UI in Gothic A1. Marks fill whole cells: 주홍 = 직접 인용, 청 = 변형 인용, 자주 = 전고어, 연필 회색 점선 = 약한 후보. Numbers tabular.
 
-STORY: The visitor sees which books a text draws on before reading any card, clicks a book or phrase to trace its line, reads phrase and source text side by side, and remembers every result is a candidate.
+STORY: The visitor sees the text laid on the sheet with filled cells and counts in the strip, clicks a filled run or a list item, and reads input and source rows aligned cell by cell; the caveat that results are candidates sits under the sheet.
 
-FIRST VIEWPORT: 감청 top bar: title left, sample-text tabs and 탐지 button right. Below, two work areas: left the annotated text (largest, ~55%); right the lineage panel (top: four 世 rows of source-book nodes with counts, stepped lines descending to numbered phrase stubs) above the source cards list. Counts strip under the bar.
+FIRST VIEWPORT: Green top bar: title left, sample tabs, 직접 입력 and 탐지하기 right. Count strip with kind filters below. Work area: left 원고지 sheet of the text (~57%); right top the 칸 맞춤 comparison of the selected phrase (input row over source row, source name and location), right below the numbered phrase list.
 
-FORM: candidate 7 of 7 (족보 계보도); seed:0e41f821154a8bd8. Signature interaction: hovering or selecting a book node highlights its lines, phrases and cards; selecting a phrase highlights its ancestor.
+FORM: candidate 1 of 7 (원고지 대조, IMPECCABLE’S PICK); seed:99b566f08a4d75da. Signature interaction: selecting a phrase outlines its cells on the sheet and aligns input and source rows cell by cell, matched cells filling left to right.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

@@ -1,31 +1,34 @@
 ---
 name: 전고 탐지기
-description: 한문 원문의 인용과 전고를 원전과 대조해 족보처럼 이어 보여 주는 도구
+description: 한문 원문을 한 칸 한 글자 원고지에 앉혀, 원전과 같은 글자 칸을 맞대어 보여 주는 도구
 colors:
-  gamcheong-shell: "#1c2846"
-  shell-ink: "#eef1f8"
-  shell-mute: "#aab4cd"
-  shell-line: "#33416a"
-  cool-ground: "#eff1f5"
-  panel-white: "#ffffff"
-  ink: "#141a27"
-  mute: "#566076"
-  line: "#d6dae4"
-  band-alt: "#e6e9f0"
-  stamp-red: "#c8371b"
-  stamp-red-tint: "#fbe3dc"
-  stamp-red-button: "#bf3519"
-  celadon-teal: "#0c766f"
-  celadon-teal-tint: "#d6efec"
-  plum: "#7a3590"
-  plum-tint: "#f1e2f6"
-  weak-grey: "#848b9c"
+  wongoji-cover: "#1d4a34"
+  wongoji-cover-deep: "#173c2a"
+  cover-ink: "#eef6f0"
+  cover-mute: "#b3d1bf"
+  cover-line: "#3f6d55"
+  sage-ground: "#e9f0eb"
+  sheet-white: "#ffffff"
+  ink: "#14201a"
+  mute: "#52615a"
+  line: "#c9dacd"
+  rule-green: "#3f9a5f"
+  cell-line: "#cfe5d6"
+  vermilion: "#c4321e"
+  vermilion-tint: "#fbdcd4"
+  vermilion-press: "#ad2a18"
+  blue: "#2356a3"
+  blue-tint: "#dae5f7"
+  violet: "#7a3c97"
+  violet-tint: "#efe0f5"
+  pencil-grey: "#6f7a73"
+  pencil-tint: "#eef1ef"
 typography:
   title:
     fontFamily: "Gothic A1, Apple SD Gothic Neo, Malgun Gothic, system-ui, sans-serif"
     fontSize: "24px"
     fontWeight: 800
-    lineHeight: 1.1
+    lineHeight: 1.15
     letterSpacing: "-0.01em"
   headline:
     fontFamily: "Gothic A1, Apple SD Gothic Neo, Malgun Gothic, system-ui, sans-serif"
@@ -42,195 +45,252 @@ typography:
     fontSize: "14px"
     fontWeight: 700
     lineHeight: 1.4
-  han-text:
-    fontFamily: "Noto Serif TC, Noto Serif CJK TC, Songti TC, MingLiU, PMingLiU, Batang, serif"
-    fontSize: "21px"
+  control:
+    fontFamily: "Gothic A1, Apple SD Gothic Neo, Malgun Gothic, system-ui, sans-serif"
+    fontSize: "15px"
     fontWeight: 400
-    lineHeight: 2.2
+    lineHeight: 1.4
+  caption:
+    fontFamily: "Gothic A1, Apple SD Gothic Neo, Malgun Gothic, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.5
+  cell-number:
+    fontFamily: "Gothic A1, Apple SD Gothic Neo, Malgun Gothic, system-ui, sans-serif"
+    fontSize: "10px"
+    fontWeight: 800
+    lineHeight: 1
+  han-cell:
+    fontFamily: "Noto Serif TC, Noto Serif CJK TC, Songti TC, MingLiU, PMingLiU, Batang, serif"
+    fontSize: "22px"
+    fontWeight: 400
+    lineHeight: 1
+  han-compare:
+    fontFamily: "Noto Serif TC, Noto Serif CJK TC, Songti TC, MingLiU, PMingLiU, Batang, serif"
+    fontSize: "23px"
+    fontWeight: 400
+    lineHeight: 1
   han-source:
     fontFamily: "Noto Serif TC, Noto Serif CJK TC, Songti TC, MingLiU, PMingLiU, Batang, serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.95
-  han-node:
+  han-list:
     fontFamily: "Noto Serif TC, Noto Serif CJK TC, Songti TC, MingLiU, PMingLiU, Batang, serif"
-    fontSize: "20px"
-    fontWeight: 400
-    lineHeight: 1
+    fontSize: "19px"
+    fontWeight: 600
+    lineHeight: 1.4
 rounded:
-  hair: "2px"
-  sm: "6px"
-  md: "8px"
-  lg: "10px"
-  pill: "999px"
+  none: "0px"
+  sm: "4px"
 spacing:
   xs: "4px"
   sm: "8px"
   md: "12px"
-  lg: "20px"
+  lg: "18px"
+  xl: "20px"
+  cell: "40px"
+  compare-cell: "44px"
 components:
   button-primary:
-    backgroundColor: "{colors.stamp-red-button}"
-    textColor: "{colors.panel-white}"
-    rounded: "{rounded.md}"
-    padding: "8px 18px"
-    height: "44px"
-  button-shell-ghost:
-    backgroundColor: "{colors.gamcheong-shell}"
-    textColor: "{colors.shell-ink}"
-    rounded: "{rounded.md}"
-    padding: "8px 18px"
-    height: "44px"
-  tab-selected:
-    backgroundColor: "{colors.shell-ink}"
-    textColor: "{colors.gamcheong-shell}"
+    backgroundColor: "{colors.vermilion}"
+    textColor: "{colors.sheet-white}"
     rounded: "{rounded.sm}"
-    padding: "6px 12px"
+    padding: "8px 18px"
+    height: "44px"
+  button-primary-hover:
+    backgroundColor: "{colors.vermilion-press}"
+    textColor: "{colors.sheet-white}"
+  button-cover-ghost:
+    backgroundColor: "{colors.wongoji-cover}"
+    textColor: "{colors.cover-ink}"
+    rounded: "{rounded.sm}"
+    padding: "8px 18px"
+    height: "44px"
+  button-small:
+    backgroundColor: "{colors.sheet-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "4px 12px"
+    height: "36px"
+  tab-selected:
+    backgroundColor: "{colors.cover-ink}"
+    textColor: "{colors.wongoji-cover}"
+    rounded: "{rounded.sm}"
+    padding: "6px 13px"
     height: "40px"
   filter-chip:
-    backgroundColor: "{colors.gamcheong-shell}"
-    textColor: "{colors.shell-ink}"
-    rounded: "{rounded.pill}"
+    backgroundColor: "{colors.wongoji-cover-deep}"
+    textColor: "{colors.cover-ink}"
+    rounded: "{rounded.sm}"
     padding: "4px 12px"
     height: "36px"
   panel:
-    backgroundColor: "{colors.panel-white}"
+    backgroundColor: "{colors.sheet-white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-  lineage-node:
-    backgroundColor: "{colors.panel-white}"
+    rounded: "{rounded.none}"
+  sheet-cell:
+    backgroundColor: "{colors.sheet-white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.hair}"
-    height: "40px"
-  lineage-stub:
-    backgroundColor: "{colors.panel-white}"
-    textColor: "{colors.stamp-red}"
-    rounded: "{rounded.hair}"
-    size: "32px"
+    typography: "{typography.han-cell}"
+    width: "40px"
+    height: "46px"
+  sheet-cell-quote:
+    backgroundColor: "{colors.vermilion-tint}"
+    textColor: "{colors.ink}"
+    width: "40px"
+    height: "46px"
+  compare-cell:
+    backgroundColor: "{colors.sheet-white}"
+    textColor: "{colors.ink}"
+    typography: "{typography.han-compare}"
+    width: "44px"
+    height: "46px"
+  book-chip:
+    backgroundColor: "{colors.sheet-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "3px 10px"
+    height: "34px"
+  book-chip-pressed:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.sheet-white}"
 ---
 
 # Design System: 전고 탐지기
 
 ## Overview
 
-**Creative North Star: "The Printed Register"**
+**Creative North Star: "The Shared Cell"**
 
-족보(族譜)의 인쇄 계보도에서 빌린 세계다. 출전이 되는 책은 조상, 원문에 들어온 구절은 후손으로 보고, 그 사이를 먹선의 직각 계단으로 잇는다. 작업 도구로서의 배치(위 띠, 왼쪽 원문, 오른쪽 계보와 쪽지)는 익숙한 도구의 문법을 따르고, 세계는 글꼴·색·밀도와 계보도라는 대표 장치 하나로만 들어온다.
+한국 학교 원고지에서 빌린 세계다. 한 칸에 한 글자가 앉으므로, 인용은 두 장의 원고지에서 같은 글자가 같은 칸 줄로 이어지는 것이 된다. 원문은 원고지 위에 펼쳐지고, 찾은 구절은 칸이 통째로 칠해진다. 고른 구절은 원문 줄과 원전 줄로 위아래에 칸을 맞춰 다시 쓴다. 일치율 퍼센트가 늘어선 표절 검사 표나, 밑줄만 그은 문단을 거부한다.
 
-감청 표지색 띠가 화면을 묶고, 작업 면은 차가운 흰 바탕이다. 한문은 명조 계열 세리프로 크고 넉넉하게, 설명과 조작은 고딕으로 작게 둔다. 강의실 프로젝터에서 뒷자리까지 읽히는 크기가 기준이다.
+배치는 작업 도구의 문법을 따른다. 위에 초록 표지 띠(제목, 예시 탭, 동작), 그 아래 건수와 종류 필터, 왼쪽에 원문 원고지, 오른쪽에 칸 맞춤과 찾은 구절 목록. 원고지는 글꼴·색·밀도와 칸 맞춤이라는 대표 장치 하나로만 들어온다. 강의실 프로젝터가 기준이라 한문은 크게, 칸은 또렷하게, 바탕은 밝게 둔다.
 
 **Key Characteristics:**
-- 감청 표지 띠 + 차가운 흰 작업 면, 밝은 테마가 기본
-- 經·史·子·集 世 띠 위에 책이 놓이고 먹선 계단이 구절 번호로 내려오는 계보도
-- 네 가지 표시색: 주홍(직접 인용), 청록(변형 인용), 자주(전고어), 회색 점선(약한 후보)
-- 한문은 큰 세리프, 조작은 고딕
+- 짙은 원고지 표지 초록 띠 + 옅은 회녹 바탕 + 흰 원고지 판
+- 한 칸 한 글자: 굵은 초록 윗줄과 줄 밑 선, 옅은 초록 칸막이
+- 찾은 구절은 칸 전체를 종류 색으로 칠하고 아래 3px 줄을 긋는다
+- 칸 맞춤: 원문 줄 위, 원전 줄 아래, 같은 글자 칸만 칠함
+- 모서리는 4px 이하, 그림자 없음
 - 자동 대조 결과는 늘 "후보"로 표시
 
 ## Colors
 
-한 가지 깊은 표지색이 틀을 잡고, 네 가지 표시색이 각각 한 가지 뜻만 맡는다.
+표지 초록이 틀을 잡고, 원고지의 초록 괘선이 작업 면을 나누며, 네 가지 표시색이 탐지 종류 하나씩만 맡는다.
 
 ### Primary
-- **Gamcheong Cover Blue** (gamcheong-shell): 족보 표지의 감청. 맨 위 띠 전체, 탭 선택의 글자색.
+- **Wongoji Cover Green** (#1d4a34): 원고지 묶음 표지색. 맨 위 띠 전체, 선택된 탭의 글자색.
+- **Wongoji Cover Deep** (#173c2a): 건수와 필터가 있는 둘째 띠.
+- **Rule Green** (#3f9a5f): 원고지의 굵은 괘선(윗줄, 줄 밑 선), 칸 맞춤 원문 줄의 윗줄, 포커스 윤곽선.
+- **Cell Line** (#cfe5d6): 칸 사이 옅은 칸막이, 입력창의 줄.
 
 ### Secondary
-- **Seal Stamp Red** (stamp-red / stamp-red-tint): 직접 인용. 원문 밑줄과 옅은 바탕, 계보도 번호 칸, 쪽지 표시.
-- **Seal Stamp Red Button** (stamp-red-button): 주된 동작(탐지하기) 버튼. 흰 글자와의 대비를 위해 한 단계 깊다.
+- **Vermilion** (#c4321e / 바탕 #fbdcd4): 직접 인용. 그리고 주된 동작(탐지하기) 버튼 하나. 누를 때 #ad2a18.
 
 ### Tertiary
-- **Celadon Teal** (celadon-teal / celadon-teal-tint): 변형 인용.
-- **Plum** (plum / plum-tint): 전고어(사전 항목). 원문에서는 이중 밑줄.
-- **Weak Grey** (weak-grey): 약한 후보. 점선 밑줄.
+- **Blue** (#2356a3 / 바탕 #dae5f7): 변형 인용.
+- **Violet** (#7a3c97 / 바탕 #efe0f5): 전고어(사전 항목). 인용 칸과 겹치면 칸 아래에 자주 줄을 한 겹 더 긋는다.
+- **Pencil Grey** (#6f7a73 / 바탕 #eef1ef): 약한 후보. 칸 안쪽 점선 테두리.
 
 ### Neutral
-- **Cool Ground** (cool-ground): 작업 면 바탕, 世 띠의 홀수 줄.
-- **Band Alt** (band-alt): 世 띠의 짝수 줄.
-- **Panel White** (panel-white): 원문·계보·쪽지 판.
-- **Ink** (ink): 본문 글자와 계보 먹선.
-- **Mute** (mute): 보조 글자, 世 띠 글자.
-- **Line** (line): 판 테두리와 구분선.
-- **Shell Ink / Shell Mute / Shell Line**: 감청 띠 위의 글자·보조 글자·테두리.
+- **Sage Ground** (#e9f0eb): 작업 면 바탕.
+- **Sheet White** (#ffffff): 원고지 판, 칸 맞춤 판, 목록 판.
+- **Ink** (#14201a): 본문 글자, 선택 윤곽선.
+- **Mute** (#52615a): 보조 글자, 문장부호 칸, 줄 이름(원문/원전).
+- **Line** (#c9dacd): 판 테두리와 구분선.
+- **Cover Ink / Cover Mute / Cover Line** (#eef6f0 / #b3d1bf / #3f6d55): 초록 띠 위의 글자·보조 글자·테두리.
 
 ### Named Rules
-**The One Meaning Rule.** 주홍·청록·자주·회색은 탐지 종류 하나씩만 뜻한다. 장식이나 강조에 빌려 쓰지 않는다. 주홍의 예외는 주된 동작 버튼 하나뿐이다.
+**The One Meaning Rule.** 주홍·파랑·자주·연필 회색은 탐지 종류 하나씩만 뜻한다. 장식에 빌려 쓰지 않는다. 주홍의 예외는 탐지하기 버튼 하나뿐이다.
 
-**The Light Projector Rule.** 기본은 밝은 테마다. 어두운 테마는 `data-theme="dark"`로 명시할 때만 켠다. 발표자 노트북이 다크 모드여도 화면이 남색으로 바뀌지 않게 한다.
+**The Light Projector Rule.** 밝은 테마 하나만 있다. 밝은 강의실에서 영사하므로 OS 다크 모드를 따라가지 않는다.
 
 ## Typography
 
 **Han Font:** Noto Serif TC (Noto Serif CJK TC, Songti TC, MingLiU, PMingLiU, Batang 순서로 대체)
 **UI Font:** Gothic A1 (400·700 자체 호스팅, 800은 700 파일로 대신)
 
-**Character:** 한문은 판본의 명조처럼 크고 차분하게, 한국어 조작 글자는 단단한 고딕으로 짧게.
+**Character:** 한문은 원고지 칸 한가운데 앉는 명조, 한국어 조작 글자는 단단한 고딕. 숫자는 모두 고정폭 숫자(tabular-nums).
 
 ### Hierarchy
-- **Title** (800, 24px, 1.1): 맨 위 띠의 도구 이름.
-- **Headline** (800, 16px): 판 머리 제목(원문 제목, 인용 계보).
-- **Body** (400, 16px, 1.6): 설명, 쪽지 메모. 바닥글은 78ch 안쪽.
-- **Label** (700, 14px): 쪽지의 종류 표시, 필터 칩, 출전 책 이름.
-- **Han Text** (400, 21px, 2.2): 원문 본문. 600px 아래에서 19px.
-- **Han Source** (400, 17px, 1.95): 쪽지의 원전 원문. 일치한 글자는 700에 같은 색 밑줄.
-- **Han Node** (20px): 계보도의 책 이름. 칸이 좁으면 칸 너비에 맞춰 줄이되 13px 아래로 내리지 않는다.
+- **Title** (800, 24px, 1.15): 맨 위 띠의 도구 이름.
+- **Headline** (800, 16px): 판 머리 제목(원문 제목, 칸 맞춤, 찾은 구절).
+- **Body** (400, 16px, 1.6): 설명, 바닥글(78ch 안쪽).
+- **Label** (700, 14px): 종류 표시, 필터, 판 머리 보조 글자.
+- **Control** (400~700, 15px): 탭과 버튼 글자.
+- **Caption** (400, 13px): 경고 문장, 칸 맞춤 줄 이름, 목록 오른쪽 종류, 출전 칩 건수.
+- **Cell Number** (800, 10px): 구절 첫 칸 왼쪽 위 귀퉁이 번호. 종류 색.
+- **Han Cell** (칸 너비의 55%, 40px 칸에서 22px): 원문 원고지 글자. 문장부호는 42%로 칸 왼쪽 아래(따옴표는 왼쪽 위)에 둔다.
+- **Han Compare** (칸 너비의 52%, 44px 칸에서 23px): 칸 맞춤 글자. 일치 칸은 700.
+- **Han Source** (17px, 1.95): 원전 앞뒤 문맥. 일치 글자는 700, 종류 색, 2px 밑줄.
+- **Han List** (600, 19px): 찾은 구절 목록.
 
 ### Named Rules
-**The Back Row Rule.** 계보도의 책 이름은 1440px 화면에서 20px, 번호는 15px 아래로 내려가지 않는다. 강의실 뒷자리 기준이다.
+**The One Cell One Glyph Rule.** 원문과 원전의 한자는 언제나 한 칸에 한 글자다. 칸 크기는 600px 아래에서만 줄인다(원고지 34px, 칸 맞춤 36px).
 
 ## Layout
 
-최대 너비 1320px, 좌우 여백 max(3vw, 16px). 981px 이상에서는 두 단(원문 1.05fr : 출전 1fr, 간격 20px)이다. 원문 판은 화면 높이에 맞춰 붙어 있고(sticky, top 16px) 안에서 스크롤한다. 오른쪽 단은 계보 판이 위에 붙어 있고 쪽지가 그 아래로 지나간다. 계보 판 위 16px 틈은 바탕색으로 가린다.
+최대 너비 1360px, 좌우 여백 max(3vw, 16px). 981px 이상에서는 두 단(원문 57 : 오른쪽 43, 간격 20px)이다. 두 단 모두 화면에 붙어 있고(sticky, top 16px, 높이 100vh − 32px) 안에서 스크롤한다. 오른쪽 단은 칸 맞춤 판(최대 64%)이 위, 찾은 구절 목록이 아래로 남은 높이를 채운다. 발표 중 한 화면 안에서 원문·대조·목록을 다 짚을 수 있게 하기 위해서다.
 
-980px 이하에서는 한 단으로 쌓고 순서는 계보 → 원문 → 쪽지다. 600px 이하에서는 예시 탭이 가로로 스크롤되고 동작 버튼이 너비를 나눠 갖는다. 계보도는 판보다 넓어지면 가로 스크롤한다. 간격 리듬은 4·8·12·20px.
+원고지는 `repeat(auto-fill, 40px)` 격자로 판 너비에 맞춰 칸 수가 정해지고, 줄바꿈은 다음 칸을 첫 열로 보낸다. 칸 맞춤의 열 수는 판 너비에서 계산하되(5~14칸), 맥락 칸 때문에 한두 칸만 넘어가면 맥락을 덜고 줄 길이를 고르게 나눈다.
+
+980px 이하에서는 한 단으로 쌓고 원고지 → 칸 맞춤 → 목록 순서다. 원고지는 70vh 안에서 스크롤하고, 칸을 누르면 칸 맞춤으로 스크롤한다. 600px 이하에서는 예시 탭이 가로로 스크롤되고 동작 버튼이 너비를 나눠 갖는다. 간격 리듬은 4·8·12·18·20px.
 
 ## Elevation & Depth
 
-평평한 판이 기본이다. 깊이는 테두리(1px line)와 바탕 단계(cool-ground → panel-white)로 만든다. 그림자는 붙어 있는 계보 판에 하나만 쓴다. 쪽지가 그 아래로 지나간다는 것을 알리는 용도다.
+그림자가 없다. 깊이는 바탕 단계(회녹 바탕 → 흰 판)와 1px 테두리, 원고지의 굵은 초록 괘선으로만 만든다. 선택 상태는 그림자가 아니라 2.5px ink 윤곽선이다.
 
-### Shadow Vocabulary
-- **Sticky Lift** (`0 8px 16px -10px rgb(20 26 39 / .35)`): 붙어 있는 계보 판 아래쪽. 위쪽 틈을 가리는 바탕색 그림자와 함께 쓴다.
+### Named Rules
+**The Flat Paper Rule.** 원고지는 종이다. 판을 띄우는 그림자, 유리, 그라데이션을 쓰지 않는다. 빗금은 "한쪽에만 있는 칸"이라는 뜻으로만 쓴다.
 
 ## Shapes
 
-판은 10px 둥근 모서리, 버튼은 8px, 탭은 6px, 칩은 알약형이다. 계보도 안의 책 칸과 번호 칸만 2px로 거의 각지게 두어 인쇄된 족보의 이름 칸처럼 보이게 한다. 원전 데이터 밖의 책은 점선 테두리다. 쪽지 번호도 각진 테두리 칸이다.
+판과 원고지 칸은 각진 모서리(0px)다. 버튼, 탭, 필터, 출전 칩만 4px. 원전 데이터 밖의 출전 칩은 점선 테두리. 번호 표시는 1.5px 테두리의 각진 정사각형. 알약형은 쓰지 않는다.
 
 ## Components
 
 ### Buttons
-- **Shape:** 8px, 높이 44px.
-- **Primary (탐지하기):** stamp-red-button 바탕, 흰 글자 700. 마우스를 올리면 조금 밝아진다.
-- **Shell Ghost (직접 입력):** 투명 바탕, shell-line 테두리, 마우스를 올리면 테두리가 shell-ink.
-- **Small (결과 복사):** 판 위 36px, line 테두리.
-
-### Chips (종류 필터)
-- **Style:** 알약형, shell-line 테두리, 색 견본 10px과 개수(숫자 700, 고정폭 숫자).
-- **State:** 꺼지면 테두리가 점선이 되고 글자와 견본이 흐려진다.
-
-### Cards / Containers (출전 쪽지)
-- **Corner Style:** 10px.
-- **Border:** 1px line 전체 테두리. 한쪽 막대 표시는 쓰지 않는다.
-- **Internal Padding:** 14px 16px.
-- **Anatomy:** 각진 번호 칸 + 종류 표시 + 원문 구절(세리프 20px), 그 아래 "출전 / 원전" 두 줄 대조.
-- **State:** 선택되면 ink 테두리 2겹, 계보 초점 중 관계없는 쪽지는 흐려진다.
-
-### Inputs / Fields
-- **Style:** 원문 판 안의 테두리 없는 큰 세리프 입력창(19px, 2.0).
-- **Focus:** 판 안쪽 2px 주홍 윤곽선.
+- **Shape:** 4px, 높이 44px.
+- **Primary (탐지하기):** vermilion 바탕, 흰 글자 700. 마우스를 올리면 #ad2a18.
+- **Cover Ghost (직접 입력):** 투명 바탕, cover-line 테두리, 마우스를 올리면 테두리가 cover-ink.
+- **Small (결과 복사):** 판 머리 36px, line 테두리, 마우스를 올리면 ink 테두리.
 
 ### Navigation (예시 탭)
-- **Style:** shell-line 테두리 안의 탭 묶음. 선택된 탭은 shell-ink 바탕에 감청 글자 700. 좌우 화살표 키로 이동한다.
+- 초록 띠 위 탭 줄. 선택된 탭은 cover-ink 바탕에 초록 글자 700, 4px. 좌우 화살표 키로 이동.
 
-### Lineage Chart (인용 계보도)
-經·史·子·集 世 띠를 줄마다 번갈아 칠하고, 각 책은 제 줄에 놓인다. 책 칸에서 먹선(1.75px)이 내려와 책마다 12px씩 다른 높이의 가로선으로 펼쳐지고, 구절 번호 칸(32px, 종류 색 테두리)으로 떨어진다. 책이나 번호를 누르면 이어진 선(3px), 원문 표시, 쪽지만 남고 나머지는 18%로 흐려진다. Esc로 풀린다. 처음 그릴 때 선이 한 번 그어지는 움직임(0.9s, ease-out)이 유일한 연출이며, 움직임 줄이기 설정에서는 생략한다.
+### Chips
+- **종류 필터:** 둘째 띠 위, cover-line 테두리 4px. 14px 견본 칸(종류 바탕색 + 밝은 종류 테두리, 약한 후보는 점선)과 건수(800, 고정폭). 꺼지면 테두리가 점선, 글자와 견본이 흐려진다.
+- **출전 칩:** 찾은 구절 판 머리. 책 이름(세리프 600)과 부·건수(經 2). 누르면 ink 바탕으로 눌린 상태, 그 책의 구절만 남고 나머지는 흐려진다.
+
+### Cards / Containers
+- 흰 판, 1px line 테두리, 각진 모서리. 머리는 12px 18px 안쪽 여백에 아래 구분선. 한쪽 막대 표시는 쓰지 않는다.
+
+### Inputs / Fields
+- **원문 입력:** 원문 판 안 테두리 없는 큰 세리프(20px, 줄 간격 40px)에 cell-line 가로줄을 그은 원고지 줄 공책.
+- **Focus:** 판 안쪽 2.5px rule-green 윤곽선.
+
+### Wongoji Sheet (원문 원고지)
+굵은 초록 윗줄(2px)과 줄 밑 선, 옅은 칸막이로 된 원고지. 찾은 구절은 칸 바탕을 종류 바탕색으로 칠하고 칸 아래에 종류 색 3px 줄을 긋는다. 첫 칸 귀퉁이에 번호. 첫 칸은 키보드로 갈 수 있는 버튼이다. 구절을 고르면 그 칸들에 ink 윤곽선, 다른 표시 칸은 30%로 흐려진다. Esc로 풀린다.
+
+### Cell Compare (칸 맞춤, 대표 장치)
+고른 구절을 "원문" 줄과 "원전" 줄로 위아래에 칸을 맞춰 쓴다. 같은 글자 칸만 종류 바탕색과 3px 줄로 칠한다. 한쪽에만 있는 글자의 맞은편은 빗금 칸, 바뀐 글자는 종류 색 굵은 글자, 원전 앞뒤 3칸은 흐린 맥락 글자다. 전고어는 원문 구절과 사전 원문을 두 띠로 쓰고 겹치는 글자만 칠한다. 아래에 같은 글자 칸 수, 원전 앞뒤 문맥, 관용구·약한 후보·원전 데이터 밖 경고, "같은 구절이 나오는 다른 곳"이 붙는다. 구절이 바뀌면 일치 칸이 왼쪽부터 28ms 간격으로 채워진다(0.5s, ease-out). 이것이 화면의 유일한 연출이며, 움직임 줄이기 설정에서는 생략한다.
+
+### Phrase List (찾은 구절)
+번호 칸, 구절(세리프), 오른쪽 끝에 책 이름과 종류. 지금 칸 맞춤에 보이는 줄은 옅은 초록 바탕에 ink 2px 안쪽 윤곽선. 위아래 화살표로 구절을 넘긴다.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** 탐지 종류마다 정해진 한 가지 색과 밑줄 모양(실선 바탕, 이중 밑줄, 점선)을 원문·계보·쪽지에 똑같이 쓴다.
-- **Do** 원전 원문에서 일치한 글자를 굵게 하고 같은 색 밑줄을 긋는다.
+- **Do** 한자는 한 칸에 한 글자로 쓴다. 원문, 칸 맞춤, 원전 사전 띠 모두.
+- **Do** 탐지 종류마다 정해진 색 하나를 원고지 칸, 번호, 목록, 칸 맞춤, 원전 문맥에 똑같이 쓴다.
 - **Do** 자동 대조 결과가 "후보"라는 문장을 원문 판 아래에 늘 둔다.
 - **Do** 원전 데이터 밖의 출전은 점선 테두리와 경고 문장으로 구분한다.
+- **Do** 건수와 칸 수는 고정폭 숫자로 쓴다.
 
 ### Don't:
-- **Don't** 쪽지나 판에 한쪽 막대 테두리를 쓴다.
+- **Don't** 일치율 퍼센트를 결과의 대표 숫자로 내세운다. 같은 글자 칸 수와 칸 맞춤이 근거다.
+- **Don't** 판이나 목록 줄에 한쪽 막대 테두리를 쓴다.
 - **Don't** OS 다크 모드를 따라 자동으로 어두운 테마로 바꾼다.
-- **Don't** 1440px 화면에서 계보도의 책 이름을 20px 아래로 줄인다. 이름이 길면 짧은 표기(左傳, 詩經)를 쓴다.
-- **Don't** 표시색을 장식에 쓴다.
+- **Don't** 표시색이나 빗금을 장식에 쓴다.
+- **Don't** 판에 그림자나 4px보다 둥근 모서리를 쓴다.
