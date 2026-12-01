@@ -129,7 +129,7 @@ textarea:focus-visible{outline-offset:-3px}
 .prow>span{font-size:13px;color:var(--mute);align-self:center}
 .pc{height:calc(var(--cc) * 1.05);display:grid;place-items:center;font:calc(var(--cc) * .52)/1 var(--han);border:1px solid var(--cellLine);margin:0 -1px -1px 0;background:var(--paper)}
 .prow.a .pc{border-top:2px solid var(--rule)}
-.pc.gap{background:repeating-linear-gradient(-45deg,transparent 0 5px,var(--cellLine) 5px 6px)}
+.pc.gap{background:var(--paper);outline:1.5px dashed var(--wk);outline-offset:-6px}
 .pc.ctx{color:var(--ctxInk)}
 .pc.m{font-weight:700;background:var(--fillT);box-shadow:inset 0 -3px 0 var(--fill)}
 .pc.diff{color:var(--fill);font-weight:700}
@@ -184,6 +184,22 @@ details .ctx{font-size:15px}
 
 /* 파일 */
 .notice{margin:0;padding:8px 18px;font-size:14px;background:var(--hl);border-bottom:1px solid var(--line)}
+/* 인용 분포 띠 */
+.dist{padding:10px 18px 8px;border-bottom:1px solid var(--line)}
+.dist-track{position:relative;height:44px;border-bottom:2px solid var(--rule);background:linear-gradient(var(--cellLine),var(--cellLine)) 0 50%/100% 1px no-repeat}
+.dm{position:absolute;bottom:0;min-width:5px;padding:0;border:0;border-radius:2px 2px 0 0;cursor:pointer;transition:opacity .15s,transform .15s;transform-origin:bottom}
+.dm.e{height:100%;background:var(--ex)}.dm.v{height:74%;background:var(--va)}.dm.l{height:50%;background:var(--lx)}.dm.w{height:28%;background:var(--wkEdge)}
+.dm:hover{transform:scaleY(1.06)}
+.dm:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px;z-index:2}
+.dm.on{outline:2.5px solid var(--ink);outline-offset:1px;z-index:2}
+.dist.focusing .dm:not(.on){opacity:.3}
+.dist-ends{display:flex;justify-content:space-between;margin-top:4px;font-size:13px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{width:18px;height:18px;border:1px solid var(--cellLine);background:var(--paper)}
+.legend .lg-m{background:var(--fillT);box-shadow:inset 0 -3px 0 var(--fill)}
+.legend .lg-gap{outline:1.5px dashed var(--wk);outline-offset:-5px}
+.legend .lg-diff{display:grid;place-items:center;font:700 13px/1 var(--han);font-style:normal;color:var(--fill)}
 .notice.err{background:var(--exT)}
 .drop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--scrim);pointer-events:none}
 .drop p{margin:0 16px;padding:28px 36px;border:2px dashed var(--shellInk);background:var(--shell);color:var(--shellInk);font-size:19px;font-weight:700;text-align:center}
@@ -223,6 +239,7 @@ footer a{color:var(--shell);text-underline-offset:3px}
   <section class="panel sheetp" aria-labelledby="srcTitle">
     <div class="ph"><h2 id="srcTitle">원문</h2><span class="sub" id="srcBy"></span><div class="r"><button class="sbtn" id="fullBtn" aria-pressed="true" hidden title="강의자료 번역을 한문 아래에 보이거나 숨깁니다">번역</button><button class="sbtn" id="copy">결과 복사</button></div></div>
     <p class="notice" id="notice" role="status" hidden></p>
+    <div class="dist" id="dist" hidden></div>
     <div class="sheet" id="view"></div>
     <textarea id="edit" hidden aria-label="한문 원문 입력" placeholder="한문 원문을 붙여 넣으세요. 구두점이나 한글 토가 섞여 있어도 됩니다."></textarea>
     <p class="caveat">자동 대조 결과는 후보입니다. 실제 전고인지는 원전과 맞대어 읽고 판단하세요.</p>
@@ -354,7 +371,7 @@ function render() {
   $('fullBtn').hidden = !hasFull;
   $('fullBtn').setAttribute('aria-pressed', showKo);
   $('fullBtn').textContent = '번역';
-  items = collect(); counts(); renderSheet(); renderBooks(); renderList(); renderCmp(); applyFocus(); }
+  items = collect(); counts(); renderDist(); renderSheet(); renderBooks(); renderList(); renderCmp(); applyFocus(); }
 
 function phraseOf(it) { const m = result.input.map; return text.slice(m[it.i0], m[it.i1 - 1] + 1); }
 const chAt = (s, i) => String.fromCodePoint(s.codePointAt(i));
@@ -473,6 +490,25 @@ function textSpans(pairs) {
   });
 }
 $('fullBtn').addEventListener('click', () => { showKo = !showKo; render(); });
+
+// ---------- 인용 분포 띠: 작품 전체에서 구절이 놓인 자리 ----------
+function renderDist() {
+  const box = $('dist');
+  if (!result || !items.length) { box.hidden = true; box.innerHTML = ''; return; }
+  const total = Math.max(1, result.input.s.length);
+  const marks = items.map((it) => {
+    const left = it.i0 / total * 100, width = (it.i1 - it.i0) / total * 100;
+    return `<button class="dm ${it.k}" data-n="${it.n}" style="left:${left.toFixed(3)}%;width:${width.toFixed(3)}%" aria-pressed="false" title="${it.n}번 ${KIND[it.k]} · ${esc(shortName(it.book))}" aria-label="${it.n}번 ${KIND[it.k]}, ${esc(phraseOf(it))}, ${esc(it.book)}"></button>`;
+  }).join('');
+  box.innerHTML = `<div class="dist-track" role="group" aria-label="작품 전체의 인용 분포. 막대를 누르면 그 구절의 칸 맞춤으로 갑니다.">${marks}</div><div class="dist-ends" aria-hidden="true"><span>처음</span><span>끝 · ${total.toLocaleString()}자</span></div>`;
+  box.hidden = false;
+}
+$('dist').addEventListener('click', (e) => {
+  const m = e.target.closest('.dm'); if (!m) return;
+  const n = +m.dataset.n;
+  if (focus && focus.n === n) { setFocus(null); return; }
+  setFocus({ n }, { list: true, sheet: true, card: true });
+});
 
 // ---------- 출전 칩과 구절 목록 ----------
 function renderBooks() {
@@ -657,7 +693,9 @@ function renderCmp(animate) {
   } else {
     const g = it.g, b = g.best, c = ctxHtml(b, 30), cols = alignQuote(it);
     const same = cols.filter((x) => x.t === 'm').length;
-    const notes = `<p class="cnote">같은 글자 <b>${same}</b>칸${it.k === 'v' ? ' · 빗금 칸은 한쪽에만 있는 글자, 색 글자는 바뀐 글자입니다' : ''}.</p>`
+    const gaps = cols.filter((x) => x.t === 'diff' && (!x.a || !x.b)).length, diffs = cols.filter((x) => x.t === 'diff' && x.a && x.b).length;
+    const notes = `<p class="cnote">같은 글자 <b>${same}</b>칸${it.k === 'v' ? ` · 빠진 글자 <b>${gaps}</b>칸 · 바뀐 글자 <b>${diffs}</b>칸` : ''}.</p>`
+      + (it.k === 'v' ? `<ul class="legend ck-v" aria-label="정렬 표시"><li><i class="lg-m"></i>같은 글자</li><li><i class="lg-gap"></i>빠진 글자(한쪽에만 있음)</li><li><i class="lg-diff">字</i>바뀐 글자</li></ul>` : '')
       + (g.common ? '<p class="warn">원전 여러 곳에 나오는 구절이라 관용구일 수 있습니다.</p>' : '')
       + (it.k === 'w' ? '<p class="warn">일치가 짧고 허사가 많아 약한 후보로 내렸습니다.</p>' : '');
     const rest = g.cands.slice(1, 9).map((ch) => { const x = ctxHtml(ch, 16); return `<p class="ctx"><small>${esc(x.sec.book)} · ${esc(x.sec.title)}</small><br>${x.html}</p>`; }).join('');
@@ -690,6 +728,8 @@ function applyFocus() {
   for (const el of $('view').querySelectorAll('.sent[data-a]')) el.classList.toggle('cur', !!r && +el.dataset.a <= r[1] && +el.dataset.b >= r[0]);
   for (const el of $('view').querySelectorAll('.mk[data-n],.num')) el.classList.toggle('on', test(el));
   for (const el of $('list').querySelectorAll('.it')) el.classList.toggle('dim', !!focus && !test(el));
+  $('dist').classList.toggle('focusing', !!focus);
+  for (const el of $('dist').querySelectorAll('.dm')) { el.classList.toggle('on', test(el)); el.setAttribute('aria-pressed', test(el)); }
   for (const el of $('books').querySelectorAll('.bk')) el.setAttribute('aria-pressed', !!focus && focus.book === el.dataset.book);
 }
 function setFocus(f, opts = {}) {
@@ -702,6 +742,13 @@ function setFocus(f, opts = {}) {
   if (focus && opts.list) { const r = $('list').querySelector(`.it[data-n="${shown}"]`); if (r) r.scrollIntoView({ block: 'nearest', behavior: sm }); }
   if (focus && opts.sheet) { const c = $('view').querySelector('.sent.cur') || $('view').querySelector('.mk.on'); if (c) c.scrollIntoView({ block: 'nearest', behavior: sm }); }
   if (focus && opts.cmp && matchMedia('(max-width:980px)').matches) $('cmp').scrollIntoView({ block: 'start', behavior: sm });
+  // 분포 띠에서 왔을 때: 구절 카드(칸 맞춤)를 맨 위로 보이고 포커스를 옮긴다
+  if (focus && opts.card) {
+    $('cmp').scrollTop = 0;
+    const card = $('cmp').closest('.cmpp');
+    if (card.getBoundingClientRect().top < 0 || matchMedia('(max-width:980px)').matches) card.scrollIntoView({ block: 'start', behavior: sm });
+    const no = $('cmp').querySelector('.chead .no'); if (no) { no.setAttribute('tabindex', '-1'); no.focus({ preventScroll: true }); }
+  }
 }
 $('view').addEventListener('click', (e) => { const t = e.target.closest('.mk[data-n],.num'); if (t) setFocus({ n: +t.dataset.n }, { list: true, cmp: true }); });
 $('view').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { const t = e.target.closest('.mk[data-n]'); if (t) { e.preventDefault(); setFocus({ n: +t.dataset.n }, { list: true, cmp: true }); } } });
