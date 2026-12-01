@@ -2,27 +2,27 @@
 name: 전고 탐지기
 description: 한문 원문을 한 문장씩 번역과 번갈아 펼치고, 찾은 인용을 원전과 칸으로 맞대어 보여 주는 도구
 colors:
-  stone: "#dfdedb"
-  stone-surface: "#d3d2ce"
+  stone: "#f7f6f3"
+  stone-surface: "#ecebe8"
   ink: "#26251e"
   muted: "#5a5850"
-  line: "#c3c2bf"
-  cell-line: "#cdccc8"
+  line: "#d8d7d3"
+  cell-line: "#e4e3e0"
   blueprint: "#2456d6"
   blueprint-press: "#244fbc"
   vermilion: "#a8291a"
-  vermilion-tint: "#e7d2cd"
+  vermilion-tint: "#f0dbd8"
   teal: "#0e6b63"
-  teal-tint: "#cedcd9"
+  teal-tint: "#d6e6e4"
   rose: "#a3245a"
-  rose-tint: "#e6d1d7"
+  rose-tint: "#efdae3"
   ochre: "#7a5000"
-  ochre-tint: "#e0d8c9"
+  ochre-tint: "#e8e1d4"
   pencil-grey: "#555c55"
-  pencil-tint: "#dadad6"
-  focus-tint: "#e9ebf0"
-  hover-tint: "#eaeae8"
-  selection: "#c5d0ea"
+  pencil-tint: "#e2e3e2"
+  focus-tint: "#edf0f7"
+  hover-tint: "#efeeea"
+  selection: "#d3dcf3"
   context-ink: "#83827d"
 typography:
   title:
@@ -192,20 +192,20 @@ components:
 - **Blueprint** (#2456d6, 누를 때 #244fbc, 글자 흰색 6.2:1): 채운 버튼은 탐지하기 하나. 포커스 고리 2px, 입력칸 포커스 테두리와 3px 옅은 고리.
 
 ### 표시색 (탐지 종류)
-돌 바탕 위 글자 대비 4.5:1 이상으로 맞췄다. 바탕 칠은 #f3f2ef에 16%를 섞은 옅은 색.
-- **Vermilion** (#a8291a / 바탕 #e7d2cd): 직접 인용.
-- **Teal** (#0e6b63 / 바탕 #cedcd9): 변형 인용. (파랑은 동작 색이라 옮겼다)
-- **Rose** (#a3245a / 바탕 #e6d1d7): 전고어. 스킬의 보라 금지 규칙에 따라 자주에서 장밋빛으로 옮겼다. 인용 표시와 겹치면 그 아래에 줄을 한 겹 더 긋는다.
-- **Ochre** (#7a5000 / 바탕 #e0d8c9): 어순 바뀜(원전 대조와 두 원문 맞대기 모두). 분포 띠 막대 높이 62%.
-- **Pencil Grey** (#555c55 / 바탕 #dadad6): 약한 후보. 점선 밑줄.
+돌 바탕 위 글자 대비 4.5:1 이상으로 맞췄다. 바탕 칠은 흰색에 17%를 섞은 옅은 색.
+- **Vermilion** (#a8291a / 바탕 #f0dbd8): 직접 인용.
+- **Teal** (#0e6b63 / 바탕 #d6e6e4): 변형 인용. (파랑은 동작 색이라 옮겼다)
+- **Rose** (#a3245a / 바탕 #efdae3): 전고어. 스킬의 보라 금지 규칙에 따라 자주에서 장밋빛으로 옮겼다. 인용 표시와 겹치면 그 아래에 줄을 한 겹 더 긋는다.
+- **Ochre** (#7a5000 / 바탕 #e8e1d4): 어순 바뀜(원전 대조와 두 원문 맞대기 모두). 분포 띠 막대 높이 62%.
+- **Pencil Grey** (#555c55 / 바탕 #e2e3e2): 약한 후보. 점선 밑줄.
 
 ### Neutral
-- **Stone Surface** (#d3d2ce): 작업 면 바탕, 판정 줄 바탕.
-- **Stone** (#dfdedb): 머리띠, 판, 칸 맞춤 칸.
-- **Ink** (#26251e, 돌 위 11.4:1): 본문 글자, 선택된 탭·출전 칩 바탕, 버튼 테두리, 원문 판 첫 괘선.
-- **Muted** (#5a5850, 5.3:1): 번역 문장, 줄 이름, 건수 설명. 라벨과 보조 글에만.
-- **Line / Cell Line** (#c3c2bf / #cdccc8): 판 테두리, 구분선, 칸막이.
-- **Focus Tint / Hover Tint** (#e9ebf0 / #eaeae8): 칸 맞춤에 보이는 문장, 목록 줄 hover.
+- **Stone Surface** (#ecebe8): 작업 면 바탕, 판정 줄 바탕.
+- **Stone** (#f7f6f3): 머리띠, 판, 칸 맞춤 칸. 스킬이 준 #dfdedb는 프로젝터에서 어두워 한 단계 밝혔다(2026-12-01).
+- **Ink** (#26251e, 판 위 14.2:1): 본문 글자, 선택된 탭·출전 칩 바탕, 버튼 테두리, 원문 판 첫 괘선.
+- **Muted** (#5a5850, 판 위 6.6:1): 번역 문장, 줄 이름, 건수 설명. 라벨과 보조 글에만.
+- **Line / Cell Line** (#d8d7d3 / #e4e3e0): 판 테두리, 구분선, 칸막이.
+- **Focus Tint / Hover Tint** (#edf0f7 / #efeeea): 칸 맞춤에 보이는 문장, 목록 줄 hover.
 
 ### Named Rules
 **The One Meaning Rule.** 다섯 표시색은 탐지 종류 하나씩만 뜻한다. 장식에 빌려 쓰지 않는다. 파랑은 동작만 뜻한다.
