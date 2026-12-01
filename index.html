@@ -9,6 +9,9 @@
 <link href="fonts/gothic-a1.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+/* Hallmark · checked: 2026-12-01 · genre: editorial (inferred) · scope: app
+ * floor: tokens, overflow-x clip, focus-visible, reduced-motion checked by hand (no Node: sloplint not run)
+ * built: the project · redesign: polish (원전 해석 대역) · v2.0.0 */
 :root{color-scheme:light;
  --shell:#1d4a34;--shell2:#173c2a;--shellInk:#eef6f0;--shellMute:#b3d1bf;--shellLine:#3f6d55;
  --bg:#e9f0eb;--paper:#ffffff;--ink:#14201a;--mute:#52615a;--line:#c9dacd;
@@ -16,12 +19,14 @@
  --ex:#c4321e;--exT:#fbdcd4;--va:#2356a3;--vaT:#dae5f7;--lx:#7a3c97;--lxT:#efe0f5;--wk:#6f7a73;--wkT:#eef1ef;
  --cell:40px;--cc:44px;
  --han:"Noto Serif TC","Noto Serif CJK TC","Songti TC","MingLiU","PMingLiU","Batang",serif;--ui:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ --hl:#e6f1ea;--hover:#f4f8f5;--sel:#cde8d6;--scroll:#b4cdbc;--exPress:#ad2a18;--exEdge:#ff9b88;--vaEdge:#8fb3ec;--lxEdge:#cf9ce6;--wkEdge:#a9b4ad;--ctxInk:#8b978f;--onInkMute:#cfd8d2;--shellHover:rgb(255 255 255/.07);--scrim:rgb(23 60 42/.82);
  --ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui);overflow-x:clip;caret-color:var(--rule)}
-::selection{background:#cde8d6;color:var(--ink)}
-*{scrollbar-color:#b4cdbc transparent;scrollbar-width:thin}
+::selection{background:var(--sel);color:var(--ink)}
+*{scrollbar-color:var(--scroll) transparent;scrollbar-width:thin}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2.5px solid var(--rule);outline-offset:2px}
 .wrap{max-width:1360px;margin:0 auto;padding-inline:max(3vw,16px)}
@@ -36,15 +41,15 @@ button{font:inherit;color:inherit}
 .mark i:nth-child(2n){border-right:0}.mark i:nth-child(n+3){border-bottom:0}
 h1{margin:0;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
 .brand p{margin:2px 0 0;font-size:13px;color:var(--shellMute)}
-.tabs{display:flex;flex-wrap:wrap;gap:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;order:3;width:100%}
 .tab{border:0;background:none;color:var(--shellMute);min-height:40px;padding:6px 13px;border-radius:4px;font-size:15px;cursor:pointer}
-.tab:hover{color:var(--shellInk);background:rgb(255 255 255/.07)}
+.tab:hover{color:var(--shellInk);background:var(--shellHover)}
 .tab[aria-selected=true]{background:var(--shellInk);color:var(--shell);font-weight:700}
 .acts{display:flex;gap:8px}
 .btn{min-height:44px;padding:8px 18px;border-radius:4px;border:1px solid var(--shellLine);background:transparent;color:var(--shellInk);font-size:15px;font-weight:700;cursor:pointer;transition:background-color .15s,border-color .15s}
 .btn:hover{border-color:var(--shellInk)}
-.btn.go{background:var(--ex);border-color:var(--ex);color:#fff}
-.btn.go:hover{background:#ad2a18;border-color:#ad2a18}
+.btn.go{background:var(--ex);border-color:var(--ex);color:var(--paper)}
+.btn.go:hover{background:var(--exPress);border-color:var(--exPress)}
 .btn:disabled{opacity:.5;cursor:progress}
 .strip{background:var(--shell2);padding-block:9px}
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--shellMute)}
@@ -57,7 +62,7 @@ h1{margin:0;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.01e
 .f:has(input:not(:checked)){color:var(--shellMute);border-style:dashed}
 .f:has(input:not(:checked)) .sw{opacity:.35}
 .f:has(input:focus-visible){outline:2px solid var(--shellInk);outline-offset:2px}
-.sw.e{background:var(--exT);border-color:#ff9b88}.sw.v{background:var(--vaT);border-color:#8fb3ec}.sw.l{background:var(--lxT);border-color:#cf9ce6}.sw.w{background:var(--wkT);border-color:#a9b4ad;border-style:dotted}
+.sw.e{background:var(--exT);border-color:var(--exEdge)}.sw.v{background:var(--vaT);border-color:var(--vaEdge)}.sw.l{background:var(--lxT);border-color:var(--lxEdge)}.sw.w{background:var(--wkT);border-color:var(--wkEdge);border-style:dotted}
 
 /* 작업 영역 */
 main{padding-block:20px 40px}
@@ -79,26 +84,32 @@ main{padding-block:20px 40px}
  .listp{flex:1 1 auto;min-height:200px;display:flex;flex-direction:column}.listp .list{overflow:auto;min-height:0;flex:1}
 }
 
-/* 원고지 */
-.sheet{padding:18px 20px 22px}
-.cells{display:grid;grid-template-columns:repeat(auto-fill,var(--cell));justify-content:center;border-top:2px solid var(--rule);border-left:1px solid var(--rule);width:fit-content;max-width:100%;margin-inline:auto}
-.c{position:relative;height:calc(var(--cell) * 1.15);display:grid;place-items:center;font:calc(var(--cell) * .55)/1 var(--han);border-right:1px solid var(--cellLine);border-bottom:1px solid var(--rule);transition:opacity .15s}
-.c.pu{place-items:end start;padding:0 0 6px 5px;font-size:calc(var(--cell) * .42);color:var(--mute)}
-.c.q{place-items:start start;padding:4px 0 0 5px}
-.c.br{grid-column-start:1}
-.c.ex{background:var(--exT);box-shadow:inset 0 -3px 0 var(--ex)}
-.c.va{background:var(--vaT);box-shadow:inset 0 -3px 0 var(--va)}
-.c.lx{background:var(--lxT);box-shadow:inset 0 -3px 0 var(--lx)}
-.c.ex.lx2,.c.va.lx2{box-shadow:inset 0 -3px 0 var(--ex),inset 0 -6px 0 var(--lxT),inset 0 -9px 0 var(--lx)}
-.c.va.lx2{box-shadow:inset 0 -3px 0 var(--va),inset 0 -6px 0 var(--vaT),inset 0 -9px 0 var(--lx)}
-.c.wk{background:var(--wkT);outline:1.5px dotted var(--wk);outline-offset:-4px}
-.c[data-n]{cursor:pointer}
-.c[data-num]::before{content:attr(data-num);position:absolute;top:1px;left:2px;font:800 10px/1 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.c.ex[data-num]::before{color:var(--ex)}.c.va[data-num]::before{color:var(--va)}.c.lx[data-num]::before{color:var(--lx)}.c.wk[data-num]::before{color:var(--wk)}
-.c[tabindex]:focus-visible{outline:2.5px solid var(--ink);outline-offset:-2px;z-index:1}
-.focusing .c[data-n]:not(.on){opacity:.3}
-.c.on{outline:2.5px solid var(--ink);outline-offset:-2px;z-index:1}
-.plain{font:20px/2.1 var(--han);white-space:pre-wrap;word-break:break-all;margin:0}
+/* 원문: 한문 한 문장, 그 아래 번역 한 문장 */
+.sheet{padding:14px 20px 22px}
+.read{max-width:780px;margin-inline:auto}
+.fsrc{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.sent{padding:12px 12px 14px;border-top:1px solid var(--cellLine);transition:background-color .15s}
+.sent:first-of-type,.fsrc+.sent{border-top:2px solid var(--rule)}
+.sent.cont{border-top:0;padding-top:2px}
+.sent.cur{background:var(--hl)}
+.sh{margin:0;font:22px/1.95 var(--han);word-break:break-all}
+.sk{margin:4px 0 0;font-size:16px;line-height:1.7;color:var(--mute);max-width:68ch}
+.sent.cur .sk{color:var(--ink)}
+.omit .sh{font:15px/1.6 var(--ui);color:var(--mute)}
+.no-ko .sk,.no-ko .omit,.no-ko .fsrc{display:none}
+.no-ko .sent.cont{padding-top:12px}
+.mk{cursor:pointer;padding:3px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:opacity .15s}
+.mk.ex{background:var(--exT);box-shadow:inset 0 -3px 0 var(--ex)}
+.mk.va{background:var(--vaT);box-shadow:inset 0 -3px 0 var(--va)}
+.mk.lx{background:var(--lxT);box-shadow:inset 0 -3px 0 var(--lx)}
+.mk.ex.lx2{box-shadow:inset 0 -3px 0 var(--ex),inset 0 -6px 0 var(--lxT),inset 0 -9px 0 var(--lx)}
+.mk.va.lx2{box-shadow:inset 0 -3px 0 var(--va),inset 0 -6px 0 var(--vaT),inset 0 -9px 0 var(--lx)}
+.mk.wk{background:var(--wkT);text-decoration:underline dotted var(--wk) 2px;text-underline-offset:7px}
+.num{font:800 11px/1 var(--ui);font-variant-numeric:tabular-nums;margin:0 2px 0 3px;vertical-align:.95em;cursor:pointer}
+.focusing .mk:not(.on),.focusing .num:not(.on){opacity:.3}
+.mk.on{outline:2.5px solid var(--ink);outline-offset:1px}
+.mk[tabindex]:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+.sbtn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .caveat{margin:0;padding:11px 20px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 textarea{display:block;width:100%;min-height:440px;border:0;background:var(--paper) repeating-linear-gradient(transparent 0 39px,var(--cellLine) 39px 40px) 0 17px/100% 40px local;color:var(--ink);font:20px/40px var(--han);padding:18px 22px;resize:vertical}
 textarea::placeholder{color:var(--mute);font:15px/40px var(--ui)}
@@ -119,7 +130,7 @@ textarea:focus-visible{outline-offset:-3px}
 .pc{height:calc(var(--cc) * 1.05);display:grid;place-items:center;font:calc(var(--cc) * .52)/1 var(--han);border:1px solid var(--cellLine);margin:0 -1px -1px 0;background:var(--paper)}
 .prow.a .pc{border-top:2px solid var(--rule)}
 .pc.gap{background:repeating-linear-gradient(-45deg,transparent 0 5px,var(--cellLine) 5px 6px)}
-.pc.ctx{color:#8b978f}
+.pc.ctx{color:var(--ctxInk)}
 .pc.m{font-weight:700;background:var(--fillT);box-shadow:inset 0 -3px 0 var(--fill)}
 .pc.diff{color:var(--fill);font-weight:700}
 .anim .pc.m{animation:fill .5s var(--ease) both;animation-delay:var(--d)}
@@ -141,12 +152,12 @@ details .ctx{font-size:15px}
 .bk{display:inline-flex;align-items:baseline;gap:6px;min-height:34px;padding:3px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);cursor:pointer;font:600 16px var(--han)}
 .bk small{font:700 12px var(--ui);color:var(--mute);font-variant-numeric:tabular-nums}
 .bk.out{border-style:dashed}
-.bk:hover{border-color:var(--ink)}.bk[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.bk[aria-pressed=true] small{color:#cfd8d2}
+.bk:hover{border-color:var(--ink)}.bk[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}.bk[aria-pressed=true] small{color:var(--onInkMute)}
 .list{list-style:none;margin:0;padding:0}
 .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:9px 18px;border-top:1px solid var(--line);cursor:pointer;transition:opacity .15s,background-color .15s}
 .it:first-child{border-top:0}
-.it:hover{background:#f4f8f5}
-.it[aria-current=true]{background:#e6f1ea;box-shadow:inset 0 0 0 2px var(--ink)}
+.it:hover{background:var(--hover)}
+.it[aria-current=true]{background:var(--hl);box-shadow:inset 0 0 0 2px var(--ink)}
 .it.dim{opacity:.38}
 .it .p{font:600 19px/1.4 var(--han)}
 .it .s{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
@@ -159,25 +170,22 @@ details .ctx{font-size:15px}
 .by{font-size:13px;font-weight:700;color:var(--mute);border:1px solid var(--line);padding:0 6px;border-radius:4px}
 .ko{margin:0;font-size:16px;line-height:1.75}
 .ko+.ko{margin-top:6px}
-.hz{margin:0 0 4px;font:16px/1.9 var(--han);color:var(--mute);word-break:break-all}
 .none{margin:0;font-size:14px;color:var(--mute)}
-.sec .pian{margin:6px 0 0;font-size:15px;line-height:1.7}
+.dh{margin:0;font:19px/1.9 var(--han);color:var(--ink);word-break:break-all}
+.dk{margin:2px 0 0;font-size:15px;line-height:1.7;color:var(--mute)}
+.dk+.dh{margin-top:10px}
+.sec.orig .dh{background:var(--hl);padding:0 8px;margin-inline:-8px}
+.hit{background:var(--fillT);box-shadow:inset 0 -2px 0 var(--fill);font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.near{margin-top:8px}
+.near .ctx{border-top:0;padding-top:0;margin-top:4px}
+.sec.book .ko{font-size:15px}
+.about{margin:6px 0 0;font-size:14px;line-height:1.65;color:var(--mute)}
 
-/* 전체 해석 */
-.fsrc{margin:0 0 10px;font-size:13px;color:var(--mute)}
-.fp{padding:10px 4px;border-top:1px solid var(--cellLine)}
-.fp:first-of-type{border-top:2px solid var(--rule)}
-.fp:has(.nb.on){background:#f4f8f5}
-.fh{margin:0;font:19px/1.9 var(--han);word-break:break-all}
-.fk{margin:4px 0 0;font-size:16px;line-height:1.75;max-width:68ch}
-.nb{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:6px;padding:0 4px;border:1.5px solid currentColor;background:var(--paper);font:800 12px var(--ui);font-variant-numeric:tabular-nums;cursor:pointer;vertical-align:3px}
-.nb:hover,.nb.on{outline:2px solid var(--ink);outline-offset:1px}
-.fp .gap{color:var(--mute);font:15px var(--ui)}
 
 /* 파일 */
-.notice{margin:0;padding:8px 18px;font-size:14px;background:#e6f1ea;border-bottom:1px solid var(--line)}
+.notice{margin:0;padding:8px 18px;font-size:14px;background:var(--hl);border-bottom:1px solid var(--line)}
 .notice.err{background:var(--exT)}
-.drop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgb(23 60 42/.82);pointer-events:none}
+.drop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--scrim);pointer-events:none}
 .drop p{margin:0 16px;padding:28px 36px;border:2px dashed var(--shellInk);background:var(--shell);color:var(--shellInk);font-size:19px;font-weight:700;text-align:center}
 
 footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--mute);font-size:14px}
@@ -188,14 +196,14 @@ footer p{max-width:78ch;margin:0 0 10px}
 footer a{color:var(--shell);text-underline-offset:3px}
 
 @media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.side{display:contents}.sheetp .sheet{max-height:70vh;overflow:auto}}
-@media(max-width:600px){:root{--cell:34px;--cc:36px}.top{gap:12px}.tabs{width:100%;flex-wrap:nowrap;overflow-x:auto}.tab{flex:0 0 auto;padding-inline:10px}.acts{width:100%}.acts .btn{flex:1}.filters{margin-left:0}.sheet{padding-inline:10px}.prog{flex-basis:100px}.it{grid-template-columns:auto minmax(0,1fr)}.it .s{grid-column:2;text-align:left}}
+@media(max-width:600px){:root{--cell:34px;--cc:36px}.top{gap:12px}.tabs{width:100%;flex-wrap:nowrap;overflow-x:auto}.tab{flex:0 0 auto;padding-inline:10px}.acts{width:100%}.acts .btn{flex:1}.filters{margin-left:0}.sheet{padding-inline:10px}.sh{font-size:20px}.sent{padding-inline:8px}.prog{flex-basis:100px}.it{grid-template-columns:auto minmax(0,1fr)}.it .s{grid-column:2;text-align:left}}
 @media(prefers-reduced-motion:reduce){.anim .pc.m{animation:none}.prog i,.c,.it,.btn{transition:none}}
 </style>
 </head>
 <body>
 <header class="shell">
   <div class="wrap top">
-    <div class="brand"><div class="mark" aria-hidden="true"><i>典</i><i>故</i><i>原</i><i>典</i></div><div><h1>전고 탐지기</h1><p>한 칸에 한 글자, 원문과 원전을 칸으로 맞댑니다</p></div></div>
+    <div class="brand"><div class="mark" aria-hidden="true"><i>典</i><i>故</i><i>原</i><i>典</i></div><div><h1>전고 탐지기</h1><p>한문 원문의 인용과 전고를 원전과 맞대어 봅니다</p></div></div>
     <div class="tabs" id="tabs" role="tablist" aria-label="수업 자료 예시"></div>
     <div class="acts"><button class="btn" id="toggle">직접 입력</button><button class="btn" id="open" title="텍스트 파일(.txt, .md, .csv, .html)을 원문으로 불러옵니다. 화면에 끌어다 놓아도 됩니다.">파일 열기</button><input type="file" id="file" hidden accept=".txt,.md,.csv,.tsv,.html,.htm,text/plain,text/html"><button class="btn go" id="run" disabled>탐지하기</button></div>
   </div>
@@ -213,7 +221,7 @@ footer a{color:var(--shell);text-underline-offset:3px}
 
 <main class="wrap grid">
   <section class="panel sheetp" aria-labelledby="srcTitle">
-    <div class="ph"><h2 id="srcTitle">원문</h2><span class="sub" id="srcBy"></span><div class="r"><button class="sbtn" id="fullBtn" aria-pressed="false" hidden>전체 해석</button><button class="sbtn" id="copy">결과 복사</button></div></div>
+    <div class="ph"><h2 id="srcTitle">원문</h2><span class="sub" id="srcBy"></span><div class="r"><button class="sbtn" id="fullBtn" aria-pressed="true" hidden title="강의자료 번역을 한문 아래에 보이거나 숨깁니다">번역</button><button class="sbtn" id="copy">결과 복사</button></div></div>
     <p class="notice" id="notice" role="status" hidden></p>
     <div class="sheet" id="view"></div>
     <textarea id="edit" hidden aria-label="한문 원문 입력" placeholder="한문 원문을 붙여 넣으세요. 구두점이나 한글 토가 섞여 있어도 됩니다."></textarea>
@@ -254,7 +262,7 @@ A.setVariants(window.VARIANTS);
 let corpus = null, result = null, text = '', items = [], editing = false, current = SAMPLES[0].id;
 let focus = null;   // {book} 또는 {n}
 let shown = 0;      // 칸 맞춤에 지금 그려 둔 구절 번호
-let showFull = false; // 원문 판에 전체 해석을 펼쳤는지
+let showKo = true;   // 원문 판에 강의자료 번역을 함께 보일지
 const NOTES = Object.assign({ BOOKS: {}, PASSAGES: {}, LEX: {}, FULL: {} }, window.NOTES);
 const hanOnly = (s) => (String(s).match(/\p{Script=Han}/gu) || []).join('');
 
@@ -343,21 +351,66 @@ function counts() {
 
 function render() {
   const hasFull = !!(current && NOTES.FULL[current]);
-  if (!hasFull) showFull = false;
   $('fullBtn').hidden = !hasFull;
-  $('fullBtn').setAttribute('aria-pressed', showFull);
-  $('fullBtn').textContent = showFull ? '원고지로' : '전체 해석';
+  $('fullBtn').setAttribute('aria-pressed', showKo);
+  $('fullBtn').textContent = '번역';
   items = collect(); counts(); renderSheet(); renderBooks(); renderList(); renderCmp(); applyFocus(); }
 
 function phraseOf(it) { const m = result.input.map; return text.slice(m[it.i0], m[it.i1 - 1] + 1); }
 const chAt = (s, i) => String.fromCodePoint(s.codePointAt(i));
 
-// ---------- 원고지 ----------
-const PUNCT = /[\p{P}\p{S}]/u, QUOTE = /["“‘「『(（\[]/;
+// ---------- 원문: 한문 한 문장, 그 아래 번역 한 문장 ----------
+const PUNCT = /[\p{P}\p{S}]/u;
+const HAS_HAN = /\p{Script=Han}/u;
+let segCache = [];   // 지금 원문 판에 그린 문장들 {a, b, ko}
+// 한문 문장 끝: . ? ! (닫는 따옴표·괄호까지). 한자가 없는 조각은 앞 문장에 붙인다.
+function hanSentences(x0, x1) {
+  const out = []; let s = x0;
+  for (let x = x0; x <= x1; x++) {
+    if (!/[.?!。？！]/.test(text[x])) continue;
+    let e = x; while (e + 1 <= x1 && /[”’"」』)）\]》]/.test(text[e + 1])) e++;
+    out.push([s, e]); s = e + 1; x = e;
+  }
+  if (s <= x1) out.push([s, x1]);
+  const res = [];
+  for (let [a, b] of out) {
+    while (a < b && /\s/.test(text[a])) a++;
+    if (HAS_HAN.test(text.slice(a, b + 1)) || !res.length) res.push([a, b]); else res[res.length - 1][1] = b;
+  }
+  return res;
+}
+function koSentences(k) {
+  const m = k.match(/[^.?!]+[.?!]+[”’"」』)]*\s*|[^.?!]+$/g);
+  return m ? m.map((s) => s.trim()).filter(Boolean) : [k];
+}
+// 강의자료 대목을 원문 위치로 옮기고, 한문과 번역의 문장 수가 같으면 한 문장씩 짝짓는다
+function segments() {
+  const R = pairRanges(), segs = [];
+  let last = -1;
+  const gap = (a) => { if (a > last + 1 && HAS_HAN.test(text.slice(last + 1, a))) segs.push({ a: last + 1, b: a - 1, ko: '' }); };
+  if (R) {
+    for (const p of R) {
+      if (p.a < 0) { if (p.h === '…') segs.push({ omit: true, ko: p.k }); continue; }
+      let [a, b] = textSpans([p])[0];
+      if (a <= last) a = last + 1;
+      gap(a); segs.push({ a, b, ko: p.k }); last = b;
+    }
+  }
+  gap(text.length);
+  const out = [];
+  for (const s of segs) {
+    if (s.omit) { out.push(s); continue; }
+    const hs = hanSentences(s.a, s.b);
+    if (!s.ko) { hs.forEach(([a, b]) => out.push({ a, b, ko: '' })); continue; }
+    const ks = koSentences(s.ko);
+    if (hs.length > 1 && hs.length === ks.length) hs.forEach(([a, b], i) => out.push({ a, b, ko: ks[i], cont: i > 0 }));
+    else out.push({ a: s.a, b: s.b, ko: s.ko });
+  }
+  return out;
+}
 function renderSheet() {
   const view = $('view');
-  if (!text.trim()) { view.innerHTML = '<p class="empty">원문이 비어 있습니다. 직접 입력을 눌러 붙여 넣거나, 파일 열기로 텍스트 파일을 불러오세요.</p>'; return; }
-  if (showFull) { renderFull(); return; }
+  if (!text.trim()) { segCache = []; view.innerHTML = '<p class="empty">원문이 비어 있습니다. 직접 입력을 눌러 붙여 넣거나, 파일 열기로 텍스트 파일을 불러오세요.</p>'; return; }
   const n = text.length, kinds = new Array(n).fill(''), owner = new Array(n).fill(0), starts = new Map();
   if (result) {
     const map = result.input.map;
@@ -367,34 +420,38 @@ function renderSheet() {
       const arr = starts.get(a) || []; arr.push(it.n); starts.set(a, arr);
     }
   }
-  let html = '', br = false;
-  for (let i = 0; i < n; i++) {
-    const cp = text.codePointAt(i), ch = String.fromCodePoint(cp);
-    if (cp > 0xFFFF) i++;
-    if (ch === '\n') { br = true; continue; }
-    if (/\s/.test(ch)) continue;
-    const x = cp > 0xFFFF ? i - 1 : i;
-    let cls = 'c';
-    if (br) { cls += ' br'; br = false; }
-    if (PUNCT.test(ch)) cls += QUOTE.test(ch) ? ' pu q' : ' pu';
-    let attr = '';
-    if (kinds[x]) {
-      const k = kinds[x].trim().split(' ');
-      const main = k.find((c) => c !== 'lx') || 'lx';
-      cls += ' ' + main + (main !== 'lx' && k.includes('lx') ? ' lx2' : '');
-      attr = ` data-n="${owner[x]}"`;
-      const st = starts.get(x);
-      if (st) {
-        const it = items[st[0] - 1];
-        attr += ` data-num="${st.join('·')}" tabindex="0" role="button" aria-label="${st[0]}번 ${KIND[it.k]}: ${esc(phraseOf(it))}"`;
-      }
+  const han = (a, b) => {
+    let h = '', i = a;
+    while (i <= b) {
+      let j = i; while (j + 1 <= b && kinds[j + 1] === kinds[i] && owner[j + 1] === owner[i] && !starts.has(j + 1)) j++;
+      const seg = esc(text.slice(i, j + 1));
+      if (kinds[i]) {
+        const ks = kinds[i].trim().split(' '), main = ks.find((c) => c !== 'lx') || 'lx';
+        const st = starts.get(i), it = st && items[st[0] - 1];
+        const num = st ? `<sup class="num k-${it.k}" data-n="${st[0]}" aria-hidden="true">${st.join('·')}</sup>` : '';
+        const lab = st ? ` tabindex="0" role="button" aria-label="${st[0]}번 ${KIND[it.k]}: ${esc(phraseOf(it))}"` : '';
+        h += `${num}<span class="mk ${main}${main !== 'lx' && ks.includes('lx') ? ' lx2' : ''}" data-n="${owner[i]}"${lab}>${seg}</span>`;
+      } else h += seg;
+      i = j + 1;
     }
-    html += `<span class="${cls}"${attr}>${esc(ch)}</span>`;
-  }
-  view.innerHTML = `<div class="cells" lang="zh-Hant">${html}</div>`;
+    return h;
+  };
+  segCache = segments();
+  const hasKo = segCache.some((s) => s.ko);
+  view.innerHTML = `<div class="read${showKo ? '' : ' no-ko'}">`
+    + (hasKo ? '<p class="fsrc">번역: 2026년 2학기 한문학강독 강의자료</p>' : '')
+    + segCache.map((s) => s.omit
+      ? `<div class="sent omit"><p class="sh">(중략)</p><p class="sk">${esc(s.ko)}</p></div>`
+      : `<div class="sent${s.cont ? ' cont' : ''}" data-a="${s.a}" data-b="${s.b}"><p class="sh" lang="zh-Hant">${han(s.a, s.b)}</p>${s.ko ? `<p class="sk">${esc(s.ko)}</p>` : ''}</div>`).join('')
+    + '</div>';
+}
+// 구절이 걸친 문장과 그 번역
+function sentFor(it) {
+  const m = A.normalize(text).map, x0 = m[it.i0], x1 = m[it.i1 - 1];
+  return segCache.filter((s) => !s.omit && s.ko && s.a <= x1 && s.b >= x0).map((s) => ({ a: s.a, b: s.b, h: text.slice(s.a, s.b + 1).trim(), k: s.ko, x0, x1 }));
 }
 
-// ---------- 원문 전체 해석 (강의자료 번역) ----------
+// ---------- 강의자료 번역 대목 ----------
 function pairRanges() {
   const P = current && NOTES.FULL[current]; if (!P) return null;
   const S = A.normalize(text).s; let from = 0;
@@ -404,20 +461,18 @@ function pairRanges() {
     return { h, k, a, b: a >= 0 ? a + n.length : -1 };
   });
 }
-function koFor(it) {
-  const R = pairRanges(); if (!R) return [];
-  return R.filter((p) => p.a >= 0 && it.i0 < p.b && it.i1 > p.a).map((p) => p.k);
+// 대목의 원문 글자 위치 [첫 글자, 끝 글자]. 앞뒤의 여는·닫는 부호까지 넣는다.
+function textSpans(pairs) {
+  const map = A.normalize(text).map;
+  return pairs.map((p) => {
+    let x1 = map[p.b - 1];
+    while (x1 + 1 < text.length && /[\s.,!?;:。，！？；：…"”’」』)）\]》]/.test(text[x1 + 1])) x1++;
+    let x0 = map[p.a];
+    while (x0 > 0 && /[《"“‘「『(（\[]/.test(text[x0 - 1])) x0--;
+    return [x0, x1];
+  });
 }
-function renderFull() {
-  const R = pairRanges() || [];
-  $('view').innerHTML = `<p class="fsrc">강의자료 번역 (2026년 2학기 한문학강독). 번호를 누르면 그 구절을 칸 맞춤에 엽니다.</p>` + R.map((p) => {
-    const its = p.a < 0 ? [] : items.filter((it) => it.i0 < p.b && it.i1 > p.a);
-    const nb = its.map((it) => `<button class="nb k-${it.k}" data-n="${it.n}" aria-label="${it.n}번 ${KIND[it.k]}">${it.n}</button>`).join('');
-    const h = p.h === '…' ? '<span class="gap">(중략)</span>' : esc(p.h);
-    return `<div class="fp"><p class="fh" lang="zh-Hant">${h}${nb}</p><p class="fk">${esc(p.k)}</p></div>`;
-  }).join('');
-}
-$('fullBtn').addEventListener('click', () => { showFull = !showFull; render(); $('view').scrollTop = 0; });
+$('fullBtn').addEventListener('click', () => { showKo = !showKo; render(); });
 
 // ---------- 출전 칩과 구절 목록 ----------
 function renderBooks() {
@@ -524,18 +579,63 @@ function passageOf(ch) {
   const c = A.sourceContext(corpus, ch, 0);
   return NOTES.PASSAGES[`${c.sec.book}|${hanOnly(c.sec.text.slice(c.o0, c.o1))}`];
 }
-const secHtml = (title, by, body) => `<section class="sec"><h3>${title}${by ? `<span class="by">${by}</span>` : ''}</h3>${body}</section>`;
-function notesHtml(it, P, book) {
+const secHtml = (title, by, body, cls) => `<section class="sec${cls ? ' ' + cls : ''}"><h3>${title}${by ? `<span class="by">${by}</span>` : ''}</h3>${body}</section>`;
+
+// 한문을 문장으로 나눈 위치 [시작, 끝) 목록. 구두점이 없는 원전은 통째로 한 문장.
+function hanCuts(s) {
+  const out = []; let a = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (!/[。？！.?!]/.test(s[i])) continue;
+    let e = i + 1; while (e < s.length && /[」』”’）)\]\s]/.test(s[e])) e++;
+    out.push([a, e]); a = e; i = e - 1;
+  }
+  if (a < s.length && HAS_HAN.test(s.slice(a))) out.push([a, s.length]); else if (out.length && a < s.length) out[out.length - 1][1] = s.length;
+  return out.length ? out : [[0, s.length]];
+}
+// 글자마다 칠할지(flags)에 따라 일치한 글자를 감싼다
+function hitHtml(s, flags, a, b) {
+  let h = '', i = a;
+  while (i < b) { let j = i; while (j + 1 < b && flags[j + 1] === flags[i]) j++; const t = esc(s.slice(i, j + 1)); h += flags[i] ? `<span class="hit">${t}</span>` : t; i = j + 1; }
+  return h.trim();
+}
+// 원전 문장 가운데 원문과 같은 글자 표시: 인용은 일치 구간, 전고어는 같은 글자
+function srcFlags(s, it) {
+  const f = new Array(s.length).fill(false);
+  if (it.k === 'l') { const ph = new Set([...hanOnly(phraseOf(it))]); for (let i = 0; i < s.length; i++) if (ph.has(s[i])) f[i] = true; return f; }
+  const n = A.normalize(s), c = A.sourceContext(corpus, it.g.best, 0), t = c.sec.text;
+  for (const [m0, m1] of c.marks) {
+    const q = A.normalize(t.slice(m0, m1)).s; if (!q) continue;
+    for (let k = n.s.indexOf(q); k >= 0; k = n.s.indexOf(q, k + 1)) for (let x = n.map[k]; x <= n.map[k + q.length - 1]; x++) f[x] = true;
+  }
+  return f;
+}
+// 한문 한 문장, 그 아래 풀이 한 문장. 문장 수가 다르면 한문 전체 아래 풀이 전체.
+function pairDy(src, trans, it) {
+  const f = srcFlags(src, it), cuts = hanCuts(src), ks = trans ? koSentences(trans) : [];
+  if (ks.length && cuts.length === ks.length) return cuts.map(([a, b], i) => `<p class="dh" lang="zh-Hant">${hitHtml(src, f, a, b)}</p><p class="dk">${esc(ks[i])}</p>`).join('');
+  return `<p class="dh" lang="zh-Hant">${hitHtml(src, f, 0, src.length)}</p>` + (trans ? `<p class="dk">${esc(trans)}</p>` : '');
+}
+function notesHtml(it, P, book, ctx) {
   let h = '';
-  if (it.k === 'l') { if (P && P.trans) h += secHtml('원전 풀이', P.by || '참고용 풀이', `<p class="ko">${esc(P.trans)}</p>`); }
-  else if (P) h += secHtml('원전 풀이', '참고용 풀이', `<p class="ko">${esc(P.trans)}</p>`);
-  else h += secHtml('원전 풀이', '', `<p class="none">이 구절에는 풀이 자료가 없습니다. 풀이는 예시 작품에서 찾은 직접·변형 인용과 전고어에만 붙여 두었습니다.</p>`);
-  const ko = koFor(it);
-  if (ko.length) h += secHtml('원문 해석', '강의자료 번역', ko.map((k) => `<p class="ko">${esc(k)}</p>`).join(''));
+  // 원전: 한문 아래 풀이
+  const src = it.k === 'l' ? (P && P.trans ? it.l.entry.quote : '') : P && P.src;
+  let body = src ? pairDy(src, P.trans, it) : '';
+  if (ctx) body = src
+    ? body + `<details class="near"><summary>원전 앞뒤 더 보기</summary><p class="ctx" lang="zh-Hant">${ctx}</p></details>`
+    : `<p class="dh" lang="zh-Hant">${ctx}</p><p class="none">이 구절에는 풀이가 없습니다. 풀이는 예시 작품에서 찾은 직접·변형 인용과 전고어에만 붙여 두었습니다.</p>`;
+  if (body) h += secHtml('원전', src ? (P.by || '참고용 풀이') : '', body);
+  // 원문: 원문 판에서 칠한 문장과 그 번역
+  const ss = sentFor(it);
+  if (ss.length) h += secHtml('원문', '강의자료 번역', ss.map((s) => {
+    const f = []; for (let x = s.a; x <= s.b; x++) f.push(x >= s.x0 && x <= s.x1);
+    const seg = text.slice(s.a, s.b + 1);
+    return `<p class="dh" lang="zh-Hant">${hitHtml(seg, f, 0, seg.length)}</p><p class="dk">${esc(s.k)}</p>`;
+  }).join(''), 'orig');
+  // 쓰임과 해설
   const use = P && P.use && current && P.use[current];
   if (use) h += secHtml('원문에서의 쓰임', '참고용 해설', `<p class="ko">${esc(use)}</p>`);
   const bk = NOTES.BOOKS[book];
-  if (bk || (P && P.pian)) h += secHtml('출전 해설', '참고용 해설', (bk ? `<p class="ko">${esc(bk)}</p>` : '') + (P && P.pian ? `<p class="pian">${esc(P.pian)}</p>` : ''));
+  if (bk || (P && P.pian)) h += secHtml('출전', '참고용 해설', (P && P.pian ? `<p class="ko">${esc(P.pian)}</p>` : '') + (bk ? `<p class="about">${esc(bk)}</p>` : ''), 'book');
   return h;
 }
 
@@ -553,7 +653,7 @@ function renderCmp(animate) {
     body = `${head}<span class="src"><b>${esc(L.src)}</b> · ${esc(L.label)}</span></div>
       <div class="pairs ck-l" lang="zh-Hant">${stripHtml('원문', ph, new Set([...L.quote]), N)}${stripHtml('원전', L.quote, hit, N)}</div>
       <p class="cnote">${esc(L.note)}</p>${L.inCorpus ? '' : '<p class="warn">원전 데이터 밖의 출전입니다. 원문을 직접 확인하세요.</p>'}
-      ${notesHtml(it, NOTES.LEX[L.id], L.book)}`;
+      <div class="ck-l">${notesHtml(it, NOTES.LEX[L.id], L.book)}</div>`;
   } else {
     const g = it.g, b = g.best, c = ctxHtml(b, 30), cols = alignQuote(it);
     const same = cols.filter((x) => x.t === 'm').length;
@@ -564,8 +664,7 @@ function renderCmp(animate) {
     const more = g.cands.length > 1 ? `<details><summary>같은 구절이 나오는 다른 곳 ${g.cands.length - 1}곳</summary><div class="ck-${it.k}">${rest}</div></details>` : '';
     body = `${head}<span class="src"><b>${esc(c.sec.book)}</b> · ${esc(c.sec.title)}</span></div>
       <div class="pairs ck-${it.k}" lang="zh-Hant">${pairsHtml(cols, N)}</div>${notes}
-      <div class="ck-${it.k}"><p class="ctx" lang="zh-Hant"><small>원전 앞뒤</small><br>${c.html}</p></div>
-      ${notesHtml(it, passageOf(b), c.sec.book)}${more}`;
+      <div class="ck-${it.k}">${notesHtml(it, passageOf(b), c.sec.book, c.html)}</div>${more}`;
   }
   box.innerHTML = body;
   box.querySelector('.pairs').classList.toggle('anim', !!animate && !reduced());
@@ -585,7 +684,11 @@ function applyFocus() {
     return n === focus.n;
   };
   $('view').classList.toggle('focusing', !!focus);
-  for (const el of $('view').querySelectorAll('.c[data-n],.nb')) el.classList.toggle('on', test(el));
+  // 칸 맞춤에 보이는 구절이 걸친 문장을 연하게 칠한다
+  let r = null;
+  if (focus && result && items[shown - 1]) { const it = items[shown - 1], m = result.input.map; r = [m[it.i0], m[it.i1 - 1]]; }
+  for (const el of $('view').querySelectorAll('.sent[data-a]')) el.classList.toggle('cur', !!r && +el.dataset.a <= r[1] && +el.dataset.b >= r[0]);
+  for (const el of $('view').querySelectorAll('.mk[data-n],.num')) el.classList.toggle('on', test(el));
   for (const el of $('list').querySelectorAll('.it')) el.classList.toggle('dim', !!focus && !test(el));
   for (const el of $('books').querySelectorAll('.bk')) el.setAttribute('aria-pressed', !!focus && focus.book === el.dataset.book);
 }
@@ -597,11 +700,11 @@ function setFocus(f, opts = {}) {
   applyFocus();
   const sm = reduced() ? 'auto' : 'smooth';
   if (focus && opts.list) { const r = $('list').querySelector(`.it[data-n="${shown}"]`); if (r) r.scrollIntoView({ block: 'nearest', behavior: sm }); }
-  if (focus && opts.sheet) { const c = $('view').querySelector(`.c[data-num][data-n="${shown}"]`) || $('view').querySelector(`.c.on`); if (c) c.scrollIntoView({ block: 'nearest', behavior: sm }); }
+  if (focus && opts.sheet) { const c = $('view').querySelector('.sent.cur') || $('view').querySelector('.mk.on'); if (c) c.scrollIntoView({ block: 'nearest', behavior: sm }); }
   if (focus && opts.cmp && matchMedia('(max-width:980px)').matches) $('cmp').scrollIntoView({ block: 'start', behavior: sm });
 }
-$('view').addEventListener('click', (e) => { const t = e.target.closest('.c[data-n],.nb'); if (t) setFocus({ n: +t.dataset.n }, { list: true, cmp: true }); });
-$('view').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { const t = e.target.closest('.c[data-n]'); if (t) { e.preventDefault(); setFocus({ n: +t.dataset.n }, { list: true, cmp: true }); } } });
+$('view').addEventListener('click', (e) => { const t = e.target.closest('.mk[data-n],.num'); if (t) setFocus({ n: +t.dataset.n }, { list: true, cmp: true }); });
+$('view').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { const t = e.target.closest('.mk[data-n]'); if (t) { e.preventDefault(); setFocus({ n: +t.dataset.n }, { list: true, cmp: true }); } } });
 $('list').addEventListener('click', (e) => { const r = e.target.closest('.it'); if (r) setFocus({ n: +r.dataset.n }, { sheet: true, cmp: true }); });
 $('list').addEventListener('keydown', (e) => {
   const r = e.target.closest('.it'); if (!r) return;
@@ -652,7 +755,7 @@ async function loadFile(f) {
   let cut = '';
   if (n.s.length > MAXHAN) { t = t.slice(0, n.map[MAXHAN - 1] + 1); cut = ` 한자가 ${n.s.length.toLocaleString()}자라 앞부분 ${MAXHAN.toLocaleString()}자만 대조합니다.`; }
   if (editing) setEditing(false, true);
-  current = null; showFull = false;
+  current = null;
   for (const x of $('tabs').children) x.setAttribute('aria-selected', 'false');
   setText(t, f.name.replace(/\.[^.]+$/, ''), '올린 파일');
   notice(`${f.name} 파일을 원문으로 불러왔습니다.${cut}${corpus ? '' : ' 원전 데이터를 다 불러오면 바로 대조합니다.'}`);
