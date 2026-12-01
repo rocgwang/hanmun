@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전고 탐지기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분한 연구 도구. 교감본을 펼친 듯 정확하고 조용하게.
+   IDEA: 주석을 단 표점본 — 본문 위에 붉은 붓(朱筆)으로 인용을 긋고, 옆 여백에 출전 쪽지를 붙인다.
+   PICTURE: 첫 화면의 주인공은 주석이 달린 원문 그 자체. 오른쪽 여백에 출전 쪽지가 줄지어 선다.
+   COLOUR and TYPE: 흰 종이와 먹색, 주홍(직접 인용)·쪽빛(변형 인용)·자주(전고어). 한문은 Noto Serif TC, 설명은 Noto Sans KR.
+   LAYOUT: 위에 제목·예시 고르기, 아래 원문(왼쪽)과 출전 쪽지(오른쪽) 두 단. 600px 아래에서는 원문 → 쪽지 순으로 쌓는다. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#131317);--paper:light-dark(#f6f6f3,#1c1c22);--ink:light-dark(#18181d,#ececf0);--mute:light-dark(#5d5d66,#a3a3ae);
+ --line:light-dark(#e2e2dc,#30303a);--zhu:light-dark(#cf3418,#ff6c4f);--zhuT:light-dark(#fbe3dc,#4a2219);
+ --lan:light-dark(#2847a8,#86a2ff);--lanT:light-dark(#e2e8fb,#1f2847);--zi:light-dark(#7a3a9e,#c792ea);--ziT:light-dark(#f1e6f7,#33223f);
+ --han:"Noto Serif TC","Songti TC","PMingLiU",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{border-bottom:1px solid var(--line);padding-bottom:18px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+h1 .seal{display:inline-grid;place-items:center;width:1.05em;height:1.05em;margin-right:.25em;background:var(--zhu);color:#fff;font:600 .62em/1 var(--han);border-radius:4px;vertical-align:.08em}
+.lede{margin:0;color:var(--mute);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.chip{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.btn:focus-visible,textarea:focus-visible,.mk:focus-visible,.card:focus-visible{outline:2px solid var(--lan);outline-offset:2px}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.label{font-size:13px;color:var(--mute);margin:0 0 6px}
+.text{font:20px/2.15 var(--han);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,28px);min-height:340px;white-space:pre-wrap;word-break:break-all}
+textarea{width:100%;min-height:340px;font:18px/1.9 var(--han);padding:18px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical}
+.mk{cursor:pointer;border-radius:2px}
+.ex{background:var(--zhuT);box-shadow:inset 0 -2px 0 var(--zhu)}
+.va{background:var(--lanT);box-shadow:inset 0 -2px 0 var(--lan)}
+.wk{text-decoration:underline dotted var(--mute) 1.5px;text-underline-offset:6px}
+.lx{text-decoration:underline double var(--zi) 1.5px;text-underline-offset:7px}
+.ex.lx,.va.lx{text-decoration:underline double var(--zi) 1.5px}
+sup.n{font:600 11px/1 "Noto Sans KR",sans-serif;color:var(--zhu);margin:0 1px;vertical-align:.9em;cursor:pointer}
+sup.n.v{color:var(--lan)}sup.n.l{color:var(--zi)}sup.n.w{color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 0 0}
+.tog{display:flex;align-items:center;gap:6px;font-size:14px;min-height:36px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--ink)}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:0 0 14px}
+.stat{padding:10px 8px 10px 0}
+.stat b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.dist{margin:0 0 16px;display:grid;gap:4px}
+.drow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px}
+.drow i{display:block;height:8px;border-radius:4px;background:var(--ink);opacity:.8}
+.drow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.cards{display:grid;gap:10px}
+.card{border:1px solid var(--line);border-left:4px solid var(--zhu);border-radius:8px;padding:12px 14px;background:var(--bg);scroll-margin-top:16px}
+.card.v{border-left-color:var(--lan)}.card.l{border-left-color:var(--zi)}.card.w{border-left-color:var(--line)}
+.card.on{box-shadow:0 0 0 2px var(--ink)}
+.ch{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.no{font-weight:700;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--zhuT);color:var(--zhu);white-space:nowrap}
+.card.v .tag{background:var(--lanT);color:var(--lan)}.card.l .tag{background:var(--ziT);color:var(--zi)}.card.w .tag{background:var(--paper);color:var(--mute)}
+.phrase{font:600 19px/1.4 var(--han)}
+.src{font-size:14px;color:var(--mute);margin:6px 0 2px}
+.src b{color:var(--ink);font-weight:600}
+.ctx{font:17px/1.9 var(--han);margin:4px 0 0;word-break:break-all}
+.ctx mark{background:none;color:var(--zhu);font-weight:600}
+.card.v .ctx mark{color:var(--lan)}.card.l .ctx mark{color:var(--zi)}
+.note{font-size:14px;margin:6px 0 0}
+.warn{font-size:13px;color:var(--mute);margin:4px 0 0}
+details{margin-top:6px;font-size:14px}summary{cursor:pointer;color:var(--mute);min-height:32px;display:flex;align-items:center}
+details .ctx{font-size:15px;border-top:1px dashed var(--line);padding-top:4px}
+.empty{color:var(--mute);border:1px dashed var(--line);border-radius:8px;padding:18px}
+.load{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:14px}.load i{display:block;height:100%;width:0;background:var(--zhu);transition:width .2s}
+.loadtxt{font-size:13px;color:var(--mute);margin-top:6px}
+footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer h2{font-size:17px;color:var(--ink);margin:0 0 8px}
+.corp{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 14px;font-family:var(--han)}
+.corp span{white-space:nowrap}.corp small{font-family:"Noto Sans KR",sans-serif;color:var(--mute)}
+footer p{max-width:80ch}
+a{color:var(--lan)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.text{font-size:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.drow{grid-template-columns:6.5em minmax(0,1fr) 2em}}
+@media(prefers-reduced-motion:reduce){.load i{transition:none}*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1><span class="seal">典</span>전고 탐지기</h1>
+  <p class="lede">한문 원문을 넣으면 사서오경·『사기』·『장자』·『초사』·『문선』 등 원전 약 136만 자와 대조해, 그대로 가져온 구절과 조금 바꾼 구절, 그리고 짧은 전고어를 찾아 출전을 붙여 줍니다.</p>
+  <div class="bar" id="samples" role="group" aria-label="수업 자료 예시"></div>
+  <div class="load" id="load" aria-hidden="true"><i id="loadbar"></i></div>
+  <div class="loadtxt" id="loadtxt">원전 데이터를 불러오는 중…</div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+  <section aria-label="원문">
+    <p class="label" id="srclabel">원문</p>
+    <div class="text" id="view" aria-live="polite"></div>
+    <textarea id="edit" hidden placeholder="한문 원문을 붙여 넣으세요. 구두점·한글 토는 있어도 괜찮습니다."></textarea>
+    <div class="tools">
+      <button class="btn" id="run" disabled>탐지하기</button>
+      <button class="btn ghost" id="toggle">직접 입력</button>
+      <button class="btn ghost" id="copy">결과 복사</button>
+    </div>
+    <div class="tools" role="group" aria-label="표시할 종류">
+      <label class="tog"><input type="checkbox" id="fEx" checked><span class="sw" style="background:var(--zhu)"></span>직접 인용</label>
+      <label class="tog"><input type="checkbox" id="fVa" checked><span class="sw" style="background:var(--lan)"></span>변형 인용</label>
+      <label class="tog"><input type="checkbox" id="fLx" checked><span class="sw" style="background:var(--zi)"></span>전고어</label>
+      <label class="tog"><input type="checkbox" id="fWk"><span class="sw" style="background:var(--mute)"></span>약한 후보</label>
+    </div>
+  </section>
+  <section aria-label="출전">
+    <div class="stats" id="stats"></div>
+    <div class="dist" id="dist"></div>
+    <div class="cards" id="cards"><p class="empty">원전 데이터를 불러오면 결과가 여기에 나옵니다.</p></div>
+  </section>
+</div></main>
+
+<footer class="band"><div class="wrap">
+  <h2>대조하는 원전</h2>
+  <div class="corp" id="corp"></div>
+  <p><b>찾는 방법.</b> 입력문과 원전을 4글자씩 잘라 같은 조각(씨앗)을 찾고, 앞뒤로 늘려 일치 구간을 만듭니다. 같은 편 안에서 6글자 이내로 떨어진 구간은 이어 붙여 <b>변형 인용</b>으로 봅니다. 원전 전체에서 80번 넘게 나오는 4글자는 관용구로 보고 씨앗에서 뺍니다. 일치가 6자 미만이고 허사(之·而·所·其 등)를 빼면 남는 글자가 셋이 안 되면 <b>약한 후보</b>로 내립니다. 대조 전에 爲/為, 眞/真, 虗/虛 같은 이체자를 하나로 맞춥니다.</p>
+  <p><b>한계.</b> 글자 순서를 바꾸거나 뜻만 빌려 온 암용(暗用)은 거의 못 잡습니다. 그래서 수업 작품에 나온 짧은 전고 17개를 전고어 사전으로 따로 넣었습니다. 『진서』·백거이처럼 원전 코퍼스에 없는 출전은 "코퍼스 밖"으로 표시하니 원문을 직접 확인하세요. 탐지 결과는 후보이고, 실제 전고인지는 읽는 사람이 판단해야 합니다.</p>
+  <p>원전 텍스트: <a href="https://github.com/kanripo">Kanseki Repository(漢籍リポジトリ)</a> 깃허브 저장소. 예시 원문은 한문학강독 수업 자료이며, 조의제문은 본문 일부를 줄였습니다.</p>
+</div></footer>
+
+<script src="variants.js"></script>
+<script src="samples.js"></script>
+<script src="detector.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A = window.Allusion;
+A.setVariants(window.VARIANTS);
+let corpus = null, result = null, text = '', items = [], editing = false, current = 'juong';
+
+const CORP = [["論語","經",21613],["孟子","經",44923],["禮記","經",123634],["周禮","經",60651],["尚書","經",35778],["詩經(毛詩)","經",52744],["周易","經",30871],["春秋左傳","經",253891],["史記","史",643898],["莊子","子",79987],["老子(道德真經)","子",5990],["弘明集 卷1","子",13263],["楚辭","集",18012],["文選","集",303299],["蘇軾 赤壁賦","集",898]];
+$('corp').innerHTML = CORP.map(([b, g, n]) => `<span>${esc(b)} <small>${g} · ${n.toLocaleString()}자</small></span>`).join('');
+
+// 예시 버튼
+$('samples').innerHTML = SAMPLES.map((s) => `<button class="chip" data-id="${s.id}" aria-pressed="${s.id === current}">${esc(s.label)}</button>`).join('');
+$('samples').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  current = b.dataset.id;
+  for (const c of $('samples').children) c.setAttribute('aria-pressed', c.dataset.id === current);
+  const s = SAMPLES.find((x) => x.id === current);
+  setText(s.text, `${s.label} · ${s.by}`);
+  if (editing) toggleEdit();
+  run();
+});
+
+function setText(t, label) { text = t; $('edit').value = t; $('srclabel').textContent = label || '직접 입력한 원문'; result = null; render(); }
+
+function toggleEdit() {
+  editing = !editing;
+  $('edit').hidden = !editing; $('view').hidden = editing;
+  $('toggle').textContent = editing ? '주석 보기' : '직접 입력';
+  if (editing) { $('edit').focus(); }
+  else if ($('edit').value !== text) { current = null; for (const c of $('samples').children) c.setAttribute('aria-pressed', 'false'); setText($('edit').value); run(); }
+}
+$('toggle').addEventListener('click', toggleEdit);
+$('run').addEventListener('click', () => { if (editing) toggleEdit(); else run(); });
+for (const id of ['fEx', 'fVa', 'fLx', 'fWk']) $(id).addEventListener('change', render);
+
+function run() {
+  if (!corpus || !text.trim()) return;
+  result = A.detect(corpus, text);
+  render();
+}
+
+// 표시할 항목 모으기
+function collect() {
+  if (!result) return [];
+  const out = [];
+  for (const g of result.quotes) {
+    const k = !g.strong ? 'w' : g.kind === 'exact' ? 'e' : 'v';
+    if ((k === 'e' && $('fEx').checked) || (k === 'v' && $('fVa').checked) || (k === 'w' && $('fWk').checked)) out.push({ k, i0: g.i0, i1: g.i1, g });
+  }
+  if ($('fLx').checked) for (const l of result.lex) out.push({ k: 'l', i0: l.i0, i1: l.i1, l });
+  out.sort((a, b) => a.i0 - b.i0 || b.i1 - a.i1);
+  out.forEach((it, n) => it.n = n + 1);
+  return out;
+}
+
+const KIND = { e: '직접 인용', v: '변형 인용', w: '약한 후보', l: '전고어' };
+const CLS = { e: 'ex', v: 'va', w: 'wk', l: 'lx' };
+
+function render() {
+  items = collect();
+  renderText(); renderCards(); renderStats();
+}
+
+function renderText() {
+  if (!result) { $('view').textContent = text; return; }
+  const map = result.input.map; // 정규화 위치 → 원문 위치
+  const n = text.length, cls = new Array(n).fill(''), owner = new Array(n).fill(0), ends = new Map();
+  for (const it of items) {
+    const a = map[it.i0], b = map[it.i1 - 1];
+    for (let x = a; x <= b; x++) { cls[x] += ' ' + CLS[it.k]; if (!owner[x] || it.k !== 'l') owner[x] = it.n; }
+    const arr = ends.get(b) || []; arr.push(it); ends.set(b, arr);
+  }
+  let html = '', i = 0;
+  while (i < n) {
+    let j = i; while (j + 1 < n && cls[j + 1] === cls[i] && owner[j + 1] === owner[i] && !ends.has(j)) j++;
+    const seg = esc(text.slice(i, j + 1));
+    html += cls[i] ? `<span class="mk${cls[i]}" data-n="${owner[i]}" tabindex="0">${seg}</span>` : seg;
+    if (ends.has(j)) for (const it of ends.get(j)) html += `<sup class="n ${it.k === 'e' ? '' : it.k}" data-n="${it.n}">${it.n}</sup>`;
+    i = j + 1;
+  }
+  $('view').innerHTML = html;
+}
+
+function ctxHtml(ch, pad) {
+  const c = A.sourceContext(corpus, ch, pad);
+  const t = c.sec.text; let h = c.a > 0 ? '…' : '', p = c.a;
+  for (const [m0, m1] of c.marks) { if (m1 <= p) continue; const s0 = Math.max(m0, p); h += esc(t.slice(p, s0)) + '<mark>' + esc(t.slice(s0, m1)) + '</mark>'; p = m1; }
+  h += esc(t.slice(p, c.b)) + (c.b < t.length ? '…' : '');
+  return { html: h, sec: c.sec };
+}
+
+function phraseOf(it) {
+  const m = result.input.map; return text.slice(m[it.i0], m[it.i1 - 1] + 1);
+}
+
+function renderCards() {
+  if (!corpus) return;
+  if (!result) { $('cards').innerHTML = '<p class="empty">원문을 넣고 탐지하기를 누르세요.</p>'; return; }
+  if (!items.length) { $('cards').innerHTML = '<p class="empty">표시할 결과가 없습니다. 위의 표시 종류를 켜 보거나, "약한 후보"까지 확인해 보세요.</p>'; return; }
+  $('cards').innerHTML = items.map((it) => {
+    const head = `<div class="ch"><span class="no">${it.n}</span><span class="tag">${KIND[it.k]}</span><span class="phrase">${esc(phraseOf(it))}</span></div>`;
+    if (it.k === 'l') {
+      const L = it.l.entry;
+      return `<article class="card l" id="c${it.n}" data-n="${it.n}" tabindex="-1">${head}
+        <p class="src"><b>${esc(L.src)}</b> · ${esc(L.label)}</p><p class="ctx">${esc(L.quote)}</p><p class="note">${esc(L.note)}</p>
+        ${L.inCorpus ? '' : '<p class="warn">코퍼스 밖 출전입니다. 원문을 직접 확인하세요.</p>'}</article>`;
+    }
+    const g = it.g, b = g.best, c = ctxHtml(b, 30);
+    const diff = it.k === 'v' ? `<p class="note">원전과 ${b.len}자가 같고, 글자 일부를 빼거나 바꿨습니다.</p>` : '';
+    const common = g.common ? '<p class="warn">원전 여러 곳에 나오는 구절이라 관용구일 수 있습니다.</p>' : '';
+    const rest = g.cands.slice(1, 9).map((ch) => { const x = ctxHtml(ch, 16); return `<p class="ctx"><small>${esc(x.sec.book)} · ${esc(x.sec.title)}</small><br>${x.html}</p>`; }).join('');
+    const more = g.cands.length > 1 ? `<details><summary>같은 구절이 나오는 다른 곳 ${g.cands.length - 1}곳</summary>${rest}</details>` : '';
+    const cls = it.k === 'e' ? '' : it.k;
+    return `<article class="card ${cls}" id="c${it.n}" data-n="${it.n}" tabindex="-1">${head}
+      <p class="src"><b>${esc(c.sec.book)}</b> · ${esc(c.sec.title)}</p><p class="ctx">${c.html}</p>${diff}${common}${more}</article>`;
+  }).join('');
+}
+
+function renderStats() {
+  if (!result) { $('stats').innerHTML = ''; $('dist').innerHTML = ''; return; }
+  const cnt = { e: 0, v: 0, l: 0, w: 0 };
+  for (const g of result.quotes) cnt[!g.strong ? 'w' : g.kind === 'exact' ? 'e' : 'v']++;
+  cnt.l = result.lex.length;
+  $('stats').innerHTML = [['e', '직접 인용'], ['v', '변형 인용'], ['l', '전고어'], ['w', '약한 후보']].map(([k, l]) => `<div class="stat"><b>${cnt[k]}</b><span>${l}</span></div>`).join('');
+  const by = new Map();
+  for (const it of items) {
+    const book = it.k === 'l' ? it.l.entry.book : corpus.secs[it.g.best.sec].book;
+    by.set(book, (by.get(book) || 0) + 1);
+  }
+  const rows = [...by].sort((a, b) => b[1] - a[1]).slice(0, 8), max = rows.length ? rows[0][1] : 1;
+  $('dist').innerHTML = rows.length ? '<p class="label">출전별 (표시 중인 항목)</p>' + rows.map(([b, n]) => `<div class="drow"><span>${esc(b)}</span><i style="width:${(n / max * 100).toFixed(1)}%"></i><em>${n}</em></div>`).join('') : '';
+}
+
+// 원문 표시 ↔ 쪽지 연결
+function focusCard(n) {
+  const c = $('c' + n); if (!c) return;
+  for (const x of document.querySelectorAll('.card.on')) x.classList.remove('on');
+  c.classList.add('on'); c.scrollIntoView({ block: 'nearest' }); c.focus({ preventScroll: true });
+}
+$('view').addEventListener('click', (e) => { const t = e.target.closest('[data-n]'); if (t) focusCard(t.dataset.n); });
+$('view').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const t = e.target.closest('[data-n]'); if (t) focusCard(t.dataset.n); } });
+$('cards').addEventListener('click', (e) => {
+  if (e.target.closest('details')) return;
+  const c = e.target.closest('.card'); if (!c) return;
+  const m = $('view').querySelector(`sup[data-n="${c.dataset.n}"]`);
+  if (m && !editing) m.scrollIntoView({ block: 'center' });
+});
+
+$('copy').addEventListener('click', async () => {
+  if (!items.length) return;
+  const lines = items.map((it) => {
+    if (it.k === 'l') return `${it.n}. [${KIND[it.k]}] ${phraseOf(it)} — ${it.l.entry.src}: ${it.l.entry.quote}`;
+    const s = corpus.secs[it.g.best.sec], c = A.sourceContext(corpus, it.g.best, 0);
+    return `${it.n}. [${KIND[it.k]}] ${phraseOf(it)} — ${s.book} 「${s.title}」: ${s.text.slice(c.o0, c.o1)}`;
+  });
+  try { await navigator.clipboard.writeText(lines.join('\n')); $('copy').textContent = '복사했습니다'; }
+  catch { $('copy').textContent = '복사가 막혔습니다'; }
+  setTimeout(() => $('copy').textContent = '결과 복사', 1800);
+});
+
+// 첫 화면: 주옹설을 띄워 두고, 원전을 다 받으면 바로 탐지
+const first = SAMPLES[0]; setText(first.text, `${first.label} · ${first.by}`);
+
+async function loadCorpus() {
+  try {
+    const res = await fetch('corpus.json');
+    if (!res.ok) throw new Error(res.status);
+    const total = +res.headers.get('Content-Length') || 5104951;
+    const reader = res.body.getReader(); const chunks = []; let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read(); if (done) break;
+      chunks.push(value); got += value.length;
+      $('loadbar').style.width = Math.min(100, got / total * 100).toFixed(1) + '%';
+      $('loadtxt').textContent = `원전 데이터를 불러오는 중… ${(got / 1048576).toFixed(1)} MB`;
+    }
+    const buf = new Uint8Array(got); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
+    $('loadtxt').textContent = '원전 색인을 만드는 중…';
+    await new Promise((r) => setTimeout(r, 30));
+    corpus = A.prepareCorpus(JSON.parse(new TextDecoder().decode(buf)));
+    $('load').hidden = true;
+    $('loadtxt').textContent = `원전 ${corpus.secs.length.toLocaleString()}편, ${corpus.s.length.toLocaleString()}자를 불러왔습니다.`;
+    $('run').disabled = false;
+    run();
+  } catch (err) {
+    $('loadtxt').textContent = '원전 데이터를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.';
+  }
+}
+loadCorpus();
+}
+</script>
+</body>
+</html>

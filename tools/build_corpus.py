@@ -1,0 +1,137 @@
+"""Build a compact corpus JSON from Kanripo repos for the allusion detector."""
+import json, os, re, sys, glob
+
+import argparse
+ap = argparse.ArgumentParser(description='Kanripo 저장소에서 corpus.json을 만든다')
+ap.add_argument('--src', default='kanripo', help='kanripo/KRxxxx 저장소를 kr_KRxxxx 이름으로 clone해 둔 폴더')
+ap.add_argument('--out', default='corpus.json')
+ARGS = ap.parse_args()
+DL = ARGS.src
+
+BOOKS = [
+    # id, display name, group
+    ('KR1h0004', '論語', '經'),
+    ('KR1h0001', '孟子', '經'),
+    ('KR1d0052', '禮記', '經'),
+    ('KR1d0001', '周禮', '經'),
+    ('KR1b0001', '尚書', '經'),
+    ('KR1c0001', '詩經(毛詩)', '經'),
+    ('KR1a0001', '周易', '經'),
+    ('KR1e0001', '春秋左傳', '經'),
+    ('KR2a0001', '史記', '史'),
+    ('KR5c0126', '莊子', '子'),
+    ('KR5c0045', '老子(道德真經)', '子'),
+    ('KR4a0001', '楚辭', '集'),
+    ('KR4h0001', '文選', '集'),
+]
+
+TAG = re.compile(r'<[^>]*>')
+PAREN = re.compile(r'\([^)]*\)')  # inline commentary in Kanripo
+ENT = re.compile(r'&[A-Za-z0-9]+;')
+
+
+def clean_line(l):
+    l = TAG.sub('', l)
+    l = ENT.sub('', l)
+    l = PAREN.sub('', l)
+    l = l.replace('¶', '').replace('　', '').strip()
+    l = re.sub(r'[A-Za-z0-9.]+', '', l)  # TLS numbering / markers
+    return l
+
+
+def heading_text(l):
+    h = re.sub(r'^\*+\s*', '', l)
+    h = re.sub(r'^[0-9.]+\s*', '', h)
+    h = h.replace('《', '').replace('》', '').replace('　', ' ').strip()
+    return h
+
+
+def parse_book(bid, name):
+    files = sorted(glob.glob(f'{DL}/kr_{bid}/*.txt'))
+    sections = []
+    cur_title, buf = None, []
+
+    def flush():
+        txt = ''.join(buf).strip()
+        if txt:
+            sections.append({'s': cur_title or '', 't': txt})
+
+    for f in files:
+        juan = re.search(r'_(\d+)\.txt$', f).group(1)
+        if cur_title is None or not any(True for _ in []):
+            pass
+        file_has_heading = False
+        for raw in open(f, encoding='utf-8'):
+            raw = raw.rstrip('\n')
+            if raw.startswith('#'):
+                continue
+            if '|' in raw:
+                continue
+            m = re.match(r'^[0-9]+(?:\.[0-9]+)+\s*《([^》]+)》\s*$', raw.replace('¶','').strip())
+            if m:
+                flush(); buf = []
+                cur_title = m.group(1)
+                file_has_heading = True
+                continue
+            if raw.startswith('*'):
+                flush(); buf = []
+                cur_title = heading_text(raw)
+                file_has_heading = True
+                continue
+            l = clean_line(raw)
+            if not l:
+                continue
+            buf.append(l)
+        if not file_has_heading:
+            # books without ** headings: split per juan
+            flush(); buf = []
+            cur_title = f'卷{int(juan)}'
+    flush()
+    return sections
+
+
+def slice_between(text, start, end):
+    i = text.find(start)
+    j = text.find(end, i + len(start)) if end else -1
+    if i < 0:
+        raise SystemExit(f'marker not found: {start}')
+    return text[i: j if j > 0 else None]
+
+
+def raw_join(path):
+    out = []
+    for raw in open(path, encoding='utf-8'):
+        if raw.startswith('#'):
+            continue
+        out.append(clean_line(raw.rstrip('\n')))
+    return ''.join(out)
+
+
+def main():
+    docs = []
+    for bid, name, grp in BOOKS:
+        secs = parse_book(bid, name)
+        n = sum(len(s['t']) for s in secs)
+        print(bid, name, len(secs), n, file=sys.stderr)
+        docs.append({'b': name, 'g': grp, 'sec': secs})
+
+    # 蘇軾 赤壁賦 (前·後) only
+    t = raw_join(f'{DL}/kr_KR4d0079/KR4d0079_001.txt')
+    chibi = slice_between(t, '壬戍之秋', '灔澦堆賦')
+    # drop the trailing heading text if present
+    print('赤壁賦', len(chibi), file=sys.stderr)
+    docs.append({'b': '蘇軾 文集(赤壁賦)', 'g': '集', 'sec': [{'s': '前赤壁賦·後赤壁賦', 't': chibi}]})
+
+    # 弘明集 卷1 (牟子理惑論 수록)
+    t = raw_join(f'{DL}/kr_KR6r0137/KR6r0137_001.txt')
+    print('弘明集1', len(t), file=sys.stderr)
+    docs.append({'b': '弘明集', 'g': '子', 'sec': [{'s': '卷1 (牟子理惑論 등)', 't': t}]})
+
+    with open(ARGS.out, 'w', encoding='utf-8') as fp:
+        json.dump(docs, fp, ensure_ascii=False, separators=(',', ':'))
+    total = sum(len(s['t']) for d in docs for s in d['sec'])
+    print('TOTAL chars', total, file=sys.stderr)
+
+
+if __name__ == '__main__':
+    main()
