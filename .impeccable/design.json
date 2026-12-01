@@ -1,0 +1,185 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-01T09:01:05.760083Z",
+ "title": "Design System: 전고 탐지기",
+ "extensions": {
+  "colorMeta": {
+   "gamcheong-shell": {
+    "role": "primary",
+    "displayName": "Gamcheong Cover Blue",
+    "canonical": "#1c2846",
+    "tonalRamp": [
+     "#0b1022",
+     "#141c36",
+     "#1c2846",
+     "#2b3963",
+     "#45547f",
+     "#6e7ba1",
+     "#a3adc8",
+     "#dde2ee"
+    ]
+   },
+   "stamp-red": {
+    "role": "secondary",
+    "displayName": "Seal Stamp Red",
+    "canonical": "#c8371b",
+    "tonalRamp": [
+     "#3d1209",
+     "#6e1f10",
+     "#a02d16",
+     "#c8371b",
+     "#e0573b",
+     "#ef8a72",
+     "#f7bdae",
+     "#fbe3dc"
+    ]
+   },
+   "celadon-teal": {
+    "role": "tertiary",
+    "displayName": "Celadon Teal",
+    "canonical": "#0c766f",
+    "tonalRamp": [
+     "#06302d",
+     "#0a4c48",
+     "#0c766f",
+     "#1f958d",
+     "#4fb6ad",
+     "#86d0c9",
+     "#bde6e2",
+     "#e6f5f3"
+    ]
+   },
+   "plum": {
+    "role": "tertiary",
+    "displayName": "Plum",
+    "canonical": "#7a3590",
+    "tonalRamp": [
+     "#2a1032",
+     "#4a1d58",
+     "#7a3590",
+     "#9550aa",
+     "#b07cc2",
+     "#caa6d8",
+     "#e2cfeb",
+     "#f5ecf9"
+    ]
+   },
+   "cool-ground": {
+    "role": "neutral",
+    "displayName": "Cool Ground",
+    "canonical": "#eff1f5"
+   },
+   "ink": {
+    "role": "neutral",
+    "displayName": "Ink",
+    "canonical": "#141a27"
+   }
+  },
+  "shadows": [
+   {
+    "name": "sticky-lift",
+    "value": "0 -17px 0 0 var(--bg), 0 8px 16px -10px rgb(20 26 39 / .35)",
+    "purpose": "붙어 있는 계보 판: 위쪽 틈을 바탕색으로 가리고 아래로 지나가는 쪽지와 분리."
+   }
+  ],
+  "motion": [
+   {
+    "name": "lineage-draw",
+    "value": "stroke-dashoffset 0.9s cubic-bezier(.16,1,.3,1)",
+    "purpose": "결과를 처음 그릴 때 계보 먹선이 한 번 그어짐. reduced-motion에서 생략."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "mobile",
+    "value": "600px"
+   },
+   {
+    "name": "single-column",
+    "value": "980px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Primary Button",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "주된 동작(탐지하기).",
+   "html": "<button class=\"ds-btn-go\">탐지하기</button>",
+   "css": ".ds-btn-go{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid #bf3519;background:#bf3519;color:#fff;font:700 15px 'Gothic A1',sans-serif;cursor:pointer}.ds-btn-go:hover{filter:brightness(1.08)}.ds-btn-go:focus-visible{outline:2px solid #c8371b;outline-offset:2px}"
+  },
+  {
+   "name": "Sample Tabs",
+   "kind": "nav",
+   "refersTo": "tab-selected",
+   "description": "감청 띠 위의 예시 작품 탭.",
+   "html": "<div class=\"ds-tabs\"><button class=\"ds-tab on\">주옹설</button><button class=\"ds-tab\">정인지 서</button></div>",
+   "css": ".ds-tabs{display:inline-flex;gap:2px;padding:3px;border:1px solid #33416a;border-radius:8px;background:#1c2846}.ds-tab{border:0;background:none;color:#aab4cd;min-height:40px;padding:6px 12px;border-radius:6px;font:15px 'Gothic A1',sans-serif;cursor:pointer}.ds-tab:hover{color:#eef1f8}.ds-tab.on{background:#eef1f8;color:#1c2846;font-weight:700}"
+  },
+  {
+   "name": "Filter Chip",
+   "kind": "chip",
+   "refersTo": "filter-chip",
+   "description": "탐지 종류 켜고 끄기 + 개수.",
+   "html": "<span class=\"ds-f\"><i style=\"background:#c8371b\"></i>직접 인용 <b>4</b></span>",
+   "css": ".ds-f{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid #33416a;background:#1c2846;color:#eef1f8;font:14px 'Gothic A1',sans-serif}.ds-f i{width:10px;height:10px;border-radius:2px}.ds-f b{font-variant-numeric:tabular-nums}"
+  },
+  {
+   "name": "Source Card",
+   "kind": "card",
+   "refersTo": "panel",
+   "description": "구절과 원전 원문 대조 쪽지.",
+   "html": "<article class=\"ds-card\"><div class=\"ds-ch\"><span class=\"ds-no\">1</span><b>직접 인용</b><span class=\"ds-ph\">凌萬頃之</span></div><p class=\"ds-ctx\">縱一葦之所如，<mark>凌萬頃之</mark>茫然</p></article>",
+   "css": ".ds-card{background:#fff;border:1px solid #d6dae4;border-radius:10px;padding:14px 16px;color:#141a27;font:14px 'Gothic A1',sans-serif}.ds-ch{display:flex;gap:10px;align-items:center;color:#c8371b}.ds-no{display:grid;place-items:center;width:28px;height:28px;border:1.5px solid currentColor;font-weight:700}.ds-ph{font:600 20px 'Noto Serif TC',serif;color:#141a27}.ds-ctx{font:17px/1.95 'Noto Serif TC',serif;margin:10px 0 0}.ds-ctx mark{background:none;color:#c8371b;font-weight:700;box-shadow:inset 0 -2px 0 currentColor}"
+  },
+  {
+   "name": "Lineage Node",
+   "kind": "custom",
+   "refersTo": "lineage-node",
+   "description": "계보도의 출전 책 칸(점선은 원전 데이터 밖).",
+   "html": "<span class=\"ds-node\">楚辭</span><span class=\"ds-node out\">晉書</span>",
+   "css": ".ds-node{display:inline-grid;place-items:center;min-width:76px;height:40px;margin:4px;border:1.25px solid #141a27;border-radius:2px;background:#fff;font:20px 'Noto Serif TC',serif;color:#141a27;cursor:pointer}.ds-node:hover{border-width:2.25px}.ds-node.out{border-style:dashed}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Printed Register",
+  "overview": "족보(族譜)의 인쇄 계보도에서 빌린 세계다. 출전이 되는 책은 조상, 원문에 들어온 구절은 후손으로 보고, 그 사이를 먹선의 직각 계단으로 잇는다. 작업 도구로서의 배치는 익숙한 도구의 문법을 따르고, 세계는 글꼴·색·밀도와 계보도라는 대표 장치 하나로만 들어온다.",
+  "keyCharacteristics": [
+   "감청 표지 띠 + 차가운 흰 작업 면, 밝은 테마가 기본",
+   "經·史·子·集 世 띠 위에 책이 놓이고 먹선 계단이 구절 번호로 내려오는 계보도",
+   "네 가지 표시색: 주홍(직접 인용), 청록(변형 인용), 자주(전고어), 회색 점선(약한 후보)",
+   "한문은 큰 세리프, 조작은 고딕",
+   "자동 대조 결과는 늘 \"후보\"로 표시"
+  ],
+  "rules": [
+   {
+    "name": "The One Meaning Rule",
+    "body": "주홍·청록·자주·회색은 탐지 종류 하나씩만 뜻한다. 장식이나 강조에 빌려 쓰지 않는다. 주홍의 예외는 주된 동작 버튼 하나뿐이다.",
+    "section": "colors"
+   },
+   {
+    "name": "The Light Projector Rule",
+    "body": "기본은 밝은 테마다. 어두운 테마는 data-theme=\"dark\"로 명시할 때만 켠다.",
+    "section": "colors"
+   },
+   {
+    "name": "The Back Row Rule",
+    "body": "계보도의 책 이름은 1440px 화면에서 20px, 번호는 15px 아래로 내려가지 않는다.",
+    "section": "typography"
+   }
+  ],
+  "dos": [
+   "Do 탐지 종류마다 정해진 한 가지 색과 밑줄 모양을 원문·계보·쪽지에 똑같이 쓴다.",
+   "Do 원전 원문에서 일치한 글자를 굵게 하고 같은 색 밑줄을 긋는다.",
+   "Do 자동 대조 결과가 \"후보\"라는 문장을 원문 판 아래에 늘 둔다.",
+   "Do 원전 데이터 밖의 출전은 점선 테두리와 경고 문장으로 구분한다."
+  ],
+  "donts": [
+   "Don't 쪽지나 판에 한쪽 막대 테두리를 쓴다.",
+   "Don't OS 다크 모드를 따라 자동으로 어두운 테마로 바꾼다.",
+   "Don't 1440px 화면에서 계보도의 책 이름을 20px 아래로 줄인다.",
+   "Don't 표시색을 장식에 쓴다."
+  ]
+ }
+}

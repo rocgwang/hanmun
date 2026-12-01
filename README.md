@@ -16,6 +16,8 @@
 | `variants.js` | 이체자 → 대표자 표 (爲→為, 眞→真, 虗→虛 등) |
 | `samples.js` | 수업 자료 예시 원문 5편 |
 | `corpus.js` | 원전 코퍼스 `window.CORPUS = [{b: 책, g: 經史子集, sec: [{s: 편명, t: 본문}]}]` |
+| `fonts/` | UI 글꼴 Gothic A1(400·700, SIL OFL) 자체 호스팅. 한문 글꼴 Noto Serif TC는 Google Fonts에서 받고, 오프라인이면 시스템 명조로 대체 |
+| `PRODUCT.md`, `DESIGN.md` | 제품 정의와 디자인 시스템(족보 계보도 방향) |
 | `tools/build_corpus.py` | Kanripo 저장소에서 `corpus.js`를 다시 만드는 스크립트 |
 | `tools/test.js` | 예시 원문으로 탐지 결과를 터미널에 찍어 보는 테스트 |
 

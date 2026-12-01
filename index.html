@@ -5,130 +5,192 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전고 탐지기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="fonts/gothic-a1.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 차분한 연구 도구. 교감본을 펼친 듯 정확하고 조용하게.
-   IDEA: 주석을 단 표점본 — 본문 위에 붉은 붓(朱筆)으로 인용을 긋고, 옆 여백에 출전 쪽지를 붙인다.
-   PICTURE: 첫 화면의 주인공은 주석이 달린 원문 그 자체. 오른쪽 여백에 출전 쪽지가 줄지어 선다.
-   COLOUR and TYPE: 흰 종이와 먹색, 주홍(직접 인용)·쪽빛(변형 인용)·자주(전고어). 한문은 Noto Serif TC, 설명은 Noto Sans KR.
-   LAYOUT: 위에 제목·예시 고르기, 아래 원문(왼쪽)과 출전 쪽지(오른쪽) 두 단. 600px 아래에서는 원문 → 쪽지 순으로 쌓는다. */
-:root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#131317);--paper:light-dark(#f6f6f3,#1c1c22);--ink:light-dark(#18181d,#ececf0);--mute:light-dark(#5d5d66,#a3a3ae);
- --line:light-dark(#e2e2dc,#30303a);--zhu:light-dark(#cf3418,#ff6c4f);--zhuT:light-dark(#fbe3dc,#4a2219);
- --lan:light-dark(#2847a8,#86a2ff);--lanT:light-dark(#e2e8fb,#1f2847);--zi:light-dark(#7a3a9e,#c792ea);--ziT:light-dark(#f1e6f7,#33223f);
- --han:"Noto Serif TC","Songti TC","PMingLiU",serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+ --shell:light-dark(#1c2846,#0c1226);--shellInk:#eef1f8;--shellMute:#aab4cd;--shellLine:light-dark(#33416a,#25304f);
+ --bg:light-dark(#eff1f5,#0f1320);--panel:light-dark(#ffffff,#171c2b);--ink:light-dark(#141a27,#e7eaf2);--mute:light-dark(#566076,#9aa3b8);
+ --line:light-dark(#d6dae4,#2b3247);--rule:light-dark(#141a27,#c9cfdd);
+ --ex:light-dark(#c8371b,#ff7457);--exT:light-dark(#fbe3dc,#43201a);
+ --va:light-dark(#0c766f,#4fd1c5);--vaT:light-dark(#d6efec,#123a38);
+ --lx:light-dark(#7a3590,#d29ae6);--lxT:light-dark(#f1e2f6,#35203f);
+ --wk:light-dark(#848b9c,#7c8497);
+ --han:"Noto Serif TC","Noto Serif CJK TC","Songti TC","MingLiU","PMingLiU","Batang",serif;--ui:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header.band{border-bottom:1px solid var(--line);padding-bottom:18px}
-h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
-h1 .seal{display:inline-grid;place-items:center;width:1.05em;height:1.05em;margin-right:.25em;background:var(--zhu);color:#fff;font:600 .62em/1 var(--han);border-radius:4px;vertical-align:.08em}
-.lede{margin:0;color:var(--mute);max-width:70ch}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
-.chip{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip:focus-visible,.btn:focus-visible,textarea:focus-visible,.mk:focus-visible,.card:focus-visible{outline:2px solid var(--lan);outline-offset:2px}
-.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn:disabled{opacity:.45;cursor:default}
-.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
-.label{font-size:13px;color:var(--mute);margin:0 0 6px}
-.text{font:20px/2.15 var(--han);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,28px);min-height:340px;white-space:pre-wrap;word-break:break-all}
-textarea{width:100%;min-height:340px;font:18px/1.9 var(--han);padding:18px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical}
-.mk{cursor:pointer;border-radius:2px}
-.ex{background:var(--zhuT);box-shadow:inset 0 -2px 0 var(--zhu)}
-.va{background:var(--lanT);box-shadow:inset 0 -2px 0 var(--lan)}
-.wk{text-decoration:underline dotted var(--mute) 1.5px;text-underline-offset:6px}
-.lx{text-decoration:underline double var(--zi) 1.5px;text-underline-offset:7px}
-.ex.lx,.va.lx{text-decoration:underline double var(--zi) 1.5px}
-sup.n{font:600 11px/1 "Noto Sans KR",sans-serif;color:var(--zhu);margin:0 1px;vertical-align:.9em;cursor:pointer}
-sup.n.v{color:var(--lan)}sup.n.l{color:var(--zi)}sup.n.w{color:var(--mute)}
-.tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 0 0}
-.tog{display:flex;align-items:center;gap:6px;font-size:14px;min-height:36px;cursor:pointer}
-.tog input{width:18px;height:18px;accent-color:var(--ink)}
-.sw{display:inline-block;width:14px;height:10px;border-radius:2px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:0 0 14px}
-.stat{padding:10px 8px 10px 0}
-.stat b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{font-size:13px;color:var(--mute)}
-.dist{margin:0 0 16px;display:grid;gap:4px}
-.drow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px}
-.drow i{display:block;height:8px;border-radius:4px;background:var(--ink);opacity:.8}
-.drow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
-.cards{display:grid;gap:10px}
-.card{border:1px solid var(--line);border-left:4px solid var(--zhu);border-radius:8px;padding:12px 14px;background:var(--bg);scroll-margin-top:16px}
-.card.v{border-left-color:var(--lan)}.card.l{border-left-color:var(--zi)}.card.w{border-left-color:var(--line)}
-.card.on{box-shadow:0 0 0 2px var(--ink)}
-.ch{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
-.no{font-weight:700;font-variant-numeric:tabular-nums}
-.tag{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--zhuT);color:var(--zhu);white-space:nowrap}
-.card.v .tag{background:var(--lanT);color:var(--lan)}.card.l .tag{background:var(--ziT);color:var(--zi)}.card.w .tag{background:var(--paper);color:var(--mute)}
-.phrase{font:600 19px/1.4 var(--han)}
-.src{font-size:14px;color:var(--mute);margin:6px 0 2px}
-.src b{color:var(--ink);font-weight:600}
-.ctx{font:17px/1.9 var(--han);margin:4px 0 0;word-break:break-all}
-.ctx mark{background:none;color:var(--zhu);font-weight:600}
-.card.v .ctx mark{color:var(--lan)}.card.l .ctx mark{color:var(--zi)}
-.note{font-size:14px;margin:6px 0 0}
-.warn{font-size:13px;color:var(--mute);margin:4px 0 0}
-details{margin-top:6px;font-size:14px}summary{cursor:pointer;color:var(--mute);min-height:32px;display:flex;align-items:center}
-details .ctx{font-size:15px;border-top:1px dashed var(--line);padding-top:4px}
-.empty{color:var(--mute);border:1px dashed var(--line);border-radius:8px;padding:18px}
-.load{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:14px}.load i{display:block;height:100%;width:0;background:var(--zhu);transition:width .2s}
-.loadtxt{font-size:13px;color:var(--mute);margin-top:6px}
-footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer h2{font-size:17px;color:var(--ink);margin:0 0 8px}
-.corp{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 14px;font-family:var(--han)}
-.corp span{white-space:nowrap}.corp small{font-family:"Noto Sans KR",sans-serif;color:var(--mute)}
-footer p{max-width:80ch}
-a{color:var(--lan)}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.text{font-size:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.drow{grid-template-columns:6.5em minmax(0,1fr) 2em}}
-@media(prefers-reduced-motion:reduce){.load i{transition:none}*{scroll-behavior:auto!important}}
-html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui);overflow-x:clip;caret-color:var(--ex)}
+::selection{background:var(--exT);color:var(--ink)}
+*{scrollbar-color:var(--line) transparent}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ex);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(3vw,16px)}
+
+/* 감청 표지 띠 */
+.shell{background:var(--shell);color:var(--shellInk)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.seal{display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--shellInk);font:700 22px/1 var(--han)}
+h1{margin:0;font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--shellMute)}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--shellLine);border-radius:8px}
+.tab{border:0;background:none;color:var(--shellMute);min-height:40px;padding:6px 12px;border-radius:6px;font-size:15px;cursor:pointer}
+.tab:hover{color:var(--shellInk)}
+.tab[aria-selected=true]{background:var(--shellInk);color:var(--shell);font-weight:700}
+.acts{display:flex;gap:8px}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--shellLine);background:transparent;color:var(--shellInk);font-size:15px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--shellInk)}
+.btn.go{background:#bf3519;border-color:#bf3519;color:#fff}
+.btn.go:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:progress}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:10px 14px;border-top:1px solid var(--shellLine);font-size:14px;color:var(--shellMute)}
+.prog{flex:0 0 160px;height:4px;background:var(--shellLine);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--shellInk);transition:width .2s}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.f{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--shellLine);cursor:pointer;color:var(--shellInk);font-size:14px;user-select:none}
+.f input{position:absolute;opacity:0;pointer-events:none}
+.f .sw{width:10px;height:10px;border-radius:2px}
+.f b{font-variant-numeric:tabular-nums;font-weight:700}
+.f:has(input:not(:checked)){color:var(--shellMute);border-style:dashed}
+.f:has(input:not(:checked)) .sw{opacity:.35}
+.f:has(input:focus-visible){outline:2px solid var(--shellInk);outline-offset:2px}
+
+/* 작업 영역 */
+main{padding-block:20px 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+.side{display:grid;gap:12px;align-content:start}
+@media(min-width:981px){.textp{position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column}.textp .text,.textp textarea{flex:1;overflow:auto;min-height:0}.treep{position:sticky;top:16px;z-index:2;box-shadow:0 -17px 0 0 var(--bg),0 8px 16px -10px rgb(20 26 39/.35)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.ph h2{margin:0;font-size:16px;font-weight:800;white-space:nowrap}
+.ph .sub{color:var(--mute);font-size:14px}
+.ph .r{margin-left:auto;display:flex;gap:6px}
+.sbtn{min-height:36px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);font-size:14px;cursor:pointer}
+.sbtn:hover{border-color:var(--ink)}
+.text{font:21px/2.2 var(--han);padding:18px 22px 24px;white-space:pre-wrap;word-break:break-all;min-height:360px}
+textarea{display:block;width:100%;min-height:420px;border:0;background:transparent;color:var(--ink);font:19px/2 var(--han);padding:18px 22px;resize:vertical}
+textarea:focus-visible{outline-offset:-2px}
+.mk{cursor:pointer;border-radius:2px;transition:opacity .15s}
+.ex{background:var(--exT);box-shadow:inset 0 -2px 0 var(--ex)}
+.va{background:var(--vaT);box-shadow:inset 0 -2px 0 var(--va)}
+.wk{text-decoration:underline dotted var(--wk) 2px;text-underline-offset:7px}
+.lx{text-decoration:underline double var(--lx) 1.5px;text-underline-offset:8px}
+sup.n{font:700 11px/1 var(--ui);margin:0 2px;vertical-align:1em;cursor:pointer;font-variant-numeric:tabular-nums}
+sup.n.e{color:var(--ex)}sup.n.v{color:var(--va)}sup.n.l{color:var(--lx)}sup.n.w{color:var(--wk)}
+.focusing .mk:not(.on){opacity:.35}
+.focusing sup.n:not(.on){opacity:.35}
+.mk.on{outline:2px solid var(--ink);outline-offset:1px}
+.caveat{margin:0;padding:12px 22px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+
+/* 인용 계보도 */
+.tree{position:relative;padding:4px 10px 10px}
+.tree svg{display:block;width:100%;height:auto;overflow:visible}
+.tree .scroll{overflow-x:auto}
+.tree text{font-family:var(--han)}
+.band{fill:var(--bg)}.band.alt{fill:light-dark(#e6e9f0,#1c2233)}
+.g-lab{font:700 16px var(--han);fill:var(--mute);dominant-baseline:central}
+.node rect{fill:var(--panel);stroke:var(--rule);stroke-width:1.25}
+.node.out rect{stroke-dasharray:4 3}
+.node text{font-size:20px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.node .cnt{font:700 12px var(--ui);fill:var(--mute)}
+.node,.stub{cursor:pointer}
+.ln{fill:none;stroke:var(--rule);stroke-width:1.75}
+.stub rect{stroke-width:1.5;fill:var(--panel)}
+.stub text{font:700 15px var(--ui);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.stub.e rect{stroke:var(--ex)}.stub.e text{fill:var(--ex)}
+.stub.v rect{stroke:var(--va)}.stub.v text{fill:var(--va)}
+.stub.l rect{stroke:var(--lx)}.stub.l text{fill:var(--lx)}
+.stub.w rect{stroke:var(--wk)}.stub.w text{fill:var(--wk)}
+.tree.focusing .node:not(.on),.tree.focusing .stub:not(.on),.tree.focusing .lines:not(.on){opacity:.18}
+.tree .lines.on .ln{stroke-width:3}
+.tree .lines:hover .ln{stroke-width:3}
+.node:hover rect,.node.on rect{stroke-width:2.25}
+.draw .ln{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw .9s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tree-empty{padding:28px 18px;color:var(--mute);font-size:15px}
+
+/* 출전 쪽지 */
+.cards{display:grid;gap:10px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;scroll-margin-top:16px}
+.card.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.card.dim{opacity:.4}
+.ch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.no{display:grid;place-items:center;min-width:28px;height:28px;padding:0 4px;border:1.5px solid currentColor;font:700 13px var(--ui);font-variant-numeric:tabular-nums}
+.k-e{color:var(--ex)}.k-v{color:var(--va)}.k-l{color:var(--lx)}.k-w{color:var(--wk)}
+.tag{font-size:13px;font-weight:700}
+.phrase{font:600 20px/1.4 var(--han);color:var(--ink)}
+.pair{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 10px;margin:10px 0 0;font-size:14px}
+.pair dt{color:var(--mute);padding-top:3px}
+.pair dd{margin:0}
+.src{font-weight:700}
+.src span{font-weight:400;color:var(--mute)}
+.ctx{font:17px/1.95 var(--han);word-break:break-all}
+.ctx mark{background:none;font-weight:700;color:inherit;box-shadow:inset 0 -2px 0 currentColor}
+.card .ctx mark{color:var(--ex)}.card.v .ctx mark{color:var(--va)}.card.l .ctx mark{color:var(--lx)}.card.w .ctx mark{color:var(--wk)}
+.note{margin:8px 0 0;font-size:14px}
+.warn{margin:6px 0 0;font-size:13px;color:var(--mute)}
+details{margin-top:8px;font-size:14px}
+summary{cursor:pointer;color:var(--mute);min-height:32px;display:flex;align-items:center}
+summary:hover{color:var(--ink)}
+details .ctx{font-size:15px;border-top:1px solid var(--line);padding-top:6px;margin:6px 0 0}
+details small{font:13px var(--ui);color:var(--mute)}
+.empty{padding:20px;color:var(--mute);border:1px dashed var(--line);border-radius:10px;background:var(--panel)}
+
+footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--mute);font-size:14px}
+footer h2{color:var(--ink);font-size:16px;margin:0 0 10px}
+.corp{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 16px}
+.corp span{white-space:nowrap;font-family:var(--han);color:var(--ink)}.corp small{font:12px var(--ui);color:var(--mute)}
+footer p{max-width:78ch;margin:0 0 10px}
+footer a{color:var(--va);text-underline-offset:3px}
+
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.side{display:contents}.treep{order:-1}}
+@media(max-width:600px){.top{gap:12px}.tabs{width:100%;flex-wrap:nowrap;overflow-x:auto}.tab{flex:0 0 auto;padding-inline:10px}.acts{width:100%}.acts .btn{flex:1}.filters{margin-left:0}.text{font-size:19px;padding-inline:16px}.prog{flex-basis:100px}}
+@media(prefers-reduced-motion:reduce){.draw .ln{animation:none;stroke-dashoffset:0}.prog i,.mk{transition:none}}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-  <h1><span class="seal">典</span>전고 탐지기</h1>
-  <p class="lede">한문 원문을 넣으면 사서오경·『사기』·『장자』·『초사』·『문선』 등 원전 약 136만 자와 대조해, 그대로 가져온 구절과 조금 바꾼 구절, 그리고 짧은 전고어를 찾아 출전을 붙여 줍니다.</p>
-  <div class="bar" id="samples" role="group" aria-label="수업 자료 예시"></div>
-  <div class="load" id="load" aria-hidden="true"><i id="loadbar"></i></div>
-  <div class="loadtxt" id="loadtxt">원전 데이터를 불러오는 중…</div>
-</div></header>
+<header class="shell">
+  <div class="wrap top">
+    <div class="brand"><div class="seal" aria-hidden="true">典</div><div><h1>전고 탐지기</h1><p>한문 원문의 인용과 전고를 원전과 대조합니다</p></div></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="수업 자료 예시"></div>
+    <div class="acts"><button class="btn" id="toggle">직접 입력</button><button class="btn go" id="run" disabled>탐지하기</button></div>
+  </div>
+  <div class="wrap status">
+    <div class="prog" id="prog" aria-hidden="true"><i id="progbar"></i></div>
+    <span id="loadtxt" role="status">원전 데이터를 불러오는 중…</span>
+    <div class="filters" role="group" aria-label="표시할 종류">
+      <label class="f"><input type="checkbox" id="fEx" checked><span class="sw" style="background:var(--ex)"></span>직접 인용 <b id="cE">0</b></label>
+      <label class="f"><input type="checkbox" id="fVa" checked><span class="sw" style="background:var(--va)"></span>변형 인용 <b id="cV">0</b></label>
+      <label class="f"><input type="checkbox" id="fLx" checked><span class="sw" style="background:var(--lx)"></span>전고어 <b id="cL">0</b></label>
+      <label class="f"><input type="checkbox" id="fWk"><span class="sw" style="background:var(--wk)"></span>약한 후보 <b id="cW">0</b></label>
+    </div>
+  </div>
+</header>
 
-<main class="band"><div class="wrap grid">
-  <section aria-label="원문">
-    <p class="label" id="srclabel">원문</p>
+<main class="wrap grid">
+  <section class="panel textp" aria-labelledby="srcTitle">
+    <div class="ph"><h2 id="srcTitle">원문</h2><span class="sub" id="srcBy"></span><div class="r"><button class="sbtn" id="copy">결과 복사</button></div></div>
     <div class="text" id="view" aria-live="polite"></div>
-    <textarea id="edit" hidden placeholder="한문 원문을 붙여 넣으세요. 구두점·한글 토는 있어도 괜찮습니다."></textarea>
-    <div class="tools">
-      <button class="btn" id="run" disabled>탐지하기</button>
-      <button class="btn ghost" id="toggle">직접 입력</button>
-      <button class="btn ghost" id="copy">결과 복사</button>
-    </div>
-    <div class="tools" role="group" aria-label="표시할 종류">
-      <label class="tog"><input type="checkbox" id="fEx" checked><span class="sw" style="background:var(--zhu)"></span>직접 인용</label>
-      <label class="tog"><input type="checkbox" id="fVa" checked><span class="sw" style="background:var(--lan)"></span>변형 인용</label>
-      <label class="tog"><input type="checkbox" id="fLx" checked><span class="sw" style="background:var(--zi)"></span>전고어</label>
-      <label class="tog"><input type="checkbox" id="fWk"><span class="sw" style="background:var(--mute)"></span>약한 후보</label>
-    </div>
+    <textarea id="edit" hidden aria-label="한문 원문 입력" placeholder="한문 원문을 붙여 넣으세요. 구두점이나 한글 토가 섞여 있어도 됩니다."></textarea>
+    <p class="caveat">자동 대조 결과는 후보입니다. 실제 전고인지는 원전과 맞대어 읽고 판단하세요.</p>
   </section>
-  <section aria-label="출전">
-    <div class="stats" id="stats"></div>
-    <div class="dist" id="dist"></div>
-    <div class="cards" id="cards"><p class="empty">원전 데이터를 불러오면 결과가 여기에 나옵니다.</p></div>
+  <div class="side">
+  <section class="panel treep" aria-labelledby="treeTitle">
+      <div class="ph"><h2 id="treeTitle">인용 계보</h2><span class="sub">출전(위) → 원문 구절(아래). 책이나 번호를 누르면 이어진 줄을 따라갑니다.</span></div>
+      <div class="tree" id="tree"><p class="tree-empty">원전 데이터를 불러오면 계보도가 그려집니다.</p></div>
   </section>
-</div></main>
+  <section class="cards" id="cards" aria-label="출전 쪽지"></section>
+  </div>
+</main>
 
-<footer class="band"><div class="wrap">
+<footer><div class="wrap">
   <h2>대조하는 원전</h2>
   <div class="corp" id="corp"></div>
-  <p><b>찾는 방법.</b> 입력문과 원전을 4글자씩 잘라 같은 조각(씨앗)을 찾고, 앞뒤로 늘려 일치 구간을 만듭니다. 같은 편 안에서 6글자 이내로 떨어진 구간은 이어 붙여 <b>변형 인용</b>으로 봅니다. 원전 전체에서 80번 넘게 나오는 4글자는 관용구로 보고 씨앗에서 뺍니다. 일치가 6자 미만이고 허사(之·而·所·其 등)를 빼면 남는 글자가 셋이 안 되면 <b>약한 후보</b>로 내립니다. 대조 전에 爲/為, 眞/真, 虗/虛 같은 이체자를 하나로 맞춥니다.</p>
-  <p><b>한계.</b> 글자 순서를 바꾸거나 뜻만 빌려 온 암용(暗用)은 거의 못 잡습니다. 그래서 수업 작품에 나온 짧은 전고 17개를 전고어 사전으로 따로 넣었습니다. 『진서』·백거이처럼 원전 코퍼스에 없는 출전은 "코퍼스 밖"으로 표시하니 원문을 직접 확인하세요. 탐지 결과는 후보이고, 실제 전고인지는 읽는 사람이 판단해야 합니다.</p>
-  <p>원전 텍스트: <a href="https://github.com/kanripo">Kanseki Repository(漢籍リポジトリ)</a> 깃허브 저장소. 예시 원문은 한문학강독 수업 자료이며, 조의제문은 본문 일부를 줄였습니다.</p>
+  <p><b>찾는 방법.</b> 입력문과 원전을 4글자씩 잘라 같은 조각을 찾고, 앞뒤로 늘려 일치 구간을 만듭니다. 같은 편 안에서 6글자 이내로 떨어진 구간은 이어 붙여 변형 인용으로 봅니다. 원전 전체에서 80번 넘게 나오는 4글자는 관용구로 보고 뺍니다. 일치가 6자 미만이고 허사(之·而·所·其 등)를 빼면 남는 글자가 셋이 안 되면 약한 후보로 내립니다. 대조 전에 爲/為, 眞/真, 虗/虛 같은 이체자를 하나로 맞춥니다.</p>
+  <p><b>한계.</b> 글자 순서를 바꾸거나 뜻만 빌려 온 암용(暗用)은 거의 못 잡습니다. 그래서 수업 작품에 나온 짧은 전고 17개를 전고어 사전으로 따로 넣었습니다. 『晉書』·白居易처럼 원전 데이터에 없는 출전은 계보도에서 점선 테두리로, 쪽지에서는 "원전 데이터 밖"으로 표시하니 원문을 직접 확인하세요.</p>
+  <p>원전 텍스트: <a href="https://github.com/kanripo">Kanseki Repository(漢籍リポジトリ)</a>. 예시 원문은 한문학강독 수업 자료이며, 조의제문은 본문 일부를 줄였습니다.</p>
 </div></footer>
 
 <script src="variants.js"></script>
@@ -140,71 +202,104 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A = window.Allusion;
 A.setVariants(window.VARIANTS);
-let corpus = null, result = null, text = '', items = [], editing = false, current = 'juong';
+let corpus = null, result = null, text = '', items = [], editing = false, current = SAMPLES[0].id;
+let focus = null; // {book} 또는 {n}
+let drawn = false;
 
-const CORP = [["論語","經",21613],["孟子","經",44923],["禮記","經",123634],["周禮","經",60651],["尚書","經",35778],["詩經(毛詩)","經",52744],["周易","經",30871],["春秋左傳","經",253891],["史記","史",643898],["莊子","子",79987],["老子(道德真經)","子",5990],["弘明集 卷1","子",13263],["楚辭","集",18012],["文選","集",303299],["蘇軾 赤壁賦","集",898]];
+const CORP = [["論語","經",21613],["孟子","經",44923],["禮記","經",123634],["周禮","經",60651],["尚書","經",35778],["詩經","經",52744],["周易","經",30871],["春秋左傳","經",253891],["史記","史",643898],["莊子","子",79987],["老子","子",5990],["弘明集 卷1","子",13263],["楚辭","集",18012],["文選","集",303299],["蘇軾 赤壁賦","集",898]];
 $('corp').innerHTML = CORP.map(([b, g, n]) => `<span>${esc(b)} <small>${g} · ${n.toLocaleString()}자</small></span>`).join('');
 
-// 예시 버튼
-$('samples').innerHTML = SAMPLES.map((s) => `<button class="chip" data-id="${s.id}" aria-pressed="${s.id === current}">${esc(s.label)}</button>`).join('');
-$('samples').addEventListener('click', (e) => {
-  const b = e.target.closest('.chip'); if (!b) return;
-  current = b.dataset.id;
-  for (const c of $('samples').children) c.setAttribute('aria-pressed', c.dataset.id === current);
-  const s = SAMPLES.find((x) => x.id === current);
-  setText(s.text, `${s.label} · ${s.by}`);
-  if (editing) toggleEdit();
-  run();
+const EXTRA_GROUP = { '晉書': '史', '白居易': '集', '주희(인물)': '子' };
+const SHORT = { '春秋左傳': '左傳', '詩經(毛詩)': '詩經', '老子(道德真經)': '老子', '蘇軾 文集(赤壁賦)': '赤壁賦', '주희(인물)': '朱熹' };
+const shortName = (b) => SHORT[b] || b;
+const KIND = { e: '직접 인용', v: '변형 인용', w: '약한 후보', l: '전고어' };
+const CLS = { e: 'ex', v: 'va', w: 'wk', l: 'lx' };
+
+// 예시 탭
+$('tabs').innerHTML = SAMPLES.map((s) => `<button class="tab" role="tab" data-id="${s.id}" aria-selected="${s.id === current}">${esc(s.label)}</button>`).join('');
+$('tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  pick(b.dataset.id);
 });
-
-function setText(t, label) { text = t; $('edit').value = t; $('srclabel').textContent = label || '직접 입력한 원문'; result = null; render(); }
-
-function toggleEdit() {
-  editing = !editing;
-  $('edit').hidden = !editing; $('view').hidden = editing;
-  $('toggle').textContent = editing ? '주석 보기' : '직접 입력';
-  if (editing) { $('edit').focus(); }
-  else if ($('edit').value !== text) { current = null; for (const c of $('samples').children) c.setAttribute('aria-pressed', 'false'); setText($('edit').value); run(); }
+$('tabs').addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const tabs = [...$('tabs').children], i = tabs.findIndex((t) => t.dataset.id === current);
+  const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+  pick(next.dataset.id); next.focus();
+});
+function pick(id) {
+  current = id;
+  for (const t of $('tabs').children) t.setAttribute('aria-selected', t.dataset.id === id);
+  const s = SAMPLES.find((x) => x.id === id);
+  if (editing) setEditing(false, true);
+  setText(s.text, s.label, s.by);
+  run();
 }
-$('toggle').addEventListener('click', toggleEdit);
-$('run').addEventListener('click', () => { if (editing) toggleEdit(); else run(); });
-for (const id of ['fEx', 'fVa', 'fLx', 'fWk']) $(id).addEventListener('change', render);
+
+function setText(t, title, by) {
+  text = t; $('edit').value = t;
+  $('srcTitle').textContent = title || '직접 입력한 원문';
+  $('srcBy').textContent = by || '';
+  result = null; focus = null; render();
+}
+
+function setEditing(on, silent) {
+  editing = on;
+  $('edit').hidden = !on; $('view').hidden = on;
+  $('toggle').textContent = on ? '입력 마치기' : '직접 입력';
+  if (on) { $('edit').focus(); return; }
+  if (!silent && $('edit').value !== text) {
+    current = null; for (const t of $('tabs').children) t.setAttribute('aria-selected', 'false');
+    setText($('edit').value); run();
+  }
+}
+$('toggle').addEventListener('click', () => setEditing(!editing));
+$('run').addEventListener('click', () => { if (editing) setEditing(false); else run(); });
+for (const id of ['fEx', 'fVa', 'fLx', 'fWk']) $(id).addEventListener('change', () => { focus = null; render(); });
 
 function run() {
   if (!corpus || !text.trim()) return;
   result = A.detect(corpus, text);
+  drawn = false; focus = null;
   render();
 }
 
-// 표시할 항목 모으기
 function collect() {
   if (!result) return [];
   const out = [];
   for (const g of result.quotes) {
     const k = !g.strong ? 'w' : g.kind === 'exact' ? 'e' : 'v';
-    if ((k === 'e' && $('fEx').checked) || (k === 'v' && $('fVa').checked) || (k === 'w' && $('fWk').checked)) out.push({ k, i0: g.i0, i1: g.i1, g });
+    if ((k === 'e' && $('fEx').checked) || (k === 'v' && $('fVa').checked) || (k === 'w' && $('fWk').checked)) {
+      const sec = corpus.secs[g.best.sec];
+      out.push({ k, i0: g.i0, i1: g.i1, g, book: sec.book, group: sec.group, out: false });
+    }
   }
-  if ($('fLx').checked) for (const l of result.lex) out.push({ k: 'l', i0: l.i0, i1: l.i1, l });
+  if ($('fLx').checked) for (const l of result.lex) {
+    const b = l.entry.book;
+    out.push({ k: 'l', i0: l.i0, i1: l.i1, l, book: b, group: corpus.bookGroup.get(b) || EXTRA_GROUP[b] || '集', out: !l.entry.inCorpus });
+  }
   out.sort((a, b) => a.i0 - b.i0 || b.i1 - a.i1);
   out.forEach((it, n) => it.n = n + 1);
   return out;
 }
 
-const KIND = { e: '직접 인용', v: '변형 인용', w: '약한 후보', l: '전고어' };
-const CLS = { e: 'ex', v: 'va', w: 'wk', l: 'lx' };
-
-function render() {
-  items = collect();
-  renderText(); renderCards(); renderStats();
+function counts() {
+  const c = { e: 0, v: 0, l: 0, w: 0 };
+  if (result) { for (const g of result.quotes) c[!g.strong ? 'w' : g.kind === 'exact' ? 'e' : 'v']++; c.l = result.lex.length; }
+  $('cE').textContent = c.e; $('cV').textContent = c.v; $('cL').textContent = c.l; $('cW').textContent = c.w;
 }
+
+function render() { items = collect(); counts(); renderText(); renderTree(); renderCards(); applyFocus(); }
+
+function phraseOf(it) { const m = result.input.map; return text.slice(m[it.i0], m[it.i1 - 1] + 1); }
 
 function renderText() {
   if (!result) { $('view').textContent = text; return; }
-  const map = result.input.map; // 정규화 위치 → 원문 위치
-  const n = text.length, cls = new Array(n).fill(''), owner = new Array(n).fill(0), ends = new Map();
+  const map = result.input.map, n = text.length;
+  const cls = new Array(n).fill(''), owner = new Array(n).fill(0), ends = new Map();
   for (const it of items) {
     const a = map[it.i0], b = map[it.i1 - 1];
-    for (let x = a; x <= b; x++) { cls[x] += ' ' + CLS[it.k]; if (!owner[x] || it.k !== 'l') owner[x] = it.n; }
+    for (let x = a; x <= b; x++) { if (!cls[x].includes(CLS[it.k])) cls[x] += ' ' + CLS[it.k]; if (!owner[x] || it.k !== 'l') owner[x] = it.n; }
     const arr = ends.get(b) || []; arr.push(it); ends.set(b, arr);
   }
   let html = '', i = 0;
@@ -212,112 +307,184 @@ function renderText() {
     let j = i; while (j + 1 < n && cls[j + 1] === cls[i] && owner[j + 1] === owner[i] && !ends.has(j)) j++;
     const seg = esc(text.slice(i, j + 1));
     html += cls[i] ? `<span class="mk${cls[i]}" data-n="${owner[i]}" tabindex="0">${seg}</span>` : seg;
-    if (ends.has(j)) for (const it of ends.get(j)) html += `<sup class="n ${it.k === 'e' ? '' : it.k}" data-n="${it.n}">${it.n}</sup>`;
+    if (ends.has(j)) for (const it of ends.get(j)) html += `<sup class="n ${it.k}" data-n="${it.n}">${it.n}</sup>`;
     i = j + 1;
   }
   $('view').innerHTML = html;
 }
 
-function ctxHtml(ch, pad) {
-  const c = A.sourceContext(corpus, ch, pad);
-  const t = c.sec.text; let h = c.a > 0 ? '…' : '', p = c.a;
-  for (const [m0, m1] of c.marks) { if (m1 <= p) continue; const s0 = Math.max(m0, p); h += esc(t.slice(p, s0)) + '<mark>' + esc(t.slice(s0, m1)) + '</mark>'; p = m1; }
-  h += esc(t.slice(p, c.b)) + (c.b < t.length ? '…' : '');
-  return { html: h, sec: c.sec };
-}
+// ---------- 인용 계보도 ----------
+const GORDER = ['經', '史', '子', '集'];
+function renderTree() {
+  const box = $('tree');
+  if (!corpus) return;
+  if (!result) { box.innerHTML = '<p class="tree-empty">원문을 넣고 탐지하기를 누르세요.</p>'; return; }
+  if (!items.length) {
+    const none = !result.quotes.length && !result.lex.length;
+    box.innerHTML = none
+      ? '<p class="tree-empty">원전과 4글자 이상 겹치는 구절을 찾지 못했습니다. 글자 순서를 바꾸거나 뜻만 빌려 온 암용(暗用)은 이 방식으로는 잡히지 않습니다.</p>'
+      : '<p class="tree-empty">켜 둔 종류에 해당하는 결과가 없습니다. 위의 종류 버튼으로 다른 결과를 켜 보세요.</p>';
+    return;
+  }
+  const books = [], idx = new Map();
+  for (const it of items) if (!idx.has(it.book)) { idx.set(it.book, books.length); books.push({ name: it.book, group: it.group, out: it.out, kids: [] }); }
+  for (const it of items) { const b = books[idx.get(it.book)]; b.kids.push(it); if (!it.out) b.out = false; }
+  books.sort((a, b) => GORDER.indexOf(a.group) - GORDER.indexOf(b.group) || a.kids[0].n - b.kids[0].n);
 
-function phraseOf(it) {
-  const m = result.input.map; return text.slice(m[it.i0], m[it.i1 - 1] + 1);
+  const nb = books.length, ni = items.length;
+  const groups = GORDER.filter((g) => books.some((b) => b.group === g));
+  const labW = 40, pad = 10;
+  const W = Math.max(box.clientWidth - 20, labW + Math.max(nb * 76, ni * 34) + 24);
+  const span = W - labW - pad * 2;
+  const nodeW = Math.min(118, span / nb - 10), nodeH = 40, rowH = 54;
+  const bandTop = 4, busTop = bandTop + groups.length * rowH + 14, busGap = 12;
+  const stubS = 32, stubY = busTop + (nb - 1) * busGap + 20, H = stubY + stubS + 6;
+  const bx = (k) => labW + pad + (k + 0.5) * span / nb;
+  const sx = (i) => labW + pad + (i + 0.5) * span / ni;
+  const rowY = (g) => bandTop + groups.indexOf(g) * rowH;
+
+  let svg = '';
+  // 世 띠: 經·史·子·集 줄마다 한 칸, 책은 제 줄에 놓인다
+  groups.forEach((g, r) => {
+    const y = rowY(g);
+    svg += `<rect class="band${r % 2 ? ' alt' : ''}" x="0" y="${y}" width="${W}" height="${rowH}"/><text class="g-lab" x="${labW / 2}" y="${y + rowH / 2}" text-anchor="middle">${g}</text>`;
+  });
+  books.forEach((b, k) => {
+    const cx = bx(k), y = busTop + k * busGap, ny = rowY(b.group) + (rowH - nodeH) / 2;
+    const xs = b.kids.map((it) => sx(it.n - 1));
+    const lo = Math.min(cx, ...xs), hi = Math.max(cx, ...xs);
+    let d = `M${cx} ${ny + nodeH}V${y}M${lo} ${y}H${hi}`;
+    for (const x of xs) d += `M${x} ${y}V${stubY}`;
+    svg += `<g class="lines" data-book="${esc(b.name)}"><path class="ln" d="${d}"/></g>`;
+  });
+  books.forEach((b, k) => {
+    const cx = bx(k), ny = rowY(b.group) + (rowH - nodeH) / 2;
+    svg += `<g class="node${b.out ? ' out' : ''}" data-book="${esc(b.name)}" tabindex="0" role="button" aria-label="${esc(b.name)} ${b.kids.length}건">
+      <rect x="${cx - nodeW / 2}" y="${ny}" width="${nodeW}" height="${nodeH}" rx="2"/>
+      <text x="${cx}" y="${ny + nodeH / 2}" style="font-size:${Math.max(13, Math.min(20, Math.floor((nodeW - 10) / [...shortName(b.name)].length)))}px">${esc(shortName(b.name))}</text>
+      ${b.kids.length > 1 ? `<text class="cnt" x="${cx + nodeW / 2 - 6}" y="${ny + 9}" text-anchor="end">${b.kids.length}</text>` : ''}</g>`;
+  });
+  for (const it of items) {
+    const x = sx(it.n - 1);
+    svg += `<g class="stub ${it.k}" data-n="${it.n}" tabindex="0" role="button" aria-label="${it.n}번 ${KIND[it.k]}">
+      <rect x="${x - stubS / 2}" y="${stubY}" width="${stubS}" height="${stubS}" rx="2"/><text x="${x}" y="${stubY + stubS / 2}">${it.n}</text></g>`;
+  }
+  box.innerHTML = `<div class="scroll"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="출전 책과 원문 구절을 잇는 계보도">${svg}</svg></div>`;
+  if (!drawn) {
+    drawn = true;
+    const s = box.querySelector('svg');
+    for (const p of s.querySelectorAll('.ln')) p.style.setProperty('--len', Math.ceil(p.getTotalLength()));
+    s.classList.add('draw');
+  }
+}
+let lastW = 0;
+new ResizeObserver(() => { const w = $('tree').clientWidth; if (Math.abs(w - lastW) > 8 && result) { lastW = w; renderTree(); applyFocus(); } }).observe($('tree'));
+
+// ---------- 출전 쪽지 ----------
+function ctxHtml(ch, pad) {
+  const c = A.sourceContext(corpus, ch, pad), t = c.sec.text;
+  let h = c.a > 0 ? '…' : '', p = c.a;
+  for (const [m0, m1] of c.marks) { if (m1 <= p) continue; const s0 = Math.max(m0, p); h += esc(t.slice(p, s0)) + '<mark>' + esc(t.slice(s0, m1)) + '</mark>'; p = m1; }
+  return { html: h + esc(t.slice(p, c.b)) + (c.b < t.length ? '…' : ''), sec: c.sec };
 }
 
 function renderCards() {
-  if (!corpus) return;
-  if (!result) { $('cards').innerHTML = '<p class="empty">원문을 넣고 탐지하기를 누르세요.</p>'; return; }
-  if (!items.length) { $('cards').innerHTML = '<p class="empty">표시할 결과가 없습니다. 위의 표시 종류를 켜 보거나, "약한 후보"까지 확인해 보세요.</p>'; return; }
+  if (!corpus) { $('cards').innerHTML = ''; return; }
+  if (!result) { $('cards').innerHTML = ''; return; }
+  if (!items.length) { $('cards').innerHTML = ''; return; }
   $('cards').innerHTML = items.map((it) => {
-    const head = `<div class="ch"><span class="no">${it.n}</span><span class="tag">${KIND[it.k]}</span><span class="phrase">${esc(phraseOf(it))}</span></div>`;
+    const cls = it.k === 'e' ? '' : it.k;
+    const head = `<div class="ch k-${it.k}"><span class="no">${it.n}</span><span class="tag">${KIND[it.k]}</span><span class="phrase">${esc(phraseOf(it))}</span></div>`;
     if (it.k === 'l') {
       const L = it.l.entry;
-      return `<article class="card l" id="c${it.n}" data-n="${it.n}" tabindex="-1">${head}
-        <p class="src"><b>${esc(L.src)}</b> · ${esc(L.label)}</p><p class="ctx">${esc(L.quote)}</p><p class="note">${esc(L.note)}</p>
-        ${L.inCorpus ? '' : '<p class="warn">코퍼스 밖 출전입니다. 원문을 직접 확인하세요.</p>'}</article>`;
+      return `<article class="card l" id="c${it.n}" data-n="${it.n}" data-book="${esc(it.book)}" tabindex="-1">${head}
+        <dl class="pair"><dt>출전</dt><dd class="src">${esc(L.src)} <span>· ${esc(L.label)}</span></dd><dt>원전</dt><dd class="ctx">${esc(L.quote)}</dd></dl>
+        <p class="note">${esc(L.note)}</p>${L.inCorpus ? '' : '<p class="warn">원전 데이터 밖의 출전입니다. 원문을 직접 확인하세요.</p>'}</article>`;
     }
     const g = it.g, b = g.best, c = ctxHtml(b, 30);
-    const diff = it.k === 'v' ? `<p class="note">원전과 ${b.len}자가 같고, 글자 일부를 빼거나 바꿨습니다.</p>` : '';
-    const common = g.common ? '<p class="warn">원전 여러 곳에 나오는 구절이라 관용구일 수 있습니다.</p>' : '';
+    const notes = (it.k === 'v' ? `<p class="note">원전과 ${b.len}자가 같고, 글자 일부를 빼거나 바꿨습니다.</p>` : '')
+      + (g.common ? '<p class="warn">원전 여러 곳에 나오는 구절이라 관용구일 수 있습니다.</p>' : '');
     const rest = g.cands.slice(1, 9).map((ch) => { const x = ctxHtml(ch, 16); return `<p class="ctx"><small>${esc(x.sec.book)} · ${esc(x.sec.title)}</small><br>${x.html}</p>`; }).join('');
     const more = g.cands.length > 1 ? `<details><summary>같은 구절이 나오는 다른 곳 ${g.cands.length - 1}곳</summary>${rest}</details>` : '';
-    const cls = it.k === 'e' ? '' : it.k;
-    return `<article class="card ${cls}" id="c${it.n}" data-n="${it.n}" tabindex="-1">${head}
-      <p class="src"><b>${esc(c.sec.book)}</b> · ${esc(c.sec.title)}</p><p class="ctx">${c.html}</p>${diff}${common}${more}</article>`;
+    return `<article class="card ${cls}" id="c${it.n}" data-n="${it.n}" data-book="${esc(it.book)}" tabindex="-1">${head}
+      <dl class="pair"><dt>출전</dt><dd class="src">${esc(c.sec.book)} <span>· ${esc(c.sec.title)}</span></dd><dt>원전</dt><dd class="ctx">${c.html}</dd></dl>${notes}${more}</article>`;
   }).join('');
 }
 
-function renderStats() {
-  if (!result) { $('stats').innerHTML = ''; $('dist').innerHTML = ''; return; }
-  const cnt = { e: 0, v: 0, l: 0, w: 0 };
-  for (const g of result.quotes) cnt[!g.strong ? 'w' : g.kind === 'exact' ? 'e' : 'v']++;
-  cnt.l = result.lex.length;
-  $('stats').innerHTML = [['e', '직접 인용'], ['v', '변형 인용'], ['l', '전고어'], ['w', '약한 후보']].map(([k, l]) => `<div class="stat"><b>${cnt[k]}</b><span>${l}</span></div>`).join('');
-  const by = new Map();
-  for (const it of items) {
-    const book = it.k === 'l' ? it.l.entry.book : corpus.secs[it.g.best.sec].book;
-    by.set(book, (by.get(book) || 0) + 1);
+// ---------- 초점: 책 ↔ 구절 ↔ 쪽지 ----------
+function applyFocus() {
+  const tree = $('tree'), view = $('view');
+  const on = (el) => !!test(el);
+  const test = (el) => {
+    if (!focus) return false;
+    if (focus.book) return el.dataset.book === focus.book || (el.dataset.n && items[+el.dataset.n - 1]?.book === focus.book);
+    return el.dataset.n == focus.n || el.dataset.book === items[focus.n - 1]?.book && el.matches('.node,.lines');
+  };
+  tree.classList.toggle('focusing', !!focus); view.classList.toggle('focusing', !!focus);
+  for (const el of tree.querySelectorAll('.node,.stub,.lines')) el.classList.toggle('on', on(el));
+  for (const el of view.querySelectorAll('.mk,sup.n')) el.classList.toggle('on', on(el));
+  for (const el of $('cards').querySelectorAll('.card')) { el.classList.toggle('on', !!focus && on(el)); el.classList.toggle('dim', !!focus && !on(el)); }
+}
+function setFocus(f, scroll) {
+  const same = focus && f && focus.book === f.book && focus.n == f.n;
+  focus = same ? null : f; applyFocus();
+  if (focus && scroll) {
+    const c = focus.n ? $('c' + focus.n) : $('cards').querySelector(`.card[data-book="${CSS.escape(focus.book)}"]`);
+    if (c) c.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
-  const rows = [...by].sort((a, b) => b[1] - a[1]).slice(0, 8), max = rows.length ? rows[0][1] : 1;
-  $('dist').innerHTML = rows.length ? '<p class="label">출전별 (표시 중인 항목)</p>' + rows.map(([b, n]) => `<div class="drow"><span>${esc(b)}</span><i style="width:${(n / max * 100).toFixed(1)}%"></i><em>${n}</em></div>`).join('') : '';
 }
-
-// 원문 표시 ↔ 쪽지 연결
-function focusCard(n) {
-  const c = $('c' + n); if (!c) return;
-  for (const x of document.querySelectorAll('.card.on')) x.classList.remove('on');
-  c.classList.add('on'); c.scrollIntoView({ block: 'nearest' }); c.focus({ preventScroll: true });
+function treeHit(e) {
+  const n = e.target.closest('.node'), s = e.target.closest('.stub');
+  if (n) setFocus({ book: n.dataset.book }, true); else if (s) setFocus({ n: +s.dataset.n }, true);
 }
-$('view').addEventListener('click', (e) => { const t = e.target.closest('[data-n]'); if (t) focusCard(t.dataset.n); });
-$('view').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const t = e.target.closest('[data-n]'); if (t) focusCard(t.dataset.n); } });
+$('tree').addEventListener('click', treeHit);
+$('tree').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); treeHit(e); } });
+$('view').addEventListener('click', (e) => { const t = e.target.closest('[data-n]'); if (t) setFocus({ n: +t.dataset.n }, true); });
+$('view').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const t = e.target.closest('[data-n]'); if (t) setFocus({ n: +t.dataset.n }, true); } });
 $('cards').addEventListener('click', (e) => {
   if (e.target.closest('details')) return;
   const c = e.target.closest('.card'); if (!c) return;
+  focus = null; setFocus({ n: +c.dataset.n }, false);
   const m = $('view').querySelector(`sup[data-n="${c.dataset.n}"]`);
-  if (m && !editing) m.scrollIntoView({ block: 'center' });
+  if (m && !editing && m.getBoundingClientRect().top < 0) m.scrollIntoView({ block: 'center' });
 });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && focus) setFocus(null); });
 
 $('copy').addEventListener('click', async () => {
-  if (!items.length) return;
+  const btn = $('copy');
+  if (!items.length) { btn.textContent = '복사할 결과 없음'; setTimeout(() => btn.textContent = '결과 복사', 1600); return; }
   const lines = items.map((it) => {
     if (it.k === 'l') return `${it.n}. [${KIND[it.k]}] ${phraseOf(it)} — ${it.l.entry.src}: ${it.l.entry.quote}`;
     const s = corpus.secs[it.g.best.sec], c = A.sourceContext(corpus, it.g.best, 0);
     return `${it.n}. [${KIND[it.k]}] ${phraseOf(it)} — ${s.book} 「${s.title}」: ${s.text.slice(c.o0, c.o1)}`;
   });
-  try { await navigator.clipboard.writeText(lines.join('\n')); $('copy').textContent = '복사했습니다'; }
-  catch { $('copy').textContent = '복사가 막혔습니다'; }
-  setTimeout(() => $('copy').textContent = '결과 복사', 1800);
+  try { await navigator.clipboard.writeText(lines.join('\n')); btn.textContent = '복사했습니다'; }
+  catch { btn.textContent = '복사가 막혔습니다'; }
+  setTimeout(() => btn.textContent = '결과 복사', 1800);
 });
 
-// 첫 화면: 주옹설을 띄워 두고, 원전을 다 받으면 바로 탐지
-const first = SAMPLES[0]; setText(first.text, `${first.label} · ${first.by}`);
+// 첫 화면
+setText(SAMPLES[0].text, SAMPLES[0].label, SAMPLES[0].by);
 
 function loadCorpus() {
-  // <script>로 불러와서 파일을 더블클릭해 열어도(file://) 동작하게 한다
-  let w = 5; const tick = setInterval(() => { w = Math.min(92, w + 3); $('loadbar').style.width = w + '%'; }, 200);
+  let w = 4; const tick = setInterval(() => { w = Math.min(90, w + 3); $('progbar').style.width = w + '%'; }, 200);
   const sc = document.createElement('script');
   sc.src = 'corpus.js';
   sc.onload = () => {
-    clearInterval(tick); $('loadbar').style.width = '100%';
+    clearInterval(tick); $('progbar').style.width = '100%';
     $('loadtxt').textContent = '원전 색인을 만드는 중…';
     setTimeout(() => {
       try {
         corpus = A.prepareCorpus(window.CORPUS); window.CORPUS = null;
-        $('load').hidden = true;
-        $('loadtxt').textContent = `원전 ${corpus.secs.length.toLocaleString()}편, ${corpus.s.length.toLocaleString()}자를 불러왔습니다.`;
+        corpus.bookGroup = new Map(corpus.secs.map((s) => [s.book, s.group]));
+        $('prog').hidden = true;
+        $('loadtxt').textContent = `원전 ${corpus.secs.length.toLocaleString()}편 · ${corpus.s.length.toLocaleString()}자`;
         $('run').disabled = false;
         run();
-      } catch (err) { $('loadtxt').textContent = '원전 색인을 만들지 못했습니다: ' + err.message; }
+      } catch (err) { $('loadtxt').textContent = '원전 색인을 만들지 못했습니다. 새로 고쳐 주세요.'; }
     }, 30);
   };
-  sc.onerror = () => { clearInterval(tick); $('loadtxt').textContent = 'corpus.js를 찾지 못했습니다. index.html과 같은 폴더에 있는지 확인하세요.'; };
-  $('loadtxt').textContent = '원전 데이터(약 5MB)를 불러오는 중…';
+  sc.onerror = () => { clearInterval(tick); $('loadtxt').textContent = 'corpus.js를 찾지 못했습니다. index.html과 같은 폴더에 두세요.'; };
   document.body.appendChild(sc);
 }
 loadCorpus();
